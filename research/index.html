@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../navigation.css">
   <script defer src="../navigation.js"></script>
   <script defer src="../library.js?v=4"></script>
-  <link rel="stylesheet" href="../programs.css?v=2"><link rel="stylesheet" href="../missions.css"><link rel="stylesheet" href="../intelligence.css"><script type="module" src="../timing.js"></script><script defer src="../programs.js?v=2"></script><script defer src="../replay.js"></script>
+  <link rel="stylesheet" href="../programs.css?v=2"><link rel="stylesheet" href="../missions.css"><link rel="stylesheet" href="../intelligence.css"><script type="module" src="../timing.js"></script><script defer src="../programs.js?v=3"></script><script defer src="../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,14 +32,18 @@
   <div class="filter" aria-label="按类别筛选" role="group">
     <button type="button" data-key="" aria-pressed="true">全部</button><button type="button" data-key="自主飞行智能模型" aria-pressed="false">自主飞行智能模型</button><button type="button" data-key="机载计算与飞控" aria-pressed="false">机载计算与飞控</button><button type="button" data-key="环境感知与定位" aria-pressed="false">环境感知与定位</button><button type="button" data-key="无人机整机平台" aria-pressed="false">无人机整机平台</button><button type="button" data-key="动力与配套系统" aria-pressed="false">动力与配套系统</button><button type="button" data-key="仿真与开发平台" aria-pressed="false">仿真与开发平台</button>
   </div>
+
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索科研方向" placeholder="搜索科研方向" autocomplete="off"></label>
  </div>
    <div class="space-picker">
    <button type="button" aria-pressed="false" id="narrow-only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg> 只看狭小空间 <b>3</b></button>
    <span>打开案例，切换两套配置，拖动进度条复盘同一段任务。</span>
  </div>
-   <div class="quantity"><output aria-live="polite" data-unit="项">共 10 项</output><i></i></div>
-   <div class="entries"><article class="entry" data-tight="true" data-category="自主飞行智能模型" data-search="AI 人工智能 机载高算力平台 具身智能 · 视觉语言大模型 模型要保留“用户要找什么”和“哪些位置已看清”的上下文。机上将图文检索、三维地图和候选视角评估并行执行，在离开货格前更新补拍请求。 AerialVLN 指令指代与目标分割 可见性和遮挡估计 决定下一处补拍视角 狭小空间 语言指令下的货格补拍 激光点云给出货架深度，双目标出前后遮挡，彩色与侧向画面判断标签是否可读。 机载图文模型将指令对应到具体货格。空间记忆标出已有证据，规划模块根据遮挡和视点代价筛选下一张照片。 普通单目视频保留可见画面。缺少同步深度和机上视觉语言模型，原厂配置无法把“补拍后排标签”直接转换为带可见性预测的视点请求。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 彩色图像 D435i 双目深度 环视相机（选配） Mini 4K 模拟器 机载高算力 能主动求证的具身多模态大模型 自主飞行智能模型   给无人机一句“复查后排缺货的货格”，它能否发现证据缺口，自己选择下一个观察位置？从货架窄巷出发，研究语言、三维空间记忆与主动感知如何协同。 “大脑”——规划与决策模型 “小脑”——感知与控制模型 深度摄像头 人工智能开发">
+   <div class="quantity"><output aria-live="polite" data-unit="项">共 10 项</output><i></i>
+
+   </div>
+
+   <div class="entries"><article class="entry" data-tight="true" data-category="自主飞行智能模型" data-search="AI 人工智能 机载高算力平台 具身智能 · 视觉语言大模型 模型要保留“用户要找什么”和“哪些位置已看清”的上下文。机上将图文检索、三维地图和候选视角评估并行执行，在离开货格前更新补拍请求。 AerialVLN 指令指代与目标分割 可见性和遮挡估计 决定下一处补拍视角 狭小空间 语言指令下的货格补拍 激光点云给出货架深度，双目标出前后遮挡，彩色与侧向画面判断标签是否可读。 机载图文模型将指令对应到具体货格。空间记忆标出已有证据，规划模块根据遮挡和视点代价筛选下一张照片。 普通单目视频保留可见画面。缺少同步深度和机上视觉语言模型，原厂配置无法把“补拍后排标签”直接转换为带可见性预测的视点请求。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 彩色图像 D435i 双目深度 环视相机（选配） Mini 4K 模拟器 机载高算力 能主动求证的具身多模态大模型 自主飞行智能模型   给无人机一句“复查后排缺货的货格”，它能否发现证据缺口，自己选择下一个观察位置？从货架窄巷出发，研究语言、三维空间记忆与主动感知如何协同。 “大脑”——规划与决策模型 “小脑”——感知与控制模型 深度摄像头 人工智能开发 ">
     <a class="art-link" href="./active-view/" aria-label="能主动求证的具身多模态大模型" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/multiview.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>01</span>自主飞行智能模型</div>
@@ -52,7 +56,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="AI 人工智能 机载高算力平台 多模态大模型 · 并发推理 同一块计算平台既要持续处理视频与点云，又要响应随时插入的问答。即使单个模型很快，队列积压和特征搬运仍会使答案晚于现场变化。 AWQ 图像与语言联合编码 点云特征更新 生成带空间依据的回答 通用课题 图文大模型与点云的并发推理 相机提供带采集时标的彩色和深度帧，雷达输出点云。电源采样记录相应时段的电压与电流，用于估算系统能耗。 视觉编码、场景地图和语言模型共享中间特征。回放展示突发请求时图像队列与点云队列各自的等待变化。 基础飞控可记录供电与控制负载。缺少图文模型、三维特征缓存与并发推理队列，无法直接比较共享编码和语言问答对地图时效的影响。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 彩色图像 电流与电压采样 PX4 + GPS 模拟器 机载高算力 多模态基础模型的机载推理系统 机载计算与飞控   一块机载计算平台能否让视频、点云和语言模型共享场景记忆，在功耗预算内持续回答正在发生的问题？ 自研高性能张量计算平台 人工智能开发 计算机视觉开发 ROS 开发">
+<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="AI 人工智能 机载高算力平台 多模态大模型 · 并发推理 同一块计算平台既要持续处理视频与点云，又要响应随时插入的问答。即使单个模型很快，队列积压和特征搬运仍会使答案晚于现场变化。 AWQ 图像与语言联合编码 点云特征更新 生成带空间依据的回答 通用课题 图文大模型与点云的并发推理 相机提供带采集时标的彩色和深度帧，雷达输出点云。电源采样记录相应时段的电压与电流，用于估算系统能耗。 视觉编码、场景地图和语言模型共享中间特征。回放展示突发请求时图像队列与点云队列各自的等待变化。 基础飞控可记录供电与控制负载。缺少图文模型、三维特征缓存与并发推理队列，无法直接比较共享编码和语言问答对地图时效的影响。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 彩色图像 电流与电压采样 PX4 + GPS 模拟器 机载高算力 多模态基础模型的机载推理系统 机载计算与飞控   一块机载计算平台能否让视频、点云和语言模型共享场景记忆，在功耗预算内持续回答正在发生的问题？ 自研高性能张量计算平台 人工智能开发 计算机视觉开发 ROS 开发 ">
     <a class="art-link" href="./inference-scheduling/" aria-label="多模态基础模型的机载推理系统" tabindex="-1"><figure class="visual photo"><img src="../assets/film/compute.webp" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>02</span>机载计算与飞控</div>
@@ -65,7 +69,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="AI 人工智能 机载高算力平台 VLA · 具身动作策略 推理延迟会改变动作对应的机身状态。把语义推理放在机载计算平台上，给 ARM 飞控发送有时标的短时目标，便于独立控制策略更新频率和飞控执行周期。 OpenVLA 视觉与语言特征融合 机身状态估计 产生短时目标序列 通用课题 VLA 运动目标与 ARM 姿态响应 彩色与深度帧提供任务目标和局部几何，IMU 记录角速度变化，供电采样对照模型运行负载。 机载视觉语言动作模型根据指令和画面输出目标序列。ARM 飞控接收有时标的运动目标，完成姿态跟踪与推力分配。 基础飞控可以执行运动目标。原套件缺少图像语言编码与机上动作生成，单凭控制日志无法验证指令理解和动作推理各自的影响。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 电流与电压采样 PX4 + GPS 模拟器 机载高算力 视觉语言动作模型与分层飞行控制 机载计算与飞控   无人机怎样把“沿目标外缘观察，再回到起点”转化为连续动作？研究视觉语言动作模型（VLA）与 ARM 飞控的分工，检验模型推理节奏对姿态响应的影响。 自研 ARM 强化学习飞控 “大脑”——规划与决策模型 强化学习飞行 强化学习训练">
+<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="AI 人工智能 机载高算力平台 VLA · 具身动作策略 推理延迟会改变动作对应的机身状态。把语义推理放在机载计算平台上，给 ARM 飞控发送有时标的短时目标，便于独立控制策略更新频率和飞控执行周期。 OpenVLA 视觉与语言特征融合 机身状态估计 产生短时目标序列 通用课题 VLA 运动目标与 ARM 姿态响应 彩色与深度帧提供任务目标和局部几何，IMU 记录角速度变化，供电采样对照模型运行负载。 机载视觉语言动作模型根据指令和画面输出目标序列。ARM 飞控接收有时标的运动目标，完成姿态跟踪与推力分配。 基础飞控可以执行运动目标。原套件缺少图像语言编码与机上动作生成，单凭控制日志无法验证指令理解和动作推理各自的影响。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 电流与电压采样 PX4 + GPS 模拟器 机载高算力 视觉语言动作模型与分层飞行控制 机载计算与飞控   无人机怎样把“沿目标外缘观察，再回到起点”转化为连续动作？研究视觉语言动作模型（VLA）与 ARM 飞控的分工，检验模型推理节奏对姿态响应的影响。 自研 ARM 强化学习飞控 “大脑”——规划与决策模型 强化学习飞行 强化学习训练 ">
     <a class="art-link" href="./policy-latency/" aria-label="视觉语言动作模型与分层飞行控制" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/motion-ai.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>03</span>机载计算与飞控</div>
@@ -78,7 +82,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="环境感知与定位" data-search="AI 人工智能 机载高算力平台 三维大模型 · 自监督学习 高频观测要在有限缓存中完成关联。机上并行计算三维特征和运动补偿，才能把一句查询对应到目标当时的位置，并保留原始观测以供复核。 Point-Bind / Point-LLM 图像与点云特征匹配 运动与时差估计 更新三维语义位置 通用课题 三维基础模型的跨模态对齐 雷达采集标定板轮廓，双目相机记录对应的图像边缘，IMU 提供角速度。先用静止片段估计安装角度偏差。 神经网络从相机和点云中提取可比较的特征。将同一标定边缘投回图像，检查时间偏移对目标空间位置的影响。 单目视频可以追踪图像边缘。原厂配置缺少同步激光点云，无法直接以三维观测验证图文模型指向的位置。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 Mini 4K 模拟器 机载高算力 面向空间智能的三维多模态基础模型 环境感知与定位   图像、点云和惯性数据以不同节奏到达。能否让神经网络从连续运动中自行学会时间对齐，并把文字、图像和三维位置映射到同一场景？ 激光雷达 深度摄像头 ROS 开发 自研高性能张量计算平台">
+<article class="entry" data-tight="false" data-category="环境感知与定位" data-search="AI 人工智能 机载高算力平台 三维大模型 · 自监督学习 高频观测要在有限缓存中完成关联。机上并行计算三维特征和运动补偿，才能把一句查询对应到目标当时的位置，并保留原始观测以供复核。 Point-Bind / Point-LLM 图像与点云特征匹配 运动与时差估计 更新三维语义位置 通用课题 三维基础模型的跨模态对齐 雷达采集标定板轮廓，双目相机记录对应的图像边缘，IMU 提供角速度。先用静止片段估计安装角度偏差。 神经网络从相机和点云中提取可比较的特征。将同一标定边缘投回图像，检查时间偏移对目标空间位置的影响。 单目视频可以追踪图像边缘。原厂配置缺少同步激光点云，无法直接以三维观测验证图文模型指向的位置。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 Mini 4K 模拟器 机载高算力 面向空间智能的三维多模态基础模型 环境感知与定位   图像、点云和惯性数据以不同节奏到达。能否让神经网络从连续运动中自行学会时间对齐，并把文字、图像和三维位置映射到同一场景？ 激光雷达 深度摄像头 ROS 开发 自研高性能张量计算平台 ">
     <a class="art-link" href="./time-alignment/" aria-label="面向空间智能的三维多模态基础模型" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/ai-flight.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>04</span>环境感知与定位</div>
@@ -91,7 +95,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 神经地图 · 空间记忆 灯塔被挡住的几秒里，视觉检索和点云定位仍要持续更新。地图常驻机上可直接比对相似墙角，避免每次查询都等待远端响应。 NICE-SLAM 神经特征与历史地图检索 点云配准与惯性更新 校正遮挡段位姿 狭小空间 折返走廊中的空间记忆检索 光学灯塔提供室内参照，雷达与双目持续观察墙角，IMU 连接相邻帧。实验评价使用另外留出的参考轨迹。 机上提取当前视角的神经特征，检索过去的局部地图，再用墙角点云和惯性预测检查候选位置。 卫星定位和惯导缺少可与历史地图比对的墙面特征。基础套件无法在灯塔遮挡时基于神经地图找回同一墙角。 Holybro X500 V2 基础套件 光学灯塔（场地配套） 惯性测量单元 Mid-360 激光雷达 D435i 双目深度 PX4 + GPS 模拟器 机载高算力 神经场景记忆与遮挡下的连续定位 动力与配套系统   折返走廊里，灯塔被墙体遮住，相似的墙角又可能指向不同位置。神经隐式地图能否把先前看过的几何与纹理变成可检索的空间记忆？ 灯塔系统 深度摄像头 “小脑”——感知与控制模型 激光雷达">
+<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 神经地图 · 空间记忆 灯塔被挡住的几秒里，视觉检索和点云定位仍要持续更新。地图常驻机上可直接比对相似墙角，避免每次查询都等待远端响应。 NICE-SLAM 神经特征与历史地图检索 点云配准与惯性更新 校正遮挡段位姿 狭小空间 折返走廊中的空间记忆检索 光学灯塔提供室内参照，雷达与双目持续观察墙角，IMU 连接相邻帧。实验评价使用另外留出的参考轨迹。 机上提取当前视角的神经特征，检索过去的局部地图，再用墙角点云和惯性预测检查候选位置。 卫星定位和惯导缺少可与历史地图比对的墙面特征。基础套件无法在灯塔遮挡时基于神经地图找回同一墙角。 Holybro X500 V2 基础套件 光学灯塔（场地配套） 惯性测量单元 Mid-360 激光雷达 D435i 双目深度 PX4 + GPS 模拟器 机载高算力 神经场景记忆与遮挡下的连续定位 动力与配套系统   折返走廊里，灯塔被墙体遮住，相似的墙角又可能指向不同位置。神经隐式地图能否把先前看过的几何与纹理变成可检索的空间记忆？ 灯塔系统 深度摄像头 “小脑”——感知与控制模型 激光雷达 ">
     <a class="art-link" href="./indoor-fusion/" aria-label="神经场景记忆与遮挡下的连续定位" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/neural-map.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>05</span>动力与配套系统</div>
@@ -104,7 +108,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="AI 人工智能 机载高算力平台 物理约束神经网络 机体载荷变化后，机上需要从短时间观测里更新构型表征，再并行比较多个运动目标的动力需求。主要计算量来自多步预测和多通道融合。 Neural-Fly 载荷与惯性特征估计 四路动力序列编码 预测后续负载和能耗 通用课题 多种载荷下的四路动力预测 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 共享神经网络从近期观测推断载荷变化，用残差修正物理模型，再对比四个通道的负载。 标配电源模块提供整机供电信息。总功率和 GPS 无法单独给出每路推力的参考值，也难以检验模型对新载荷的分路预测。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 跨载荷飞行的物理约束神经动力学 无人机整机平台   换上不同相机或调整重心后，飞行器能否从短时间的运动和电能记录中识别自身变化，预测下一段动作的动力需求？ 室外无人机 · 550 机架 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研四合一 FOC 电调">
+<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="AI 人工智能 机载高算力平台 物理约束神经网络 机体载荷变化后，机上需要从短时间观测里更新构型表征，再并行比较多个运动目标的动力需求。主要计算量来自多步预测和多通道融合。 Neural-Fly 载荷与惯性特征估计 四路动力序列编码 预测后续负载和能耗 通用课题 多种载荷下的四路动力预测 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 共享神经网络从近期观测推断载荷变化，用残差修正物理模型，再对比四个通道的负载。 标配电源模块提供整机供电信息。总功率和 GPS 无法单独给出每路推力的参考值，也难以检验模型对新载荷的分路预测。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 跨载荷飞行的物理约束神经动力学 无人机整机平台   换上不同相机或调整重心后，飞行器能否从短时间的运动和电能记录中识别自身变化，预测下一段动作的动力需求？ 室外无人机 · 550 机架 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研四合一 FOC 电调 ">
     <a class="art-link" href="./payload-balance/" aria-label="跨载荷飞行的物理约束神经动力学" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/outdoor.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>06</span>无人机整机平台</div>
@@ -117,7 +121,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 气动残差网络 · 推力反馈 四个旋翼到墙面的距离可能各不相同。机上要同步估计四路残差并及时交给外环；电调内部继续执行高频电流控制。 Neural Lander 近壁几何特征提取 电流与振动序列编码 更新各旋翼的推力偏差估计 狭小空间 近壁旋翼的神经残差估计 雷达和双目记录近壁几何，IMU 记录振动，独立测力台与电源采样记录参考推力和电流。 根据实时墙距、振动与电流估计静态推力模型的误差，分别向四路推力外环提供校正量。台架实测用于评价预测偏差。 基础调速指令和卫星位置缺少桨尖墙距与测力依据，无法直接辨识近壁气动残差并把它关联到每个旋翼。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 台架测力（实验参考） 电流与电压采样 惯性测量单元 PX4 + GPS 模拟器 机载高算力 近壁气动神经网络与直接式定推力控制 动力与配套系统   狭小空间里，墙距和机体姿态会同时改变旋翼周围的流动。神经网络能否学习转速与推力之间随环境变化的偏差，并改善直接式定推力环的跟踪表现？ 自研四合一 FOC 电调 自研 ARM 强化学习飞控 数字孪生 室内无人机 · 7–8 寸">
+<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 气动残差网络 · 推力反馈 四个旋翼到墙面的距离可能各不相同。机上要同步估计四路残差并及时交给外环；电调内部继续执行高频电流控制。 Neural Lander 近壁几何特征提取 电流与振动序列编码 更新各旋翼的推力偏差估计 狭小空间 近壁旋翼的神经残差估计 雷达和双目记录近壁几何，IMU 记录振动，独立测力台与电源采样记录参考推力和电流。 根据实时墙距、振动与电流估计静态推力模型的误差，分别向四路推力外环提供校正量。台架实测用于评价预测偏差。 基础调速指令和卫星位置缺少桨尖墙距与测力依据，无法直接辨识近壁气动残差并把它关联到每个旋翼。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 台架测力（实验参考） 电流与电压采样 惯性测量单元 PX4 + GPS 模拟器 机载高算力 近壁气动神经网络与直接式定推力控制 动力与配套系统   狭小空间里，墙距和机体姿态会同时改变旋翼周围的流动。神经网络能否学习转速与推力之间随环境变化的偏差，并改善直接式定推力环的跟踪表现？ 自研四合一 FOC 电调 自研 ARM 强化学习飞控 数字孪生 室内无人机 · 7–8 寸 ">
     <a class="art-link" href="./thrust-feedback/" aria-label="近壁气动神经网络与直接式定推力控制" tabindex="-1"><figure class="visual photo"><img src="../assets/film/thrust.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>07</span>动力与配套系统</div>
@@ -130,7 +134,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 时序 Transformer · 跨电池迁移 跨机队预训练在地面完成。机上只保留必要的历史和轻量预测头，随任务阶段更新可用能量。关键问题是与视觉模型并发时，长序列缓存是否仍有余量。 Time-Informed Transformer 单体电压与温度序列 飞行阶段与负载编码 滚动预测任务能量区间 通用课题 跨电池时序模型的单体观测 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 端侧时序模型编码单体温升、压降和当前任务负载，滚动更新剩余可用能量的预测区间。 整包电流与卫星航迹无法区分单体压降和温度变化，缺少跨电池时序模型所需的单体输入。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨机队电池时序大模型与任务能量预测 动力与配套系统   飞过相同航线的两架飞机，电池老化程度和任务负荷可能相差很大。能否从跨机队历史中学到共性，再用机上最近一段观测预测完成任务还需要多少能量？ 自研 BMS 智能电池 不间断充电平台 室外无人机 · 550 机架 自研高性能张量计算平台">
+<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 时序 Transformer · 跨电池迁移 跨机队预训练在地面完成。机上只保留必要的历史和轻量预测头，随任务阶段更新可用能量。关键问题是与视觉模型并发时，长序列缓存是否仍有余量。 Time-Informed Transformer 单体电压与温度序列 飞行阶段与负载编码 滚动预测任务能量区间 通用课题 跨电池时序模型的单体观测 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 端侧时序模型编码单体温升、压降和当前任务负载，滚动更新剩余可用能量的预测区间。 整包电流与卫星航迹无法区分单体压降和温度变化，缺少跨电池时序模型所需的单体输入。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨机队电池时序大模型与任务能量预测 动力与配套系统   飞过相同航线的两架飞机，电池老化程度和任务负荷可能相差很大。能否从跨机队历史中学到共性，再用机上最近一段观测预测完成任务还需要多少能量？ 自研 BMS 智能电池 不间断充电平台 室外无人机 · 550 机架 自研高性能张量计算平台 ">
     <a class="art-link" href="./battery-forecast/" aria-label="跨机队电池时序大模型与任务能量预测" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/bms.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>08</span>动力与配套系统</div>
@@ -143,7 +147,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 多机智能 · 神经语义通信 带宽越紧张，越需要在数据发出之前决定哪些画面有价值。机上先去重，再传增量特征和关键帧，让链路优先服务协作端尚未看清的目标。 Where2comm 本机目标与置信度估计 邻机特征和位置匹配 选择要共享的证据 通用课题 多机协作中的语义传输时效 相机和 IMU 分别保留图像与姿态的采样时刻，深度数据用于检查目标标记位置，链路日志记录消息到达和显示时刻。 各机在发送前提取空间特征，标出已有共识与需要额外证据的区域。回放以视频帧龄和遥测帧龄展示共享链路中的排队代价。 标配遥测电台能传输机体状态。基础套件缺少机载目标提取和跨机特征匹配，无法在发出图像前判断邻机是否已有同一证据。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 多机协同感知与神经语义通信 动力与配套系统   多架无人机观察同一目标时，哪些证据值得占用带宽？研究机上神经网络如何筛选互补视角，让协作端更快获得完整的场景判断。 自研图传与数据链系统 自研多平台遥控与上位机 ROS 开发 人工智能开发">
+<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 多机智能 · 神经语义通信 带宽越紧张，越需要在数据发出之前决定哪些画面有价值。机上先去重，再传增量特征和关键帧，让链路优先服务协作端尚未看清的目标。 Where2comm 本机目标与置信度估计 邻机特征和位置匹配 选择要共享的证据 通用课题 多机协作中的语义传输时效 相机和 IMU 分别保留图像与姿态的采样时刻，深度数据用于检查目标标记位置，链路日志记录消息到达和显示时刻。 各机在发送前提取空间特征，标出已有共识与需要额外证据的区域。回放以视频帧龄和遥测帧龄展示共享链路中的排队代价。 标配遥测电台能传输机体状态。基础套件缺少机载目标提取和跨机特征匹配，无法在发出图像前判断邻机是否已有同一证据。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 多机协同感知与神经语义通信 动力与配套系统   多架无人机观察同一目标时，哪些证据值得占用带宽？研究机上神经网络如何筛选互补视角，让协作端更快获得完整的场景判断。 自研图传与数据链系统 自研多平台遥控与上位机 ROS 开发 人工智能开发 ">
     <a class="art-link" href="./link-scheduling/" aria-label="多机协同感知与神经语义通信" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/semantics.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>09</span>动力与配套系统</div>
@@ -156,7 +160,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="仿真与开发平台" data-search="AI 人工智能 机载高算力平台 世界模型 · 跨机型迁移 模型训练可以用地面算力。机上需要在观测过期前，从当前隐状态并行展开几条短期预测，再用实测反馈淘汰偏差大的分支。 Dreamer 环境状态压缩 动力学隐变量估计 推演候选动作的后果 通用课题 世界模型的短时预测与构型迁移 相机保留场景观测，IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。 同步记录动作、观测和后续状态，离线学习动作条件下的状态演化。机上压缩模型用最新观测更新预测起点。 PX4 支持软件在环仿真。基础套件缺少多模态场景编码和生成式预测模块，无法独立从同一时刻推演多个备选动作的未来观测。 Holybro X500 V2 基础套件 彩色图像 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 生成式世界模型与跨机型策略迁移 仿真与开发平台   让飞行器在学到的世界模型里预演尚未执行的动作。面对新机型和新任务，哪些预测足以支持决策，哪些仍会积累误差？ 数字孪生 强化学习基座 虚拟化仿真 强化学习训练">
+<article class="entry" data-tight="false" data-category="仿真与开发平台" data-search="AI 人工智能 机载高算力平台 世界模型 · 跨机型迁移 模型训练可以用地面算力。机上需要在观测过期前，从当前隐状态并行展开几条短期预测，再用实测反馈淘汰偏差大的分支。 Dreamer 环境状态压缩 动力学隐变量估计 推演候选动作的后果 通用课题 世界模型的短时预测与构型迁移 相机保留场景观测，IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。 同步记录动作、观测和后续状态，离线学习动作条件下的状态演化。机上压缩模型用最新观测更新预测起点。 PX4 支持软件在环仿真。基础套件缺少多模态场景编码和生成式预测模块，无法独立从同一时刻推演多个备选动作的未来观测。 Holybro X500 V2 基础套件 彩色图像 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 生成式世界模型与跨机型策略迁移 仿真与开发平台   让飞行器在学到的世界模型里预演尚未执行的动作。面对新机型和新任务，哪些预测足以支持决策，哪些仍会积累误差？ 数字孪生 强化学习基座 虚拟化仿真 强化学习训练 ">
     <a class="art-link" href="./sim-transfer/" aria-label="生成式世界模型与跨机型策略迁移" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/world.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>10</span>仿真与开发平台</div>

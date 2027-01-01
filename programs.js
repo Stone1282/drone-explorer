@@ -5,7 +5,31 @@ if(index) {
   const input=index.querySelector('input');
   const output=index.querySelector('output');
   const normalize=s=>s.toLowerCase().replace(/[\s·—-]/g,'');
+  const map=index.querySelector('.course-map');
+  const directory=index.querySelector('.entries');
+  const track=index.querySelector('.area-select select');
+  const switchers=[...index.querySelectorAll('[data-view]')];
   const url=new URL(location.href);
+  let mode=map&&url.searchParams.get('view')==='map'?'map':'list';
+  if(track&&[...track.options].some(o=>o.value===url.searchParams.get('track')))track.value=url.searchParams.get('track');
+  function showMap(matches){
+    if(!map)return;
+    map.hidden=mode!=='map'||matches.size===0;
+    directory.hidden=mode==='map';
+    switchers.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+    const levels=[...map.querySelectorAll('[data-level]')];
+    const active=levels.map(h=>[...matches.values()].includes(h.dataset.level));
+    map.style.setProperty('--levels',Math.max(1,active.filter(Boolean).length));
+    levels.forEach((h,i)=>h.hidden=!active[i]);
+    for(const row of map.querySelectorAll('.map-row')){
+      row.querySelectorAll('a[data-programme]').forEach(a=>a.hidden=!matches.has(a.dataset.programme));
+      row.hidden=!row.querySelector('a[data-programme]:not([hidden])');
+      row.querySelectorAll('.map-cell').forEach((cell,i)=>{
+        cell.hidden=!active[i];
+        cell.classList.toggle('no-match',!cell.querySelector('a[data-programme]:not([hidden])'));
+      });
+    }
+  }
   const initial=url.searchParams.get('type');
   const narrow=index.querySelector('#narrow-only');
   let confined=url.searchParams.get('space')==='tight';
@@ -14,19 +38,24 @@ if(index) {
     const q=normalize(input.value);
     for(const button of options)button.setAttribute('aria-pressed',String(type===button.dataset.key));
     narrow.setAttribute('aria-pressed',String(confined));
-    let count=0,nearby=0;
+    let count=0,nearby=0,lessons=0;
+    const matches=new Map();
     for(const item of items){
-      const match=(!type||type===item.dataset.category)&&normalize(item.dataset.search).includes(q);
+      const match=(!type||type===item.dataset.category)&&(!track?.value||track.value===item.dataset.track)&&normalize(item.dataset.search).includes(q);
       const tight=item.dataset.tight==='true';
       if(match&&tight)nearby++;
       item.hidden=!match||(confined&&!tight);
-      if(!item.hidden)count++;
+      if(!item.hidden){
+        count++;
+        if(map){matches.set(item.dataset.code,item.dataset.category);lessons+=Number(item.dataset.lessons)}
+      }
     }
     narrow.querySelector('b').textContent=nearby;
-    output.textContent='共 '+count+' '+output.dataset.unit;
+    showMap(matches);
+    output.textContent='共 '+count+' '+output.dataset.unit+(map?' · '+lessons+' 门课程':'');
     index.querySelector('.empty').hidden=count!==0;
     if(update) {
-      for(const [key,value] of [['type',type],['q',input.value.trim()],['space',confined?'tight':'']]) {
+      for(const [key,value] of [['type',type],['q',input.value.trim()],['space',confined?'tight':''],['track',track?.value],['view',mode==='map'?'map':'']]) {
         if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
       }
       history.replaceState(null,'',url);
@@ -35,8 +64,10 @@ if(index) {
   options.forEach(b=>b.onclick=()=>{type=b.dataset.key;show()});
   input.value=url.searchParams.get('q')||'';
   narrow.onclick=()=>{confined=!confined;show()};
+  if(track)track.onchange=()=>show();
+  for(const btn of switchers)btn.onclick=()=>{mode=btn.dataset.view;show()};
   input.oninput=()=>show();
-  index.querySelector('.empty button').onclick=()=>{input.value='';type='';confined=false;show();input.focus()};
+  index.querySelector('.empty button').onclick=()=>{input.value='';type='';confined=false;if(track)track.value='';show();input.focus()};
   window.addEventListener('pageshow',()=>show(false));
   show(false);
 }

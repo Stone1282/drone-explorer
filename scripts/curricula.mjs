@@ -1,7 +1,8 @@
 // Each course binds the syllabus to an exercise and its hardware comparison.
-export const courses=[];
+import {expandCourses} from './course-expansion.mjs';
+const original=[];
 function programme(id,title,category,subject,art,refs,lead,project,units){
-  courses.push({id,title,category,subject,art,refs:refs.split(' '),lead,project,
+  original.push({id,title,category,subject,art,refs:refs.split(' '),lead,project,
     units:units.map(([name,goal,steps,work,exercise,comparison])=>({name,goal,steps:steps.split('|'),work,exercise,comparison}))});
 }
 
@@ -103,3 +104,4 @@ programme('digital-twin','生成式世界模型与数字孪生','研究生','航
 ['生成式世界模型','预测给定动作下的多条未来状态。','潜在状态|动作条件生成|多步不确定度','候选轨迹与预测误差带','比较不同候选动作下的未来观测。','单次航迹仅记录实际经历的动作序列。'],
 ['跨机型迁移与在线推演','比较模型校正、策略泛化和推演成本。','构型留出|迁移基准|机上短时推演','迁移评估与实验复现包','从同一转角出发对照多种模型。','缺少匹配的几何与图像记录就难以复核多模态预测。']
 ]);
+export const courses=expandCourses(original);

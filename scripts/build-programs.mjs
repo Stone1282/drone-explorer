@@ -2,6 +2,7 @@ import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {shell,esc} from './page.mjs';
 import {topics,groups} from './library.mjs';
 import {courses} from './curricula.mjs';
+import {levels,paths} from './course-expansion.mjs';
 import {research} from './research.mjs';
 import {applications} from './applications.mjs';
 import {illustration} from './plates.mjs';
@@ -11,9 +12,11 @@ import {workloads} from './ai-workloads.mjs';
 import {aiPanel,reading} from './workload-panel.mjs';
 import {icon} from '../src/icons.js';
 
+const disciplines=new Map(groups.map(g=>[g.id,g.name]));
+const unitCount=items=>items.reduce((n,t)=>n+t.units.length,0);
 const catalogs=[
   {id:'courses',name:'课程体系',heading:'高校课程体系',english:'AI Education',art:'indoor',sample:'edge-intelligence',unit:'套',data:courses,
-    intro:'10 套体系、50 门课程。从神经网络和视觉大模型实训，到在机载高算力平台上部署、验证具身智能体。'},
+    intro:`${courses.length} 套课程体系，${unitCount(courses)} 门课程。高职专科、本科、研究生各 12 套，从 AI 感知实训到飞行智能体研究。`},
   {id:'research',name:'科研方向',heading:'科研方向',english:'Embodied AI Research',art:'ai-flight',sample:'inference-scheduling',unit:'项',data:research,
     intro:'飞行器能否听懂任务、记住三维世界、推演下一步？10 个研究方向探索机载高算力平台如何支撑多模态大模型与具身智能。'},
   {id:'applications',name:'行业应用',heading:'行业应用',english:'AI in the Field',art:'inventory',unit:'项',data:applications,
@@ -21,7 +24,10 @@ const catalogs=[
 ];
 const tech=new Map(topics.map(t=>[t.id,t]));
 const catalogIds=catalogs.flatMap(s=>s.data.map(t=>t.id));
-if(new Set(catalogIds).size!==30||Object.keys(missions).length!==30)throw Error('Expected one mission per case');
+if(new Set(catalogIds).size!==catalogIds.length)throw Error('Duplicate catalog identifier');
+if(courses.length!==36||unitCount(courses)!==180||new Set(courses.flatMap(t=>t.units.map(u=>u.name))).size!==180)
+  throw Error('Expected 36 programmes with 180 distinct courses');
+for(const group of groups)if(!paths[group.id])throw Error('Missing track: '+group.id);
 const num=i=>String(i+1).padStart(2,'0');
 const forward=icon('arrow'),out=icon('external');
 function save(path,content){
@@ -40,20 +46,26 @@ for(const a of applications){
   writeFileSync(artFolder+'/'+a.id+'.svg',illustration(a.id,esc(a.title))+'\n');
 }
 for(const s of catalogs) {
-  if(s.data.length!==10||new Set(s.data.map(t=>t.id)).size!==10)throw Error('Check '+s.id);
+  if(s.id!=='courses'&&s.data.length!==10)throw Error('Check '+s.id);
   for(const [i,t] of s.data.entries()){
     t.no=num(i);
-    const profile=missions[t.id];
+    const missionId=t.caseId||t.id;
+    const profile=missions[missionId];
     if(!profile||!references[profile.ref])throw Error('Missing comparison: '+t.id);
     const general=s.id==='research'&&!profile.tight;
     t.mission={...profile,kind:profile.tight?'狭小空间':general?'通用课题':'拓展场景'};
-    t.workload=workloads[t.id];
-    if(!t.workload||t.workload.inputs.length!==8)throw Error('Missing workload: '+t.id);
+    t.workload={...workloads[missionId],...t.compute};
+    if(t.compute){
+      t.mission.question=t.question;
+      t.mission.edge='并行处理“'+t.compute.first+'”与“'+t.compute.second+'”两项任务，合并两路结果，'+t.compute.result+'。';
+      t.mission.outcome=t.compute.result+'，提交'+t.units.at(-1).work+'。';
+    }
+    if(t.workload.inputs?.length!==8)throw Error('Missing workload: '+t.id);
     if(!profile.inputs.every(k=>tech.has(sensors[k][1])))throw Error('Unknown sensor reference: '+t.id);
     if(!t.refs.every(k=>tech.has(k)))throw Error('Unknown topic '+t.id);
     t.category??=tech.get(t.refs[0]).group.name;
     if(t.units){
-      if(t.units.length!==5||t.units.some(u=>u.steps.length!==3||!u.goal||!u.work||!u.exercise||!u.comparison))throw Error('Incomplete course '+t.id);
+      if(!disciplines.has(t.track)||!t.mission.question||t.units.length!==5||t.units.some(u=>!u.name||u.steps.length!==3||u.steps.some(step=>!step)||!u.goal||!u.work||!u.exercise||!u.comparison))throw Error('Incomplete course '+t.id);
     }else if(!courses.some(c=>t.course===c.id))throw Error('Unknown curriculum '+t.id);
   }
 }
@@ -69,6 +81,7 @@ function filters(s){
   <div class="filter" aria-label="按${s.id==='courses'?'层次':'类别'}筛选" role="group">
     ${['全部',...choices].map((name,i)=>`<button type="button" data-key="${i?name:''}" aria-pressed="${!i}">${name}</button>`).join('')}
   </div>
+  ${s.id==='courses'?`<label class="area-select"><select aria-label="按技术方向筛选"><option value="">全部技术方向</option>${groups.map(g=>`<option value="${g.id}">${g.name}</option>`).join('')}</select>${icon('chev')}</label>`:''}
   <label class="search">${icon('zoom').replace(/M6\.7 10h6\.6M10 6\.7v6\.6/g,'')}<input type="search" aria-label="搜索${s.name}" placeholder="搜索${s.id==='courses'?'课程或专业':s.name}" autocomplete="off"></label>
  </div>`;
 }
@@ -76,12 +89,12 @@ const coverArt={'active-view':'multiview','inference-scheduling':'tensor','polic
 function tile(s,t,i) {
   const href='./'+t.id+'/';
   const m=t.mission;
-  const match=['AI 人工智能 机载高算力平台',t.workload.model,t.workload.why,t.paper?.[1],t.workload.first,t.workload.second,t.workload.result,m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),...(t.units||[]).map(u=>u.name)].join(' ');
+  const match=['AI 人工智能 机载高算力平台',t.workload.model,t.workload.why,t.paper?.[1],t.workload.first,t.workload.second,t.workload.result,m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),disciplines.get(t.track),...(t.units||[]).flatMap(u=>[u.name,u.goal,...u.steps])].join(' ');
   const more=t.units?`<ul class="subject-list">${t.units.map((u,j)=>`<li><a href="${href}#course-${j+1}">${u.name}</a></li>`).join('')}</ul>`:`<p>${t.lead}</p>`;
-  return `<article class="entry" data-tight="${m.tight}" data-category="${esc(t.category)}" data-search="${esc(match)}">
+  return `<article class="entry" data-tight="${m.tight}" data-category="${esc(t.category)}"${t.units?` data-track="${t.track}" data-code="${t.id}" data-lessons="${t.units.length}"`:''} data-search="${esc(match)}">
     <a class="art-link" href="${href}" aria-label="${t.title}" tabindex="-1">${artwork(t.id==='integration'?'assembly':(coverArt[t.id]||t.art),'','../',false,i)}</a>
     <div class="entry-copy">
-      <div class="entry-tag"><span>${t.no}</span>${t.operator||t.category}</div>
+      <div class="entry-tag"><span>${t.no}</span>${t.operator||t.category}${t.units?`<i></i>${disciplines.get(t.track)}`:''}</div>
       <h2><a href="${href}">${t.title}</a></h2>
       <div class="model-tag">${t.workload.model}</div>
       ${tileCase(m)}
@@ -91,6 +104,19 @@ function tile(s,t,i) {
       </div>
     </div>
   </article>`;
+}
+function courseMap(){
+  const lookup=new Map(courses.map(t=>[t.id,t]));
+  const cell=id=>{
+    const c=lookup.get(id);
+    return `<a data-programme="${id}" href="./${id}/"><small>${c.no}</small><span>${c.title}</span>${out}</a>`;
+  };
+  return `<div class="course-map" role="region" hidden aria-label="课程地图">
+   <div class="map-head"><span>技术方向</span>${levels.map(label=>`<span data-level="${label}">${label}</span>`).join('')}</div>
+   ${groups.map((g,k)=>`<section class="map-row" data-map-group="${g.id}"><h2><small>${num(k)}</small>${g.name}</h2>
+    ${paths[g.id].map((ids,i)=>`<div class="map-cell"><b>${levels[i]}</b>${ids.map(cell).join('')}</div>`).join('')}
+   </section>`).join('')}
+  </div>`;
 }
 function indexPage(s){
  const sample=s.sample?s.data.find(t=>t.id===s.sample):s.data[0];
@@ -104,7 +130,10 @@ function indexPage(s){
    </div>
    ${filters(s)}
    ${scenarios(s)}
-   <div class="quantity"><output aria-live="polite" data-unit="${s.unit}">共 10 ${s.unit}</output><i></i></div>
+   <div class="quantity"><output aria-live="polite" data-unit="${s.unit}">共 ${s.data.length} ${s.unit}${s.id==='courses'?` · ${unitCount(s.data)} 门课程`:''}</output><i></i>
+     ${s.id==='courses'?`<div class="view-switch" role="group" aria-label="课程视图"><button type="button" data-view="list" aria-pressed="true">${icon('book')}课程目录</button><button type="button" data-view="map" aria-pressed="false">${icon('grid')}课程地图</button></div>`:''}
+   </div>
+   ${s.id==='courses'?courseMap():''}
    <div class="entries">${s.data.map((t,i)=>tile(s,t,i)).join('\n')}</div>
    <div class="empty" hidden>匹配到 0 项 <button type="button">清除筛选</button></div>
  </main>`;
@@ -147,7 +176,7 @@ function sidebar(t){
  </aside>`;
 }
 function connections(s,t){
-  const related=catalogs.flatMap(other=>other.data.filter(v=>v.course===t.id).map(v=>[other,v]));
+  const related=catalogs.filter(other=>other.id!=='courses').flatMap(other=>other.data.filter(v=>v.course===t.caseId||v.id===t.caseId).map(v=>[other,v]));
   if(s.id!=='courses'||!related.length)return '';
   return `<section class="more"><h2>相关课题与应用</h2><div>${related.map(([other,v])=>`<a href="${site(other.id,v)}"><small>${other.name}</small><span>${v.title}</span>${out}</a>`).join('')}</div></section>`;
 }
@@ -156,7 +185,7 @@ function item(s,t,i){
  const content=t.units?syllabus(t):t.measures?studyBody(t):workflow(t);
  const prev=s.data[(i+s.data.length-1)%s.data.length],next=s.data[(i+1)%s.data.length];
  return `<main id="top" class="wrap program">
-   <nav class="crumb" aria-label="当前位置"><a href="../">${icon('left')}${s.name}</a><span>/</span><a href="../?type=${encodeURIComponent(t.category)}">${t.category}</a><span>/</span><b>${t.no}</b></nav>
+   <nav class="crumb" aria-label="当前位置"><a href="../">${icon('left')}${s.name}</a><span>/</span><a href="../?type=${encodeURIComponent(t.category)}">${t.category}</a><span>/</span>${t.units?`<a class="track-link" href="../?track=${t.track}&amp;view=map">${disciplines.get(t.track)}</a><span>/</span>`:''}<b>${t.no}</b></nav>
    <article>
     <div class="hero-band">
       <div class="hero-intro">
@@ -171,6 +200,7 @@ function item(s,t,i){
     ${trial(t.mission)}
     <div class="article-plan" id="outline">${content}${sidebar(t)}</div>
    </article>
+   ${t.units?`<div class="course-cross"><a href="../?view=map">${icon('grid')}查看全部课程地图</a><a href="../?view=map&amp;track=${t.track}">${disciplines.get(t.track)} · 各层次课程 ${forward}</a></div>`:''}
    ${connections(s,t)}
    <nav class="paging" aria-label="连续阅读"><a href="../${prev.id}/" title="${prev.title}">${icon('left')}${t.units?'上一套':'上一项'}</a><a href="../">全部${s.name}</a><a href="../${next.id}/" title="${next.title}">${t.units?'下一套':'下一项'} ${icon('right')}</a></nav>
  </main>`;
@@ -179,4 +209,4 @@ for(const s of catalogs){
   save(s.id,shell(indexPage(s),null,s.id,s.intro));
   s.data.forEach((t,i)=>save(s.id+'/'+t.id,shell(item(s,t,i),t,s.id)));
 }
-console.log('10 curricula with 50 syllabi, 10 research proposals and 10 application studies generated.');
+console.log(`${courses.length} curricula with ${unitCount(courses)} syllabi, ${research.length} research proposals and ${applications.length} industry studies generated.`);

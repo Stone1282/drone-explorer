@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../navigation.css">
   <script defer src="../navigation.js"></script>
   <script defer src="../library.js?v=4"></script>
-  <link rel="stylesheet" href="../programs.css?v=2"><link rel="stylesheet" href="../missions.css"><link rel="stylesheet" href="../intelligence.css"><script type="module" src="../timing.js"></script><script defer src="../programs.js?v=2"></script><script defer src="../replay.js"></script>
+  <link rel="stylesheet" href="../programs.css?v=2"><link rel="stylesheet" href="../missions.css"><link rel="stylesheet" href="../intelligence.css"><script type="module" src="../timing.js"></script><script defer src="../programs.js?v=3"></script><script defer src="../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,14 +32,18 @@
   <div class="filter" aria-label="按类别筛选" role="group">
     <button type="button" data-key="" aria-pressed="true">全部</button><button type="button" data-key="室内作业" aria-pressed="false">室内作业</button><button type="button" data-key="基础设施" aria-pressed="false">基础设施</button><button type="button" data-key="测绘与建模" aria-pressed="false">测绘与建模</button><button type="button" data-key="农业与生态" aria-pressed="false">农业与生态</button>
   </div>
+
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索行业应用" placeholder="搜索行业应用" autocomplete="off"></label>
  </div>
    <div class="space-picker">
    <button type="button" aria-pressed="false" id="narrow-only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg> 只看狭小空间 <b>8</b></button>
    <span>打开案例，切换两套配置，拖动进度条复盘同一段任务。</span>
  </div>
-   <div class="quantity"><output aria-live="polite" data-unit="项">共 10 项</output><i></i></div>
-   <div class="entries"><article class="entry" data-tight="true" data-category="室内作业" data-search="AI 人工智能 机载高算力平台 视觉语言大模型 · 三维实例记忆 无人机经过货位后，原来的补拍角度很快消失。机上需要同时保留前后排深度、历史箱码和本帧图像，才能判断是同一箱体还是另一层的相同标签。  箱码识别和指令匹配 雷达建图与货格分层 去重或发出补拍请求 狭小空间 高位货架窄巷 雷达识别立柱和横梁，双目判断箱体前后位置，彩色相机读取箱码，IMU 衔接转身过程。固定库区可用灯塔提供场地参考。 机载高算力平台并行生成货架地图和识别箱码，把每帧读数落到“巷道、层、列”上。同一箱体跨帧只保留清晰证据。 原厂航拍能拍到标签。单目照片和下视定位缺少前向三维货格信息，无法在货架巷道里直接交付已按层列去重的盘点差异表。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 光学灯塔（场地配套） Mini 4K 模拟器 机载高算力 会主动补拍的仓储盘点智能体 室内作业  仓储物流 仓管员问“后排还有哪几格没看清？”视觉语言模型把问题对应到货格。飞机经过巷道时，机载 AI 同步读码、查重，并找出需要换角度补拍的位置。 室内无人机 · 7–8 寸 灯塔系统 计算机视觉开发 “大脑”——规划与决策模型">
+   <div class="quantity"><output aria-live="polite" data-unit="项">共 10 项</output><i></i>
+
+   </div>
+
+   <div class="entries"><article class="entry" data-tight="true" data-category="室内作业" data-search="AI 人工智能 机载高算力平台 视觉语言大模型 · 三维实例记忆 无人机经过货位后，原来的补拍角度很快消失。机上需要同时保留前后排深度、历史箱码和本帧图像，才能判断是同一箱体还是另一层的相同标签。  箱码识别和指令匹配 雷达建图与货格分层 去重或发出补拍请求 狭小空间 高位货架窄巷 雷达识别立柱和横梁，双目判断箱体前后位置，彩色相机读取箱码，IMU 衔接转身过程。固定库区可用灯塔提供场地参考。 机载高算力平台并行生成货架地图和识别箱码，把每帧读数落到“巷道、层、列”上。同一箱体跨帧只保留清晰证据。 原厂航拍能拍到标签。单目照片和下视定位缺少前向三维货格信息，无法在货架巷道里直接交付已按层列去重的盘点差异表。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 光学灯塔（场地配套） Mini 4K 模拟器 机载高算力 会主动补拍的仓储盘点智能体 室内作业  仓储物流 仓管员问“后排还有哪几格没看清？”视觉语言模型把问题对应到货格。飞机经过巷道时，机载 AI 同步读码、查重，并找出需要换角度补拍的位置。 室内无人机 · 7–8 寸 灯塔系统 计算机视觉开发 “大脑”——规划与决策模型 ">
     <a class="art-link" href="./inventory/" aria-label="会主动补拍的仓储盘点智能体" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/inventory.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>01</span>仓储物流</div>
@@ -52,7 +56,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="室内作业" data-search="AI 人工智能 机载高算力平台 视觉语言模型 · 专用读数网络 图文模型理解设备类型，专用网络负责刻度与数字。多个仪表同时入镜时，边缘平台要并行保留每块表盘的清晰帧，在离开前识别串表或眩光。  铭牌识别与台账检索 指针分割与视角校正 核对读数与表号 狭小空间 管廊仪表夹道 雷达采集管线和表架，双目分开前后表排，细节相机读取表号与指针。侧视画面和惯性数据帮助跨角度关联。 机载平台按表盘平面校正透视，联合识别铭牌与读数。遇到反光时保留另一视角，并把低置信度项单列。 航拍机可记录表盘视频。下视传感器无法给出侧前方表架的深度层次，因此原厂配置无法在机上自动把相似表盘的读数归到正确的空间编号。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 细节相机（选配） 惯性测量单元 环视相机（选配） Mini 4K 模拟器 机载高算力 工业仪表多模态巡读助手 室内作业  制造业设备管理 管道挡住半块表盘，旁边还有相似设备。机上把铭牌、刻度、读数和空间位置放在一起核对，在离开仪表前判断是否需要另一张照片。 深度摄像头 计算机视觉开发 自研高性能张量计算平台 环视摄像头">
+<article class="entry" data-tight="true" data-category="室内作业" data-search="AI 人工智能 机载高算力平台 视觉语言模型 · 专用读数网络 图文模型理解设备类型，专用网络负责刻度与数字。多个仪表同时入镜时，边缘平台要并行保留每块表盘的清晰帧，在离开前识别串表或眩光。  铭牌识别与台账检索 指针分割与视角校正 核对读数与表号 狭小空间 管廊仪表夹道 雷达采集管线和表架，双目分开前后表排，细节相机读取表号与指针。侧视画面和惯性数据帮助跨角度关联。 机载平台按表盘平面校正透视，联合识别铭牌与读数。遇到反光时保留另一视角，并把低置信度项单列。 航拍机可记录表盘视频。下视传感器无法给出侧前方表架的深度层次，因此原厂配置无法在机上自动把相似表盘的读数归到正确的空间编号。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 细节相机（选配） 惯性测量单元 环视相机（选配） Mini 4K 模拟器 机载高算力 工业仪表多模态巡读助手 室内作业  制造业设备管理 管道挡住半块表盘，旁边还有相似设备。机上把铭牌、刻度、读数和空间位置放在一起核对，在离开仪表前判断是否需要另一张照片。 深度摄像头 计算机视觉开发 自研高性能张量计算平台 环视摄像头 ">
     <a class="art-link" href="./plant-meters/" aria-label="工业仪表多模态巡读助手" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/plant-meters.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>02</span>制造业设备管理</div>
@@ -65,7 +69,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 神经场景记忆 · 跨期变化检测 箱室之间外观相似，链路质量也可能变化。把历史特征和局部地图留在机上，可以在当前构件面仍可见时核对几何关系与覆盖缺口。  历史影像特征检索 本次箱室点云配准 找回同一构件面 狭小空间 桥梁箱室与横隔板孔口 雷达提取箱室截面，双目测量近处孔缘，IMU 记录穿越前后的方向变化，细节相机保存构件表面。 机上以入口参照和横隔板序列约束局部地图，将两期照片投到同一构件面，给出候选差异与复拍缺口。 基础开发套件在箱梁内部缺少可持续的卫星位置和构件面观测。飞控航迹无法直接把历史照片重新定位到具体横隔板、侧壁和高度。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） PX4 + GPS 模拟器 机载高算力 桥梁箱室的长期三维记忆 基础设施  桥梁养护 半年后重访外形相似的箱室，怎样找到上次拍过的同一块构件面？神经场景记忆检索历史视角，机上几何配准核对位置，再比较两期表面影像。 深度摄像头 激光雷达 计算机视觉开发 数字孪生">
+<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 神经场景记忆 · 跨期变化检测 箱室之间外观相似，链路质量也可能变化。把历史特征和局部地图留在机上，可以在当前构件面仍可见时核对几何关系与覆盖缺口。  历史影像特征检索 本次箱室点云配准 找回同一构件面 狭小空间 桥梁箱室与横隔板孔口 雷达提取箱室截面，双目测量近处孔缘，IMU 记录穿越前后的方向变化，细节相机保存构件表面。 机上以入口参照和横隔板序列约束局部地图，将两期照片投到同一构件面，给出候选差异与复拍缺口。 基础开发套件在箱梁内部缺少可持续的卫星位置和构件面观测。飞控航迹无法直接把历史照片重新定位到具体横隔板、侧壁和高度。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） PX4 + GPS 模拟器 机载高算力 桥梁箱室的长期三维记忆 基础设施  桥梁养护 半年后重访外形相似的箱室，怎样找到上次拍过的同一块构件面？神经场景记忆检索历史视角，机上几何配准核对位置，再比较两期表面影像。 深度摄像头 激光雷达 计算机视觉开发 数字孪生 ">
     <a class="art-link" href="./bridges/" aria-label="桥梁箱室的长期三维记忆" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/bridges.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>03</span>桥梁养护</div>
@@ -78,7 +82,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 空间问答 · 语义分割 同一排水口可能在前视图里被挡住，却出现在侧面一小段画面。机上要把多个镜头、沟沿深度和提问中的相对位置对应到同一个编号。  自然语言目标定位 侧视分割与遮挡分析 确定要复查的排水口 狭小空间 屋面风管与女儿墙夹道 雷达定位墙体与风管，双目测近处沟沿，彩色和侧视画面记录排水口周边，IMU 保留视角变化。 机载平台建立排水沟中心线，按沿线距离匹配多个视角，区分看清的沟段与仍被设备遮住的部位。 俯拍画面能查看大面积屋面。原厂单目和下视配置缺少同步侧向影像与沟沿三维坐标，无法在飞行中逐口生成带遮挡范围的复查记录。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 环视相机（选配） Mini 4K 模拟器 机载高算力 屋面排水设施的空间问答 基础设施  园区运维 “风管背后哪个排水口还需要复查？”机载模型把自然语言中的位置关系映射到沟段，结合侧视与深度判断这个排水口是否已经看清。 “大脑”——规划与决策模型 深度摄像头 环视摄像头 自研多平台遥控与上位机">
+<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 空间问答 · 语义分割 同一排水口可能在前视图里被挡住，却出现在侧面一小段画面。机上要把多个镜头、沟沿深度和提问中的相对位置对应到同一个编号。  自然语言目标定位 侧视分割与遮挡分析 确定要复查的排水口 狭小空间 屋面风管与女儿墙夹道 雷达定位墙体与风管，双目测近处沟沿，彩色和侧视画面记录排水口周边，IMU 保留视角变化。 机载平台建立排水沟中心线，按沿线距离匹配多个视角，区分看清的沟段与仍被设备遮住的部位。 俯拍画面能查看大面积屋面。原厂单目和下视配置缺少同步侧向影像与沟沿三维坐标，无法在飞行中逐口生成带遮挡范围的复查记录。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 环视相机（选配） Mini 4K 模拟器 机载高算力 屋面排水设施的空间问答 基础设施  园区运维 “风管背后哪个排水口还需要复查？”机载模型把自然语言中的位置关系映射到沟段，结合侧视与深度判断这个排水口是否已经看清。 “大脑”——规划与决策模型 深度摄像头 环视摄像头 自研多平台遥控与上位机 ">
     <a class="art-link" href="./roofs/" aria-label="屋面排水设施的空间问答" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/roofs.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>04</span>园区运维</div>
@@ -91,7 +95,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 离线多模态推理 · 事件压缩 弱链路下连续上传图像和点云会延后判断。机载计算平台一边定位一边识别与去重，先存原始证据，按链路状态发送小型事件包。  堆积物分割 断面定位与里程估计 按里程合并事件 狭小空间 排水箱涵与暗渠转弯段 雷达提取稳定的侧墙与顶板，双目观察近处堆积轮廓，IMU 衔接弯段，带补光的细节相机留存可见表面。 机载平台以入口为零点估计沿程位置，对照既有断面标出可见突出区，把重复帧合并为同一里程段的记录。 箱涵内的 GPS 航迹缺少连续参考，基础飞控又没有墙面点云，无法直接给出“入口后第几段、哪侧、哪处断面”的影像索引。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） PX4 + GPS 模拟器 机载高算力 暗渠离线巡查与三维事件索引 基础设施  市政排水与水务 箱涵转角处链路变弱，地面端仍需要知道哪一段、哪一侧出现了堆积。机载 AI 在本地持续建立断面索引，优先回传位置和关键证据。 “大脑”——规划与决策模型 激光雷达 深度摄像头 自研图传与数据链系统">
+<article class="entry" data-tight="true" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 离线多模态推理 · 事件压缩 弱链路下连续上传图像和点云会延后判断。机载计算平台一边定位一边识别与去重，先存原始证据，按链路状态发送小型事件包。  堆积物分割 断面定位与里程估计 按里程合并事件 狭小空间 排水箱涵与暗渠转弯段 雷达提取稳定的侧墙与顶板，双目观察近处堆积轮廓，IMU 衔接弯段，带补光的细节相机留存可见表面。 机载平台以入口为零点估计沿程位置，对照既有断面标出可见突出区，把重复帧合并为同一里程段的记录。 箱涵内的 GPS 航迹缺少连续参考，基础飞控又没有墙面点云，无法直接给出“入口后第几段、哪侧、哪处断面”的影像索引。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） PX4 + GPS 模拟器 机载高算力 暗渠离线巡查与三维事件索引 基础设施  市政排水与水务 箱涵转角处链路变弱，地面端仍需要知道哪一段、哪一侧出现了堆积。机载 AI 在本地持续建立断面索引，优先回传位置和关键证据。 “大脑”——规划与决策模型 激光雷达 深度摄像头 自研图传与数据链系统 ">
     <a class="art-link" href="./waterfront/" aria-label="暗渠离线巡查与三维事件索引" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/waterfront.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>05</span>市政排水与水务</div>
@@ -104,7 +108,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="测绘与建模" data-search="AI 人工智能 机载高算力平台 点云分割 · 在线三维重建 单幅图像里很难分清隔墙和堆脚。机上按仓维护稠密点云和高度网格，随新帧更新体积估计和覆盖率，在转入下一仓前确定补扫位置。  堆体语义分割 高度网格和采样密度更新 定位影响方量的观测缺口 狭小空间 封闭料棚的分仓隔墙间 雷达测量堆面和隔墙，双目补充近处堆脚，IMU 连接转向过程，彩色画面标记车辆等临时物体。 机上按隔墙分割点云，以既有地面基准计算分区高度差，实时更新覆盖缺口和当前覆盖范围内的体积估计。 基础套件记录飞机的位置与姿态，缺少堆体表面和隔墙距离。仅凭飞行高度无法生成棚内分仓高度网格或定位堆脚的漏测区。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 彩色图像 PX4 + GPS 模拟器 机载高算力 封闭料棚的在线三维盘测 测绘与建模  散料仓储 隔墙后面的堆脚最容易漏测。机载网络边采边分离隔墙、车辆和料堆，在离开分仓前标出影响方量估算的关键空缺。 激光雷达 深度摄像头 数字孪生 室内无人机 · 7–8 寸">
+<article class="entry" data-tight="true" data-category="测绘与建模" data-search="AI 人工智能 机载高算力平台 点云分割 · 在线三维重建 单幅图像里很难分清隔墙和堆脚。机上按仓维护稠密点云和高度网格，随新帧更新体积估计和覆盖率，在转入下一仓前确定补扫位置。  堆体语义分割 高度网格和采样密度更新 定位影响方量的观测缺口 狭小空间 封闭料棚的分仓隔墙间 雷达测量堆面和隔墙，双目补充近处堆脚，IMU 连接转向过程，彩色画面标记车辆等临时物体。 机上按隔墙分割点云，以既有地面基准计算分区高度差，实时更新覆盖缺口和当前覆盖范围内的体积估计。 基础套件记录飞机的位置与姿态，缺少堆体表面和隔墙距离。仅凭飞行高度无法生成棚内分仓高度网格或定位堆脚的漏测区。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 彩色图像 PX4 + GPS 模拟器 机载高算力 封闭料棚的在线三维盘测 测绘与建模  散料仓储 隔墙后面的堆脚最容易漏测。机载网络边采边分离隔墙、车辆和料堆，在离开分仓前标出影响方量估算的关键空缺。 激光雷达 深度摄像头 数字孪生 室内无人机 · 7–8 寸 ">
     <a class="art-link" href="./stockpiles/" aria-label="封闭料棚的在线三维盘测" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/stockpiles.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>06</span>散料仓储</div>
@@ -117,7 +121,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="测绘与建模" data-search="AI 人工智能 机载高算力平台 神经渲染 · 视角覆盖估计 现场算力主要用于特征检索和逐面覆盖检查。回到地面后再训练精细神经场景模型，让高质量重建拥有更多有效的实拍视角。  构件纹理编码 柱网几何与视角配准 选择缺失表面的补拍视角 狭小空间 古建檐廊与梁枋背面 雷达记录柱网，双目恢复近距层次，IMU 记录镜头方向，侧视和细节相机补充构件背面纹理。 机载平台将纹理投回局部构件模型，逐面统计成像覆盖。一面已有多张照片时，优先标出尚缺纹理的另一面。 单路航拍可留存檐下照片。缺少同步柱网点云与多方向深度参照，无法在机上判定同一梁枋的正面、背面和遮挡面分别覆盖了多少。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） 环视相机（选配） Mini 4K 模拟器 机载高算力 古建檐廊的神经重建与构件档案 测绘与建模  文博与建筑保护 梁枋背面常被廊柱遮住。无人机在现场构建构件级观测地图，把缺少原始照片的面单独列出，给后续神经场景重建补齐素材。 激光雷达 深度摄像头 环视摄像头 数字孪生">
+<article class="entry" data-tight="true" data-category="测绘与建模" data-search="AI 人工智能 机载高算力平台 神经渲染 · 视角覆盖估计 现场算力主要用于特征检索和逐面覆盖检查。回到地面后再训练精细神经场景模型，让高质量重建拥有更多有效的实拍视角。  构件纹理编码 柱网几何与视角配准 选择缺失表面的补拍视角 狭小空间 古建檐廊与梁枋背面 雷达记录柱网，双目恢复近距层次，IMU 记录镜头方向，侧视和细节相机补充构件背面纹理。 机载平台将纹理投回局部构件模型，逐面统计成像覆盖。一面已有多张照片时，优先标出尚缺纹理的另一面。 单路航拍可留存檐下照片。缺少同步柱网点云与多方向深度参照，无法在机上判定同一梁枋的正面、背面和遮挡面分别覆盖了多少。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 细节相机（选配） 环视相机（选配） Mini 4K 模拟器 机载高算力 古建檐廊的神经重建与构件档案 测绘与建模  文博与建筑保护 梁枋背面常被廊柱遮住。无人机在现场构建构件级观测地图，把缺少原始照片的面单独列出，给后续神经场景重建补齐素材。 激光雷达 深度摄像头 环视摄像头 数字孪生 ">
     <a class="art-link" href="./heritage/" aria-label="古建檐廊的神经重建与构件档案" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/heritage.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>07</span>文博与建筑保护</div>
@@ -130,7 +134,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="农业与生态" data-search="AI 人工智能 机载高算力平台 实例分割 · 时序表型学习 同一株幼苗可能连续出现在几十张图中。机上缓存近期特征与行坐标，边采集边关联身份，及时标出还需要补看的一小段苗床。  叶片和植株实例分割 深度投影与床面配准 跨帧去重与疑似缺株标记 狭小空间 温室苗床间的窄行 双目提供苗床平面和株高线索，彩色相机提取幼苗，IMU 衔接前后帧，光学灯塔可为固定温室提供坐标参考。 机上同时推理幼苗区域、估计相对苗床的位置并跨帧去重。把相互遮挡的样本与有清晰地表证据的空段分开。 航拍画面可供人工数苗。下视定位和单目影像无法直接提供侧向苗床深度与独立行坐标，原厂配置无法边采集边输出按行去重的缺株位置表。 DJI Mini 4K 原厂航拍配置 彩色图像 D435i 双目深度 惯性测量单元 光学灯塔（场地配套） Mini 4K 模拟器 机载高算力 温室幼苗表型与跨期追踪 农业与生态  设施农业与育种 同一株幼苗在两次观察之间长高、展叶，又和相邻植株重叠。用三维位置与视觉特征共同追踪，区分生长变化、重复观察和疑似缺株。 室内无人机 · 7–8 寸 灯塔系统 计算机视觉开发 人工智能开发">
+<article class="entry" data-tight="true" data-category="农业与生态" data-search="AI 人工智能 机载高算力平台 实例分割 · 时序表型学习 同一株幼苗可能连续出现在几十张图中。机上缓存近期特征与行坐标，边采集边关联身份，及时标出还需要补看的一小段苗床。  叶片和植株实例分割 深度投影与床面配准 跨帧去重与疑似缺株标记 狭小空间 温室苗床间的窄行 双目提供苗床平面和株高线索，彩色相机提取幼苗，IMU 衔接前后帧，光学灯塔可为固定温室提供坐标参考。 机上同时推理幼苗区域、估计相对苗床的位置并跨帧去重。把相互遮挡的样本与有清晰地表证据的空段分开。 航拍画面可供人工数苗。下视定位和单目影像无法直接提供侧向苗床深度与独立行坐标，原厂配置无法边采集边输出按行去重的缺株位置表。 DJI Mini 4K 原厂航拍配置 彩色图像 D435i 双目深度 惯性测量单元 光学灯塔（场地配套） Mini 4K 模拟器 机载高算力 温室幼苗表型与跨期追踪 农业与生态  设施农业与育种 同一株幼苗在两次观察之间长高、展叶，又和相邻植株重叠。用三维位置与视觉特征共同追踪，区分生长变化、重复观察和疑似缺株。 室内无人机 · 7–8 寸 灯塔系统 计算机视觉开发 人工智能开发 ">
     <a class="art-link" href="./seedlings/" aria-label="温室幼苗表型与跨期追踪" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/seedlings.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>08</span>设施农业与育种</div>
@@ -143,7 +147,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 开放词表模型 · 组件检索 新的查询可以复用机载图像特征。地面指令只需传来文字条件，机上同步检索、定位与去重，在飞出阵列前列出建议复查的组件。  文字条件与图像特征匹配 组件平面与地理坐标对齐 生成按组件编号整理的候选项 拓展场景 开阔光伏阵列 RTK 关联场地行列，雷达估计斜面和支架位置，IMU 记录拍摄姿态，细节相机记录组件表面。 机上把候选异常投到组件平面，按排、列归并重复影像，并把反光区域与可判读区域分开，生成复核顺序。 普通航拍可提供阵列照片。原厂配置缺少 RTK 改正定位和同步激光平面观测，无法在拍摄时直接将多视角异常按三维组件去重归档。 DJI Mini 4K 原厂航拍配置 RTK（选配） Mid-360 激光雷达 细节相机（选配） 惯性测量单元 Mini 4K 模拟器 机载高算力 光伏阵列的开放词表巡检 基础设施  新能源运维 运维人员临时提出“复查靠近通道、有条状遮挡的组件”。视觉语言模型检索符合描述的影像，机上把重复发现合并到同一组件。 室外无人机 · 550 机架 RTK 高精度定位 计算机视觉开发 “大脑”——规划与决策模型">
+<article class="entry" data-tight="false" data-category="基础设施" data-search="AI 人工智能 机载高算力平台 开放词表模型 · 组件检索 新的查询可以复用机载图像特征。地面指令只需传来文字条件，机上同步检索、定位与去重，在飞出阵列前列出建议复查的组件。  文字条件与图像特征匹配 组件平面与地理坐标对齐 生成按组件编号整理的候选项 拓展场景 开阔光伏阵列 RTK 关联场地行列，雷达估计斜面和支架位置，IMU 记录拍摄姿态，细节相机记录组件表面。 机上把候选异常投到组件平面，按排、列归并重复影像，并把反光区域与可判读区域分开，生成复核顺序。 普通航拍可提供阵列照片。原厂配置缺少 RTK 改正定位和同步激光平面观测，无法在拍摄时直接将多视角异常按三维组件去重归档。 DJI Mini 4K 原厂航拍配置 RTK（选配） Mid-360 激光雷达 细节相机（选配） 惯性测量单元 Mini 4K 模拟器 机载高算力 光伏阵列的开放词表巡检 基础设施  新能源运维 运维人员临时提出“复查靠近通道、有条状遮挡的组件”。视觉语言模型检索符合描述的影像，机上把重复发现合并到同一组件。 室外无人机 · 550 机架 RTK 高精度定位 计算机视觉开发 “大脑”——规划与决策模型 ">
     <a class="art-link" href="./solar/" aria-label="光伏阵列的开放词表巡检" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/solar.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>09</span>新能源运维</div>
@@ -156,7 +160,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="农业与生态" data-search="AI 人工智能 机载高算力平台 多模态变化检测 · 时序学习 林冠变化涉及大量点云与多期影像。按样方加载历史特征，在机上同时分析高度和外观，能让下一轮观察优先覆盖出现分歧的位置。  林冠纹理特征提取 点云高差与密度估计 重排优先复查的样方 拓展场景 林地样方与林冠缺口 激光雷达观测林冠结构，RTK 与 IMU 提供空间参考，彩色图像记录倒伏纹理，历史地形面提供高度基准。 机载平台把新点云与预载基准面配准，计算分区高度变化，再用影像筛选候选斑块，记录采样密度与证据。 单次可见光航拍能发现颜色变化。原厂配置缺少同步激光高度剖面，无法在机上直接把林冠高度变化与同一斑块的纹理证据配对。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 RTK（选配） 惯性测量单元 彩色图像 Mini 4K 模拟器 机载高算力 林冠变化的多模态生态监测 农业与生态  林业调查 从林冠变暗到疑似倒伏，中间还需要高度变化的证据。机上融合历史地形、当前点云与影像特征，在本轮调查中安排补看样方。 激光雷达 室外无人机 · 550 机架 计算机视觉开发 RTK 高精度定位">
+<article class="entry" data-tight="false" data-category="农业与生态" data-search="AI 人工智能 机载高算力平台 多模态变化检测 · 时序学习 林冠变化涉及大量点云与多期影像。按样方加载历史特征，在机上同时分析高度和外观，能让下一轮观察优先覆盖出现分歧的位置。  林冠纹理特征提取 点云高差与密度估计 重排优先复查的样方 拓展场景 林地样方与林冠缺口 激光雷达观测林冠结构，RTK 与 IMU 提供空间参考，彩色图像记录倒伏纹理，历史地形面提供高度基准。 机载平台把新点云与预载基准面配准，计算分区高度变化，再用影像筛选候选斑块，记录采样密度与证据。 单次可见光航拍能发现颜色变化。原厂配置缺少同步激光高度剖面，无法在机上直接把林冠高度变化与同一斑块的纹理证据配对。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 RTK（选配） 惯性测量单元 彩色图像 Mini 4K 模拟器 机载高算力 林冠变化的多模态生态监测 农业与生态  林业调查 从林冠变暗到疑似倒伏，中间还需要高度变化的证据。机上融合历史地形、当前点云与影像特征，在本轮调查中安排补看样方。 激光雷达 室外无人机 · 550 机架 计算机视觉开发 RTK 高精度定位 ">
     <a class="art-link" href="./forest/" aria-label="林冠变化的多模态生态监测" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/forest.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>10</span>林业调查</div>

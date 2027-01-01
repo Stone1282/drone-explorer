@@ -1,0 +1,98 @@
+/* A shared list and level-by-track view for the curriculum catalogue. */
+.courses .area-select{display:flex;align-items:center;position:relative;min-width:180px;margin-left:auto;color:#d7dee8}
+.area-select select{border-radius:23px;color:inherit;background:#101215;border:1px solid var(--line);appearance:none;font:inherit;font-size:14px;line-height:1.5;padding:10px 42px 10px 17px;cursor:pointer;width:100%}
+.area-select select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.area-select svg{position:absolute;right:15px;width:15px;pointer-events:none}
+.courses .space-picker{margin-bottom:13px}
+.courses .quantity{gap:15px;margin-bottom:17px}
+.courses .quantity output{font-size:15px;color:#d6dce4;font-weight:550;white-space:nowrap}
+.view-switch{display:flex;gap:4px;padding:4px;background:#121519;border-radius:10px;border:1px solid #ffffff16}
+.view-switch button{padding:9px 15px;border-radius:7px;font-size:14px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:8px;color:#aeb5bf}
+.view-switch button svg{width:16px;height:16px}
+.view-switch button:hover{color:white}
+.view-switch [aria-pressed=true]{color:#fff;background:#303640}
+.view-switch [aria-pressed=true] svg{color:#ff8a5e}
+.entry-tag i{width:1px;height:12px;background:var(--line)}
+.courses .entry-tag{flex-wrap:wrap;gap:5px 10px}
+.courses .entry-tag span{gap:10px}
+.course-map{--levels:3;border:1px solid #2c3136;background:#0c0e11;border-radius:14px;overflow:hidden}
+.map-head,.map-row{display:grid;grid-template-columns:minmax(156px, .61fr) repeat(var(--levels),minmax(0,1fr))}
+.map-head{background:#171b20;font-size:15px;font-weight:600;letter-spacing:.03em}
+.map-head span{padding:17px 20px}
+.map-row{border-top:1px solid #292f37}
+.map-row h2{display:flex;flex-direction:column;justify-content:center;font-size:17px;letter-spacing:-.025em;padding:12px 18px;margin:0;background:#101317}
+.map-row h2 small{font:500 13px/1.35 Consolas,monospace;letter-spacing:.09em;color:var(--orange);margin-bottom:6px}
+.map-cell{padding:5px 13px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #ffffff13;min-width:0}
+.map-cell>b{display:none}
+.map-cell a{display:flex;align-items:center;gap:11px;color:#d9dfe8;line-height:1.58;font-size:clamp(13px,1vw,16px);min-height:49px;height:100%;padding:10px 5px}
+.map-cell a:not([hidden])~a{border-top:1px solid #ffffff14}
+.map-cell a span{min-width:0;text-wrap:balance}
+.map-cell a small{font:500 12px Consolas,monospace;color:#8997a8}
+.map-cell a svg{width:16px;flex:none;color:#7a8796;margin-left:auto}
+.map-cell a:hover,.map-cell a:hover svg,.map-cell a:hover small{color:#ff986d}
+.map-cell.no-match:after{content:"—";color:#606a77;margin-left:6px}
+.course-cross{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:26px 0}
+.course-cross a{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#d4dce6}
+.course-cross a:hover,.course-cross svg{color:var(--orange)}
+.course-cross svg{width:17px;height:17px}
+@media(max-width:1150px){
+ .map-head,.map-row{grid-template-columns:154px repeat(var(--levels),minmax(0,1fr))}
+ .map-cell{padding:4px 9px}.map-row h2{font-size:15px;padding:10px}
+ .map-cell a{gap:6px;padding:8px 2px}
+}
+@media(max-width:980px){
+ .courses .catalog-tools{display:grid;grid-template-columns:1fr auto;gap:12px}
+ .courses .search{grid-area:1/1/2/3}
+ .courses .area-select{grid-area:2/2;min-width:168px}
+ .courses .filter{align-self:center}
+}
+@media(max-width:920px){
+ .map-head{display:none}
+ .course-map{background:transparent;border:0;border-radius:0;display:grid;gap:18px}
+ .map-row{display:block;background:#0f1216;border:1px solid #ffffff1c;border-radius:11px;overflow:hidden}
+ .map-row h2{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:17px;background:#191e25;padding:16px}
+ .map-row h2 small{margin:0}
+ .map-cell{border:0;display:grid;grid-template-columns:89px 1fr;padding:6px 16px;align-items:center}
+ .map-cell+.map-cell{border-top:1px solid #ffffff17}
+ .map-cell b{display:block;grid-row:1/3;align-self:center;font-size:13px;color:#a6c7df;font-weight:500}
+ .map-cell.no-match{display:none}
+ .map-cell a{grid-column:2;font-size:14px;min-height:42px;gap:10px}
+}
+@media(max-width:740px){
+ .courses .catalog-tools{grid-template-columns:1fr 1fr;gap:10px}
+ .courses .filter{grid-area:2/1/3/3}
+ .courses .area-select{grid-area:1/2;min-width:0;margin:0;height:100%}
+ .courses .search{grid-area:1/1;min-width:0;margin:0;padding:0 11px;gap:6px}
+ .courses .search input{font-size:13px}
+ .area-select select{font-size:13px;padding:10px 24px 10px 11px;min-height:44px}
+ .area-select svg{right:9px}
+ .courses .quantity{gap:6px}
+ .courses .quantity output{font-size:12px}
+ .view-switch{gap:2px;padding:3px;border-radius:8px}
+ .view-switch button{padding:8px;gap:5px;font-size:12px}
+ .view-switch button svg{width:14px;height:14px}
+ .courses .entry-tag{font-size:12px}
+ .map-cell{grid-template-columns:68px 1fr;padding:5px 11px}
+ .map-cell b{font-size:12px}
+ .map-cell a{gap:7px;font-size:13px}
+ .course-cross{flex-direction:column;align-items:stretch;padding-block:17px}
+ .crumb{flex-wrap:wrap;gap:6px 9px}
+}
+@media(max-width:390px){
+ .view-switch button svg{display:none}
+ .courses .quantity output{font-size:11px}
+ .view-switch button{padding-inline:7px}
+ .courses .search{padding-inline:9px}
+ .courses .search input{font-size:12px}
+ .area-select select{padding-left:7px;font-size:12px}
+}
+@media print{
+ .course-cross,.view-switch{display:none}
+ .course-map .map-row{break-inside:avoid}
+ .courses .entries[hidden],.courses .course-map[hidden]{display:none!important}
+ .course-map .map-head,.course-map .map-row{display:grid;grid-template-columns:142px repeat(var(--levels),minmax(0,1fr))}
+ .course-map .map-cell{display:flex;padding:0 6px;border-left:1px solid}
+ .course-map .map-cell a{font-size:9pt;min-height:0;padding:4pt 0}
+ .course-map .map-cell b,.course-map .map-cell svg{display:none}
+ .course-map .map-row h2{font-size:10pt;padding:5pt}
+}
