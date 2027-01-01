@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>课程体系 · Drone Explorer</title>
-  <meta name="description" content="10 套课程体系，50 门课程。按高职专科、本科和研究生三个层次编排，每套课程配一项综合实践。">
+  <meta name="description" content="10 套体系，50 门课程。在浏览器里重放窄门、泵房与连廊场景，观察机载 AI 如何融合雷达、双目和惯性数据。">
   <link rel="icon" href="../assets/mark.svg">
-  <link rel="stylesheet" href="../library.css?v=4">
+  <link rel="stylesheet" href="../library.css?v=5">
   <link rel="stylesheet" href="../navigation.css">
   <script defer src="../navigation.js"></script>
   <script defer src="../library.js?v=4"></script>
-  <link rel="stylesheet" href="../programs.css"><script defer src="../programs.js"></script>
+  <link rel="stylesheet" href="../programs.css?v=2"><link rel="stylesheet" href="../missions.css"><script defer src="../programs.js?v=2"></script><script defer src="../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -22,7 +22,8 @@
 </div></header>
 <main id="top" class="wrap program-index courses">
    <div class="hero-band">
-    <div class="hero-intro"><p class="eyebrow">Higher education</p><h1>高校课程体系</h1><p class="summary">10 套课程体系，50 门课程。按高职专科、本科和研究生三个层次编排，每套课程配一项综合实践。</p></div>
+    <div class="hero-intro"><p class="eyebrow">Higher education</p><h1>高校课程体系</h1><p class="summary">10 套体系，50 门课程。在浏览器里重放窄门、泵房与连廊场景，观察机载 AI 如何融合雷达、双目和惯性数据。</p>
+      <a class="sample-link" href="./integration/#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 体验设备间的窄门与线槽预演 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
     <figure class="visual photo"><img src="../assets/film/hero.webp" loading="eager" alt="高校课程体系"><video data-tour muted loop playsinline preload="none" poster="../assets/film/hero.webp" data-source="../assets/film/hero.mp4" aria-label="高校课程体系"></video><button class="motion-control" type="button" aria-label="播放特写"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg></span><span hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></span></button></figure>
    </div>
    <div class="catalog-tools">
@@ -31,95 +32,129 @@
   </div>
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索课程体系" placeholder="搜索课程或专业" autocomplete="off"></label>
  </div>
+   <div class="space-picker">
+   <button type="button" aria-pressed="false" id="narrow-only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg> 只看狭小空间 <b>8</b></button>
+   <span>打开案例，切换两套配置，拖动进度条复盘同一段任务。</span>
+ </div>
    <div class="quantity"><output aria-live="polite" data-unit="套">共 10 套</output><i></i></div>
-   <div class="entries"><article class="entry" data-category="高职专科" data-search="多旋翼无人机装调与维护 高职专科 无人机应用技术 · 机电一体化技术  从一张爆炸图读懂整机，把结构识图、部件选配、状态检查和维护记录串成一套实训。 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研飞行与教学模拟器 无人机结构识图 旋翼与机架匹配 机载供电与接口 传感器安装与标定 状态检查与维护">
+   <div class="entries"><article class="entry" data-tight="true" data-category="高职专科" data-search="狭小空间 设备间的窄门与线槽 雷达描出门框和墙边线槽，双目补充近处凸起的深度，IMU 记录机身倾角。机架、桨盘和支架的外形来自装配模型。 机载平台按时间对齐点云和深度图，把不同姿态下的机体外形投到同一截面，标出哪一侧、哪个部件最接近门框。 基础套件可以记录姿态与卫星位置。缺少门框点云和近距深度输入，单凭这些记录无法判断相机支架经过线槽时的局部余量。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 多旋翼无人机装调与维护 高职专科 无人机应用技术 · 机电一体化技术  一架静态尺寸合适的飞机，带上相机支架后能否通过窄门？从三维装配、传感器标定到门框余量图，完成一次整机交接。 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研飞行与教学模拟器 无人机结构识图 旋翼与机架匹配 机载供电与接口 传感器安装与标定 状态检查与维护">
     <a class="art-link" href="./integration/" aria-label="多旋翼无人机装调与维护" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/assembly.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>01</span>高职专科</div>
       <h2><a href="./integration/">多旋翼无人机装调与维护</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 设备间的窄门与线槽</div><div class="sensor-hint">Mid-360 · D435i · IMU</div>
       <ul class="subject-list"><li><a href="./integration/#course-1">无人机结构识图</a></li><li><a href="./integration/#course-2">旋翼与机架匹配</a></li><li><a href="./integration/#course-3">机载供电与接口</a></li><li><a href="./integration/#course-4">传感器安装与标定</a></li><li><a href="./integration/#course-5">状态检查与维护</a></li></ul>
-      <a class="entry-action" href="./integration/" aria-label="查看多旋翼无人机装调与维护">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./integration/" aria-label="查看多旋翼无人机装调与维护">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./integration/#replay" aria-label="设备间的窄门与线槽场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="高职专科" data-search="无人机航测与三维建模 高职专科 测绘地理信息技术 · 摄影测量与遥感技术  以一组校园航片和点云为素材，完成测区设计、数据整理、三维重建与成果检查。 室外无人机 · 550 机架 RTK 高精度定位 激光雷达 测区识读与坐标基础 航摄任务设计 RTK 数据与影像关联 影像重建与点云处理 测绘成果质量检查">
+<article class="entry" data-tight="false" data-category="高职专科" data-search="拓展场景 校园广场与建筑立面 RTK 提供室外位置参考，IMU 提供姿态变化，雷达采集立面几何，细节相机记录可读纹理。 机载平台把点云按立面分块，将已拍影像投回各块，区分几何覆盖与纹理覆盖，实时生成待补拍清单。 原厂相机可采集多视角照片，供后续摄影测量使用。下视感知缺少立面激光回波，原厂配置无法在机上给出同步的点云覆盖缺口图。 DJI Mini 4K 原厂航拍配置 RTK（选配） Mid-360 激光雷达 惯性测量单元 细节相机（选配） Mini 4K 模拟器 机载高算力 无人机航测与三维建模 高职专科 测绘地理信息技术 · 摄影测量与遥感技术  在同一测区把俯视航片与立面点云对齐。学生在采集过程中就能定位屋檐下的漏测区，规划下一组补拍视角。 室外无人机 · 550 机架 RTK 高精度定位 激光雷达 测区识读与坐标基础 航摄任务设计 RTK 数据与影像关联 影像重建与点云处理 测绘成果质量检查">
     <a class="art-link" href="./survey/" aria-label="无人机航测与三维建模" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/rtk.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>02</span>高职专科</div>
       <h2><a href="./survey/">无人机航测与三维建模</a></h2>
+      <div class="tile-case"><span>拓展场景</span> 校园广场与建筑立面</div><div class="sensor-hint">RTK · Mid-360 · IMU</div>
       <ul class="subject-list"><li><a href="./survey/#course-1">测区识读与坐标基础</a></li><li><a href="./survey/#course-2">航摄任务设计</a></li><li><a href="./survey/#course-3">RTK 数据与影像关联</a></li><li><a href="./survey/#course-4">影像重建与点云处理</a></li><li><a href="./survey/#course-5">测绘成果质量检查</a></li></ul>
-      <a class="entry-action" href="./survey/" aria-label="查看无人机航测与三维建模">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./survey/" aria-label="查看无人机航测与三维建模">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./survey/#replay" aria-label="校园广场与建筑立面场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="高职专科" data-search="智能巡检与地面站应用 高职专科 无人机测绘技术 · 智能控制技术  围绕一次园区巡查，从任务描述、地面站操作到证据整理，练习把飞行记录转化为可以复核的工单。 “大脑”——规划与决策模型 自研多平台遥控与上位机 自研图传与数据链系统 巡检需求与点位设计 地面站任务编排 图传与遥测判读 图像取证与缺陷复核 巡检报告与工单流转">
+<article class="entry" data-tight="true" data-category="高职专科" data-search="狭小空间 泵房表排夹道 前向彩色画面读取表号，双目区分前后两排仪表，IMU 记录转身角度，侧向相机保留暂时离开主画面的仪表。 机载平台先按深度分层，再并行执行字符识别、表盘匹配和清晰帧筛选，按表号合并同一设备的多次观察。 航拍视频可供人工逐帧读表。单目画面与下视感知无法直接提供前后表排的逐像素深度，也无法在飞行中自动生成按表号去重的空间台账。 DJI Mini 4K 原厂航拍配置 D435i 双目深度 彩色图像 惯性测量单元 环视相机（选配） Mini 4K 模拟器 机载高算力 智能巡检与地面站应用 高职专科 无人机测绘技术 · 智能控制技术  沿着狭窄的泵房表排巡读。把一排相似表盘逐一对应到设备编号，读数、原图与补拍原因一起交给地面站。 “大脑”——规划与决策模型 自研多平台遥控与上位机 自研图传与数据链系统 巡检需求与点位设计 地面站任务编排 图传与遥测判读 图像取证与缺陷复核 巡检报告与工单流转">
     <a class="art-link" href="./inspection/" aria-label="智能巡检与地面站应用" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/console.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>03</span>高职专科</div>
       <h2><a href="./inspection/">智能巡检与地面站应用</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 泵房表排夹道</div><div class="sensor-hint">D435i · 彩色图像 · IMU</div>
       <ul class="subject-list"><li><a href="./inspection/#course-1">巡检需求与点位设计</a></li><li><a href="./inspection/#course-2">地面站任务编排</a></li><li><a href="./inspection/#course-3">图传与遥测判读</a></li><li><a href="./inspection/#course-4">图像取证与缺陷复核</a></li><li><a href="./inspection/#course-5">巡检报告与工单流转</a></li></ul>
-      <a class="entry-action" href="./inspection/" aria-label="查看智能巡检与地面站应用">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./inspection/" aria-label="查看智能巡检与地面站应用">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./inspection/#replay" aria-label="泵房表排夹道场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="本科" data-search="嵌入式系统与飞行控制 本科 自动化 · 飞行器控制与信息工程  从四旋翼动力学走到 ARM 端控制任务，理解姿态估计、控制分配与实时调度怎样共同影响飞行响应。 自研 ARM 强化学习飞控 “小脑”——感知与控制模型 强化学习飞行 四旋翼建模与坐标变换 ARM 实时系统设计 惯性测量与姿态估计 姿态控制与推力分配 飞控软件在环验证">
+<article class="entry" data-tight="true" data-category="本科" data-search="狭小空间 低梁与连续门框 激光雷达给出两侧门柱，双目测量前向横梁的距离，IMU 记录俯仰和角速度。三路观测按采样时间排齐。 机载平台以独立线程构建局部截面、更新运动目标并记录消息时刻。ARM 飞控执行快速姿态控制，日志保留请求到执行的对应关系。 PX4 飞控可以记录姿态与控制输出。基础 GPS 配置缺少梁底距离和门框几何，无法把一条减速指令追溯到触发它的三维观测。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 嵌入式系统与飞行控制 本科 自动化 · 飞行器控制与信息工程  让学生追踪一次低梁前的减速请求，从深度帧、局部几何到 ARM 控制周期，查出响应延迟发生在哪一段。 自研 ARM 强化学习飞控 “小脑”——感知与控制模型 强化学习飞行 四旋翼建模与坐标变换 ARM 实时系统设计 惯性测量与姿态估计 姿态控制与推力分配 飞控软件在环验证">
     <a class="art-link" href="./flight-control/" aria-label="嵌入式系统与飞行控制" tabindex="-1"><figure class="visual photo"><img src="../assets/film/flight.webp" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>04</span>本科</div>
       <h2><a href="./flight-control/">嵌入式系统与飞行控制</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 低梁与连续门框</div><div class="sensor-hint">Mid-360 · D435i · IMU</div>
       <ul class="subject-list"><li><a href="./flight-control/#course-1">四旋翼建模与坐标变换</a></li><li><a href="./flight-control/#course-2">ARM 实时系统设计</a></li><li><a href="./flight-control/#course-3">惯性测量与姿态估计</a></li><li><a href="./flight-control/#course-4">姿态控制与推力分配</a></li><li><a href="./flight-control/#course-5">飞控软件在环验证</a></li></ul>
-      <a class="entry-action" href="./flight-control/" aria-label="查看嵌入式系统与飞行控制">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./flight-control/" aria-label="查看嵌入式系统与飞行控制">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./flight-control/#replay" aria-label="低梁与连续门框场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="本科" data-search="电机驱动与电池管理 本科 电气工程及其自动化 · 新能源科学与工程  沿电池、电调、电机和螺旋桨的能量路径，研究电流控制、直接式定推力环及电池状态估计。 自研四合一 FOC 电调 自研 BMS 智能电池 不间断充电平台 无刷电机与桨叶负载 磁场定向控制基础 直接式定推力环控制 BMS 与剩余能量估计 四通道动力系统评估">
+<article class="entry" data-tight="false" data-category="本科" data-search="拓展场景 旋翼测力台与电源台架 测力台提供独立推力参考，电压、电流和单体温度记录供电变化，IMU 记录振动。训练数据来自台架或合成记录。 机载计算平台离线重放同一组指令，按通道计算推力残差、能量积分与饱和区间。电调本身负责快速电流调节。 套件中的常规电调与整机电源测量能反映指令和供电变化。缺少独立推力观测，无法从总电流和 GPS 反推出每个旋翼的实测推力误差。 Holybro X500 V2 基础套件 台架测力（实验参考） 电流与电压采样 单体电压与温度（选配） 惯性测量单元 PX4 + GPS 模拟器 机载高算力 电机驱动与电池管理 本科 电气工程及其自动化 · 新能源科学与工程  把电机转速、电流和旋翼实际推力放在同一条时间轴上。用台架参考测力数据比较转速控制与直接式定推力环。 自研四合一 FOC 电调 自研 BMS 智能电池 不间断充电平台 无刷电机与桨叶负载 磁场定向控制基础 直接式定推力环控制 BMS 与剩余能量估计 四通道动力系统评估">
     <a class="art-link" href="./motor-drive/" aria-label="电机驱动与电池管理" tabindex="-1"><figure class="visual photo"><img src="../assets/film/thrust.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>05</span>本科</div>
       <h2><a href="./motor-drive/">电机驱动与电池管理</a></h2>
+      <div class="tile-case"><span>拓展场景</span> 旋翼测力台与电源台架</div><div class="sensor-hint">台架测力 · 电流与电压采样 · 单体电压与温度</div>
       <ul class="subject-list"><li><a href="./motor-drive/#course-1">无刷电机与桨叶负载</a></li><li><a href="./motor-drive/#course-2">磁场定向控制基础</a></li><li><a href="./motor-drive/#course-3">直接式定推力环控制</a></li><li><a href="./motor-drive/#course-4">BMS 与剩余能量估计</a></li><li><a href="./motor-drive/#course-5">四通道动力系统评估</a></li></ul>
-      <a class="entry-action" href="./motor-drive/" aria-label="查看电机驱动与电池管理">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./motor-drive/" aria-label="查看电机驱动与电池管理">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./motor-drive/#replay" aria-label="旋翼测力台与电源台架场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="本科" data-search="多传感器融合与自主定位 本科 机器人工程 · 导航工程  以激光雷达、双目深度相机和惯性观测为主线，完成标定、点云配准和室内外定位质量评估。 激光雷达 深度摄像头 灯塔系统 传感器几何与时间同步 双目视觉与深度恢复 激光雷达与点云配准 惯性导航与状态融合 室内外定位评估">
+<article class="entry" data-tight="true" data-category="本科" data-search="狭小空间 L 形走廊盲角 雷达给出墙面轮廓，双目提供局部深度，IMU 衔接短时运动。光学灯塔在本课中单独保留，作为独立参考。 机载平台同步配准点云、跟踪视觉特征并估计局部位姿，将转角前后的结果映射到统一场地坐标。 基础飞控能输出惯性测量和卫星解。卫星位置中断时，单靠这两路数据无法持续观测墙面相对位置并建立可复查的局部几何地图。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 光学灯塔（场地配套） PX4 + GPS 模拟器 机载高算力 多传感器融合与自主定位 本科 机器人工程 · 导航工程  在卫星信号受遮挡的转角，比较单一观测和多传感器融合得到的轨迹，找出漂移从哪一帧开始。 激光雷达 深度摄像头 灯塔系统 传感器几何与时间同步 双目视觉与深度恢复 激光雷达与点云配准 惯性导航与状态融合 室内外定位评估">
     <a class="art-link" href="./perception/" aria-label="多传感器融合与自主定位" tabindex="-1"><figure class="visual photo"><img src="../assets/film/radar.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>06</span>本科</div>
       <h2><a href="./perception/">多传感器融合与自主定位</a></h2>
+      <div class="tile-case"><span>狭小空间</span> L 形走廊盲角</div><div class="sensor-hint">Mid-360 · D435i · IMU</div>
       <ul class="subject-list"><li><a href="./perception/#course-1">传感器几何与时间同步</a></li><li><a href="./perception/#course-2">双目视觉与深度恢复</a></li><li><a href="./perception/#course-3">激光雷达与点云配准</a></li><li><a href="./perception/#course-4">惯性导航与状态融合</a></li><li><a href="./perception/#course-5">室内外定位评估</a></li></ul>
-      <a class="entry-action" href="./perception/" aria-label="查看多传感器融合与自主定位">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./perception/" aria-label="查看多传感器融合与自主定位">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./perception/#replay" aria-label="L 形走廊盲角场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="本科" data-search="ROS 2 与机器人视觉开发 本科 计算机科学与技术 · 智能科学与技术  让一帧图像经过 ROS 2 节点、视觉识别和坐标变换，最终在地图上形成可追溯的目标标记。 ROS 开发 计算机视觉开发 环视摄像头 自研图传与数据链系统 ROS 2 节点与通信 图像处理与数据标注 视觉检测与多帧关联 三维目标定位 机器人数据回放">
+<article class="entry" data-tight="true" data-category="本科" data-search="狭小空间 双排货架窄巷 前向彩色图像提取箱码，双目测量货格深度，环视相机接续侧面视角，IMU 给出转动方向。 机载平台订阅多路图像和位姿，按时间查询坐标变换，在三维货格中完成目标关联和重复记录合并。 单路航拍视频能拍到箱码。缺少同步侧视与前向深度，无法直接重放前后两个相机之间的身份交接，或验证同一货格的三维归属。 DJI Mini 4K 原厂航拍配置 彩色图像 D435i 双目深度 环视相机（选配） 惯性测量单元 Mini 4K 模拟器 机载高算力 ROS 2 与机器人视觉开发 本科 计算机科学与技术 · 智能科学与技术  让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。 ROS 开发 计算机视觉开发 环视摄像头 自研图传与数据链系统 ROS 2 节点与通信 图像处理与数据标注 视觉检测与多帧关联 三维目标定位 机器人数据回放">
     <a class="art-link" href="./robotics/" aria-label="ROS 2 与机器人视觉开发" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/ros.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>07</span>本科</div>
       <h2><a href="./robotics/">ROS 2 与机器人视觉开发</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 双排货架窄巷</div><div class="sensor-hint">彩色图像 · D435i · 环视相机</div>
       <ul class="subject-list"><li><a href="./robotics/#course-1">ROS 2 节点与通信</a></li><li><a href="./robotics/#course-2">图像处理与数据标注</a></li><li><a href="./robotics/#course-3">视觉检测与多帧关联</a></li><li><a href="./robotics/#course-4">三维目标定位</a></li><li><a href="./robotics/#course-5">机器人数据回放</a></li></ul>
-      <a class="entry-action" href="./robotics/" aria-label="查看ROS 2 与机器人视觉开发">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./robotics/" aria-label="查看ROS 2 与机器人视觉开发">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./robotics/#replay" aria-label="双排货架窄巷场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="研究生" data-search="机载张量计算与模型部署 研究生 电子信息 · 人工智能  研究机载资源约束下的模型压缩、推理调度和持续运行性能，追踪从传感器采集到推理结果被使用的全过程。 自研高性能张量计算平台 人工智能开发 计算机视觉开发 机载计算体系结构 模型量化与误差分析 多任务推理调度 端侧能效与散热评估 模型发布与实验复现">
+<article class="entry" data-tight="true" data-category="研究生" data-search="狭小空间 管廊多仪表密集段 雷达持续观测管廊形状，双目和彩色相机提供近距仪表区域，IMU 衔接连续帧。 机载高算力平台并发运行点云配准、图像推理和深度关联。通过相同回放比较调度策略对最晚交付帧的影响。 基础飞控可计量控制任务的周期。套件缺少多路视觉、点云输入与伴随计算负载，无法在本机复现张量推理挤占点云处理时间的现象。 Holybro X500 V2 基础套件 Mid-360 激光雷达 彩色图像 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 机载张量计算与模型部署 研究生 电子信息 · 人工智能  多块仪表同时进入狭小管廊的视场，点云配准和表号识别争用算力。用这段输入找出感知结果在队列里等了多久。 自研高性能张量计算平台 人工智能开发 计算机视觉开发 机载计算体系结构 模型量化与误差分析 多任务推理调度 端侧能效与散热评估 模型发布与实验复现">
     <a class="art-link" href="./edge-intelligence/" aria-label="机载张量计算与模型部署" tabindex="-1"><figure class="visual photo"><img src="../assets/film/compute.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>08</span>研究生</div>
       <h2><a href="./edge-intelligence/">机载张量计算与模型部署</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 管廊多仪表密集段</div><div class="sensor-hint">Mid-360 · 彩色图像 · D435i</div>
       <ul class="subject-list"><li><a href="./edge-intelligence/#course-1">机载计算体系结构</a></li><li><a href="./edge-intelligence/#course-2">模型量化与误差分析</a></li><li><a href="./edge-intelligence/#course-3">多任务推理调度</a></li><li><a href="./edge-intelligence/#course-4">端侧能效与散热评估</a></li><li><a href="./edge-intelligence/#course-5">模型发布与实验复现</a></li></ul>
-      <a class="entry-action" href="./edge-intelligence/" aria-label="查看机载张量计算与模型部署">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./edge-intelligence/" aria-label="查看机载张量计算与模型部署">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./edge-intelligence/#replay" aria-label="管廊多仪表密集段场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="研究生" data-search="强化学习与自主飞行 研究生 控制科学与工程 · 人工智能  围绕悬停和轨迹跟踪任务，把策略训练、独立评估与 ARM 端推理放在同一组实验条件下比较。 强化学习训练 强化学习飞行 自研 ARM 强化学习飞控 飞行控制的序贯决策建模 策略优化与训练诊断 动力学随机化与泛化 强化学习策略的端侧执行 策略评价与失败复盘">
+<article class="entry" data-tight="true" data-category="研究生" data-search="狭小空间 连续窄门与侧向扰动 双目测门框，雷达补充左右墙距，IMU 给出运动趋势，场地灯塔用于复核横向位置。 机载平台从同步观测生成策略输入，ARM 端执行推理。回放时将动作与门柱位置重新对齐，统计偏移恢复和控制代价。 基础套件可以比较姿态跟踪曲线，但 GPS 和惯导没有门柱轮廓，无法评价同一姿态误差在不同门宽下对应的桨盘余量。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 惯性测量单元 光学灯塔（场地配套） PX4 + GPS 模拟器 机载高算力 强化学习与自主飞行 研究生 控制科学与工程 · 人工智能  把通过连续窄门时的横向误差和门柱余量一起作为策略评估依据，比较强化学习策略与基线控制器的恢复过程。 强化学习训练 强化学习飞行 自研 ARM 强化学习飞控 飞行控制的序贯决策建模 策略优化与训练诊断 动力学随机化与泛化 强化学习策略的端侧执行 策略评价与失败复盘">
     <a class="art-link" href="./learning-control/" aria-label="强化学习与自主飞行" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/rl-flight.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>09</span>研究生</div>
       <h2><a href="./learning-control/">强化学习与自主飞行</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 连续窄门与侧向扰动</div><div class="sensor-hint">D435i · Mid-360 · IMU</div>
       <ul class="subject-list"><li><a href="./learning-control/#course-1">飞行控制的序贯决策建模</a></li><li><a href="./learning-control/#course-2">策略优化与训练诊断</a></li><li><a href="./learning-control/#course-3">动力学随机化与泛化</a></li><li><a href="./learning-control/#course-4">强化学习策略的端侧执行</a></li><li><a href="./learning-control/#course-5">策略评价与失败复盘</a></li></ul>
-      <a class="entry-action" href="./learning-control/" aria-label="查看强化学习与自主飞行">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./learning-control/" aria-label="查看强化学习与自主飞行">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./learning-control/#replay" aria-label="连续窄门与侧向扰动场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article>
-<article class="entry" data-category="研究生" data-search="数字孪生与虚拟仿真实验 研究生 航空宇航科学与技术 · 机械工程  以特定机体的配置和记录为依据，研究如何辨识模型、解释仿真偏差，并用独立数据验证校正结果。 数字孪生 虚拟化仿真 强化学习基座 机体档案与参数化建模 虚拟传感器与场景构建 动力系统辨识 仿真偏差与模型校正 并行仿真与基准实验">
+<article class="entry" data-tight="true" data-category="研究生" data-search="狭小空间 地下连廊的重复弯段 雷达和深度相机记录弯段形状，IMU 记录转向，电流与电压记录动力负载。每段记录关联同一机体版本。 机载平台建立走廊片段索引，把感知帧、控制请求和功率曲线打包，供数字孪生模型按原始时间重放。 基础飞行日志能复盘姿态和供电。缺少同步的走廊几何，无法把轨迹偏差定位到具体墙段，也无法分离几何配准误差与动力模型残差。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 电流与电压采样 PX4 + GPS 模拟器 机载高算力 数字孪生与虚拟仿真实验 研究生 航空宇航科学与技术 · 机械工程  把一架飞机在地下连廊里的记录带回模拟器。区分地图错位、传感时间偏差与动力响应滞后造成的轨迹分离。 数字孪生 虚拟化仿真 强化学习基座 机体档案与参数化建模 虚拟传感器与场景构建 动力系统辨识 仿真偏差与模型校正 并行仿真与基准实验">
     <a class="art-link" href="./digital-twin/" aria-label="数字孪生与虚拟仿真实验" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/twin.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>10</span>研究生</div>
       <h2><a href="./digital-twin/">数字孪生与虚拟仿真实验</a></h2>
+      <div class="tile-case"><span>狭小空间</span> 地下连廊的重复弯段</div><div class="sensor-hint">Mid-360 · D435i · IMU</div>
       <ul class="subject-list"><li><a href="./digital-twin/#course-1">机体档案与参数化建模</a></li><li><a href="./digital-twin/#course-2">虚拟传感器与场景构建</a></li><li><a href="./digital-twin/#course-3">动力系统辨识</a></li><li><a href="./digital-twin/#course-4">仿真偏差与模型校正</a></li><li><a href="./digital-twin/#course-5">并行仿真与基准实验</a></li></ul>
-      <a class="entry-action" href="./digital-twin/" aria-label="查看数字孪生与虚拟仿真实验">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="case-actions"><a class="entry-action" href="./digital-twin/" aria-label="查看数字孪生与虚拟仿真实验">查看 5 门课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./digital-twin/#replay" aria-label="地下连廊的重复弯段场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      </div>
     </div>
   </article></div>
    <div class="empty" hidden>匹配到 0 项 <button type="button">清除筛选</button></div>

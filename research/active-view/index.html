@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>遮挡条件下的巡检视点规划 · Drone Explorer</title>
-  <meta name="description" content="当关键目标被遮挡时，怎样选择下一个观察位置，才能用有限的航程获得更多有效证据？">
+  <title>货架窄巷的遮挡与补拍视点规划 · Drone Explorer</title>
+  <meta name="description" content="箱体挡住后排标签时，哪一个补拍位置能以更短的移动距离获取新证据？比较固定路线与机上实时选点。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,20 +26,81 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">Research</p>
-        <h1>遮挡条件下的巡检视点规划</h1><p class="summary">当关键目标被遮挡时，怎样选择下一个观察位置，才能用有限的航程获得更多有效证据？</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>货架窄巷的遮挡与补拍视点规划</h1><p class="summary">箱体挡住后排标签时，哪一个补拍位置能以更短的移动距离获取新证据？比较固定路线与机上实时选点。</p>
+        <div class="equipment"><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/surround/">环视相机（选配）</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/brain.svg" loading="eager" alt="遮挡条件下的巡检视点规划"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/brain.svg" loading="eager" alt="货架窄巷的遮挡与补拍视点规划"></figure>
     </div>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>对照方案</h2><p>以固定观察点顺序作为基线，与按新增可见面积选择视点、同时计入绕行距离的两种策略比较。</p></section><section class="brief"><h2>实验设计</h2><p>在虚拟园区内布置相同的一组巡查对象，逐级改变遮挡比例。各策略共享起点、可选视点和航程预算。以事先标注的可见范围判定取证是否有效，单独统计重复访问。</p></section>
+    <section class="case-lab" id="replay" data-reference="camera">
+  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>窄巷货架的遮挡货格</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">Mini 4K</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="窄巷货架的遮挡货格 · 合成数据回放" data-x="321" data-y="90" data-layout="rack">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><rect class="surface" x="22" y="20" width="60" height="56" rx="3"/><rect class="detail" x="28" y="27" width="46" height="36" rx="3"/><rect class="slot" x="48" y="60" width="23" height="6" rx="3"/><rect class="surface" x="89" y="20" width="60" height="56" rx="3"/><rect class="detail" x="95" y="27" width="46" height="36" rx="3"/><rect class="slot" x="115" y="60" width="23" height="6" rx="3"/><rect class="surface" x="156" y="20" width="60" height="56" rx="3"/><rect class="detail" x="162" y="27" width="46" height="36" rx="3"/><rect class="slot" x="182" y="60" width="23" height="6" rx="3"/><rect class="surface" x="223" y="20" width="60" height="56" rx="3"/><rect class="detail" x="229" y="27" width="46" height="36" rx="3"/><rect class="slot" x="249" y="60" width="23" height="6" rx="3"/><rect class="surface" x="290" y="20" width="60" height="56" rx="3"/><rect class="detail" x="296" y="27" width="46" height="36" rx="3"/><rect class="slot" x="316" y="60" width="23" height="6" rx="3"/><rect class="surface" x="357" y="20" width="60" height="56" rx="3"/><rect class="detail" x="363" y="27" width="46" height="36" rx="3"/><rect class="slot" x="383" y="60" width="23" height="6" rx="3"/><rect class="surface" x="424" y="20" width="60" height="56" rx="3"/><rect class="detail" x="430" y="27" width="46" height="36" rx="3"/><rect class="slot" x="450" y="60" width="23" height="6" rx="3"/><rect class="surface" x="491" y="20" width="60" height="56" rx="3"/><rect class="detail" x="497" y="27" width="46" height="36" rx="3"/><rect class="slot" x="517" y="60" width="23" height="6" rx="3"/><rect class="surface" x="558" y="20" width="60" height="56" rx="3"/><rect class="detail" x="564" y="27" width="46" height="36" rx="3"/><rect class="slot" x="584" y="60" width="23" height="6" rx="3"/><rect class="surface" x="22" y="225" width="60" height="56" rx="3"/><rect class="detail" x="28" y="232" width="46" height="36" rx="3"/><rect class="slot" x="48" y="265" width="23" height="6" rx="3"/><rect class="surface" x="89" y="225" width="60" height="56" rx="3"/><rect class="detail" x="95" y="232" width="46" height="36" rx="3"/><rect class="slot" x="115" y="265" width="23" height="6" rx="3"/><rect class="surface" x="156" y="225" width="60" height="56" rx="3"/><rect class="detail" x="162" y="232" width="46" height="36" rx="3"/><rect class="slot" x="182" y="265" width="23" height="6" rx="3"/><rect class="surface" x="223" y="225" width="60" height="56" rx="3"/><rect class="detail" x="229" y="232" width="46" height="36" rx="3"/><rect class="slot" x="249" y="265" width="23" height="6" rx="3"/><rect class="surface" x="290" y="225" width="60" height="56" rx="3"/><rect class="detail" x="296" y="232" width="46" height="36" rx="3"/><rect class="slot" x="316" y="265" width="23" height="6" rx="3"/><rect class="surface" x="357" y="225" width="60" height="56" rx="3"/><rect class="detail" x="363" y="232" width="46" height="36" rx="3"/><rect class="slot" x="383" y="265" width="23" height="6" rx="3"/><rect class="surface" x="424" y="225" width="60" height="56" rx="3"/><rect class="detail" x="430" y="232" width="46" height="36" rx="3"/><rect class="slot" x="450" y="265" width="23" height="6" rx="3"/><rect class="surface" x="491" y="225" width="60" height="56" rx="3"/><rect class="detail" x="497" y="232" width="46" height="36" rx="3"/><rect class="slot" x="517" y="265" width="23" height="6" rx="3"/><rect class="surface" x="558" y="225" width="60" height="56" rx="3"/><rect class="detail" x="564" y="232" width="46" height="36" rx="3"/><rect class="slot" x="584" y="265" width="23" height="6" rx="3"/><rect class="surface" x="290" y="66" width="74" height="34" rx="3"/><rect class="slot" x="308" y="78" width="28" height="13" rx="3"/><rect class="surface" x="276" y="75" width="24" height="27" rx="3"/><rect class="detail" x="280" y="80" width="16" height="17" rx="3"/><rect class="surface" x="346" y="72" width="24" height="27" rx="3"/><rect class="detail" x="350" y="77" width="16" height="17" rx="3"/></g>
+    <path d="M50 176 C179 177 221 146 330 160S503 162 591 163" class="reference-path"/>
+    <path d="M50 176 C179 177 221 146 330 160S503 162 591 163" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(321 90)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>单目视场</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>前排包装遮住标签，第二个视点补出了先前被挡住的区域。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>给出补拍视角排序、新增可读货格数和移动代价。</p></div>
+     <div data-stage="stock" hidden><b>Mini 4K</b><p>原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>激光点云给出货架深度，双目标出前后遮挡，彩色与侧向画面判断标签是否可读。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机上维护已观察货格和未知区域，给候选视角计算新增可读面积，再结合路径长度排序。</p></section>
+    <section><h3>用模拟器复盘</h3><p>第一次观察被立柱挡住后，移动视角能补出哪一段目标？ 选「关键帧」，开关「测距采样」图层，或切换到 Mini 4K 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>DJI Mini 4K 原厂航拍配置</h3><p>单目航拍可以拍摄现有视角。缺少前向深度和实时货架占据图，原厂配置无法直接预测移到相邻位置后会露出哪些后排标签。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>给出补拍视角排序、新增可读货格数和移动代价。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>按原厂规格考察单目航拍相机、卫星定位和下视感知。比较的是飞行中直接交付的结果，后续人工判读、外部建模和增配载荷另行考虑。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。</p>
+   <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>以固定观察点顺序作为基线，与按新增可见面积选择视点、同时计入绕行距离的两种策略比较。</p></section><section class="brief"><h2>实验设计</h2><p>在虚拟货架窄巷放置相同的后排标签，逐级改变前排包装的遮挡比例。各策略共享起点、可选视点和航程预算。以事先标注的可见范围判定取证是否有效，单独统计重复访问。</p></section>
   <section class="brief"><h2>评价指标</h2><dl><div><dt>有效取证率</dt><dd>获得合格证据的目标数占全部目标数的比例。</dd></div><div><dt>单位航程收益</dt><dd>每百米路径新增的有效目标数。</dd></div><div><dt>决策耗时</dt><dd>统计每次选点的耗时分布和第 95 百分位值。</dd></div></dl></section></div><aside class="links-panel">
     <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>一套带可见性标注的场景、三种策略的逐点航迹和取证率随航程变化的曲线。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/brain/"><span>“大脑”——规划与决策模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/cerebellum/"><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/depth/"><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/brain/"><span>“大脑”——规划与决策模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/cerebellum/"><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/depth/"><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
     <section class="reading"><h2>对应课程体系</h2><a href="../../courses/inspection/">智能巡检与地面站应用<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../sim-transfer/" title="数字孪生校正与策略迁移"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../inference-scheduling/" title="机载多任务推理的时延与能耗">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../sim-transfer/" title="低梁通道的数字孪生与策略迁移"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../inference-scheduling/" title="电缆通道多任务推理的时延与能耗">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

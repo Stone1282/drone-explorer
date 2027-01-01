@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>ROS 2 与机器人视觉开发 · Drone Explorer</title>
-  <meta name="description" content="让一帧图像经过 ROS 2 节点、视觉识别和坐标变换，最终在地图上形成可追溯的目标标记。">
+  <meta name="description" content="让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,19 +26,82 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">计算机科学与技术 · 智能科学与技术</p>
-        <h1>ROS 2 与机器人视觉开发</h1><p class="summary">让一帧图像经过 ROS 2 节点、视觉识别和坐标变换，最终在地图上形成可追溯的目标标记。</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>ROS 2 与机器人视觉开发</h1><p class="summary">让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。</p>
+        <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/surround/">环视相机（选配）</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
       <figure class="visual vector"><img src="../../assets/diagrams/ros.svg" loading="eager" alt="ROS 2 与机器人视觉开发"></figure>
     </div>
+    <section class="case-lab" id="replay" data-reference="camera">
+  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>双排货架窄巷</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">Mini 4K</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="双排货架窄巷 · 合成数据回放" data-x="321" data-y="90" data-layout="rack">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><rect class="surface" x="22" y="20" width="60" height="56" rx="3"/><rect class="detail" x="28" y="27" width="46" height="36" rx="3"/><rect class="slot" x="48" y="60" width="23" height="6" rx="3"/><rect class="surface" x="89" y="20" width="60" height="56" rx="3"/><rect class="detail" x="95" y="27" width="46" height="36" rx="3"/><rect class="slot" x="115" y="60" width="23" height="6" rx="3"/><rect class="surface" x="156" y="20" width="60" height="56" rx="3"/><rect class="detail" x="162" y="27" width="46" height="36" rx="3"/><rect class="slot" x="182" y="60" width="23" height="6" rx="3"/><rect class="surface" x="223" y="20" width="60" height="56" rx="3"/><rect class="detail" x="229" y="27" width="46" height="36" rx="3"/><rect class="slot" x="249" y="60" width="23" height="6" rx="3"/><rect class="surface" x="290" y="20" width="60" height="56" rx="3"/><rect class="detail" x="296" y="27" width="46" height="36" rx="3"/><rect class="slot" x="316" y="60" width="23" height="6" rx="3"/><rect class="surface" x="357" y="20" width="60" height="56" rx="3"/><rect class="detail" x="363" y="27" width="46" height="36" rx="3"/><rect class="slot" x="383" y="60" width="23" height="6" rx="3"/><rect class="surface" x="424" y="20" width="60" height="56" rx="3"/><rect class="detail" x="430" y="27" width="46" height="36" rx="3"/><rect class="slot" x="450" y="60" width="23" height="6" rx="3"/><rect class="surface" x="491" y="20" width="60" height="56" rx="3"/><rect class="detail" x="497" y="27" width="46" height="36" rx="3"/><rect class="slot" x="517" y="60" width="23" height="6" rx="3"/><rect class="surface" x="558" y="20" width="60" height="56" rx="3"/><rect class="detail" x="564" y="27" width="46" height="36" rx="3"/><rect class="slot" x="584" y="60" width="23" height="6" rx="3"/><rect class="surface" x="22" y="225" width="60" height="56" rx="3"/><rect class="detail" x="28" y="232" width="46" height="36" rx="3"/><rect class="slot" x="48" y="265" width="23" height="6" rx="3"/><rect class="surface" x="89" y="225" width="60" height="56" rx="3"/><rect class="detail" x="95" y="232" width="46" height="36" rx="3"/><rect class="slot" x="115" y="265" width="23" height="6" rx="3"/><rect class="surface" x="156" y="225" width="60" height="56" rx="3"/><rect class="detail" x="162" y="232" width="46" height="36" rx="3"/><rect class="slot" x="182" y="265" width="23" height="6" rx="3"/><rect class="surface" x="223" y="225" width="60" height="56" rx="3"/><rect class="detail" x="229" y="232" width="46" height="36" rx="3"/><rect class="slot" x="249" y="265" width="23" height="6" rx="3"/><rect class="surface" x="290" y="225" width="60" height="56" rx="3"/><rect class="detail" x="296" y="232" width="46" height="36" rx="3"/><rect class="slot" x="316" y="265" width="23" height="6" rx="3"/><rect class="surface" x="357" y="225" width="60" height="56" rx="3"/><rect class="detail" x="363" y="232" width="46" height="36" rx="3"/><rect class="slot" x="383" y="265" width="23" height="6" rx="3"/><rect class="surface" x="424" y="225" width="60" height="56" rx="3"/><rect class="detail" x="430" y="232" width="46" height="36" rx="3"/><rect class="slot" x="450" y="265" width="23" height="6" rx="3"/><rect class="surface" x="491" y="225" width="60" height="56" rx="3"/><rect class="detail" x="497" y="232" width="46" height="36" rx="3"/><rect class="slot" x="517" y="265" width="23" height="6" rx="3"/><rect class="surface" x="558" y="225" width="60" height="56" rx="3"/><rect class="detail" x="564" y="232" width="46" height="36" rx="3"/><rect class="slot" x="584" y="265" width="23" height="6" rx="3"/><rect class="surface" x="290" y="66" width="74" height="34" rx="3"/><rect class="slot" x="308" y="78" width="28" height="13" rx="3"/><rect class="surface" x="276" y="75" width="24" height="27" rx="3"/><rect class="detail" x="280" y="80" width="16" height="17" rx="3"/><rect class="surface" x="346" y="72" width="24" height="27" rx="3"/><rect class="detail" x="350" y="77" width="16" height="17" rx="3"/></g>
+    <path d="M50 176 C179 177 221 146 330 160S503 162 591 163" class="reference-path"/>
+    <path d="M50 176 C179 177 221 146 330 160S503 162 591 163" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(321 90)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>单目视场</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>同一个箱码离开前视相机，随后出现在侧视画面。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>保存单一目标编号、两路帧引用和货位坐标。</p></div>
+     <div data-stage="stock" hidden><b>Mini 4K</b><p>原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>前向彩色图像提取箱码，双目测量货格深度，环视相机接续侧面视角，IMU 给出转动方向。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台订阅多路图像和位姿，按时间查询坐标变换，在三维货格中完成目标关联和重复记录合并。</p></section>
+    <section><h3>用模拟器复盘</h3><p>箱码跨过视野边界后，用什么位置证据确认它仍属于同一格？ 选「关键帧」，开关「测距采样」图层，或切换到 Mini 4K 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>DJI Mini 4K 原厂航拍配置</h3><p>单路航拍视频能拍到箱码。缺少同步侧视与前向深度，无法直接重放前后两个相机之间的身份交接，或验证同一货格的三维归属。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>保存单一目标编号、两路帧引用和货位坐标。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>按原厂规格考察单目航拍相机、卫星定位和下视感知。比较的是飞行中直接交付的结果，后续人工判读、外部建模和增配载荷另行考虑。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。</p>
+   <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
-   <div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   <p class="teaching">让一帧图像经过 ROS 2 节点、视觉识别和坐标变换，最终在地图上形成可追溯的目标标记。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
     <summary><span class="ordinal">01</span><h3>ROS 2 节点与通信</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
       <h4>学习目标</h4><p>按消息频率和任务性质划分节点接口。</p>
       <h4>主要内容</h4><ol><li>节点与话题</li><li>服务和动作</li><li>服务质量与消息时效</li></ol>
       <h4>实践成果</h4><p>节点关系图及接口清单</p>
+      <h4>场景实训</h4><p>把前视、侧视、深度和位姿分别发布，定位缺失时间戳的消息。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路成片缺少多传感器原始消息及其时标。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -48,6 +111,8 @@
       <h4>学习目标</h4><p>为目标识别建立可重复的数据准备流程。</p>
       <h4>主要内容</h4><ol><li>图像编码与畸变校正</li><li>标签定义</li><li>按场景划分样本</li></ol>
       <h4>实践成果</h4><p>带标注规则的小型数据集</p>
+      <h4>场景实训</h4><p>给同一箱体的正面、侧面与遮挡区域加关联标签。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单镜头记录无法提供同一时刻的侧向参照。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -57,6 +122,8 @@
       <h4>学习目标</h4><p>评估目标检测与跨帧去重的效果。</p>
       <h4>主要内容</h4><ol><li>检测框与置信度</li><li>跨帧匹配与环视相机交接</li><li>漏检、误检与重复计数</li></ol>
       <h4>实践成果</h4><p>带跟踪编号的回放画面</p>
+      <h4>场景实训</h4><p>跨镜头匹配同一个箱码，核对转角前后的目标编号。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 缺少重叠视场就无法验证跨相机交接。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -66,6 +133,8 @@
       <h4>学习目标</h4><p>将二维检测结果转换到场地地图。</p>
       <h4>主要内容</h4><ol><li>图像和深度对齐</li><li>目标区域深度筛选</li><li>tf2 时刻查询与坐标投影</li></ol>
       <h4>实践成果</h4><p>目标点图层与位置误差表</p>
+      <h4>场景实训</h4><p>将箱码映射到前后两个货格，检查相机深度与坐标变换。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通图像位置无法直接给出货架层内的深度归属。</p>
       <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -75,16 +144,18 @@
       <h4>学习目标</h4><p>通过重复输入重现算法版本间的差异。</p>
       <h4>主要内容</h4><ol><li>rosbag2 录制配置</li><li>仿真时钟与回放</li><li>输出比对与回归测试</li></ol>
       <h4>实践成果</h4><p>一键回放与对照脚本</p>
+      <h4>场景实训</h4><p>用相同的多话题记录对比两版去重算法。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路航拍文件无法复现深度、侧视和机体时钟的联合输入。</p>
       <a class="lesson-link" href="#course-5">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
  </section><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>开发一套离线巡查回放程序，展示目标框、地图位置和对应的原始图像，并附自动化回归测试。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/surround/"><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>完成一套货架窄巷的 ROS 2 回放程序，在同一地图上关联前视与侧视箱码、货位深度和原始图像。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/surround/"><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
 
  </aside></div>
    </article>
-   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/link-scheduling/"><small>科研方向</small><span>图传与遥测共享链路的调度</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/plant-meters/"><small>行业应用</small><span>厂房仪表巡读</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/seedlings/"><small>行业应用</small><span>农田出苗调查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/link-scheduling/"><small>科研方向</small><span>地下转角的图传与遥测调度</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/plant-meters/"><small>行业应用</small><span>管廊夹道仪表巡读</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/seedlings/"><small>行业应用</small><span>温室苗床窄行出苗调查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../perception/" title="多传感器融合与自主定位"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../edge-intelligence/" title="机载张量计算与模型部署">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>

@@ -95,6 +95,17 @@ function pathways(t) {
  });
  return `<nav class="path-links" aria-label="课程、课题与应用">${links.join('')}</nav>`;
 }
+function replayLinks(t) {
+ if(!['simulator','tensor','indoor'].includes(t.id))return '';
+ const visits={
+  simulator:[['courses/integration','窄门装调实训'],['research/time-alignment','隧道同步实验'],['applications/inventory','货架盘点']],
+  tensor:[['courses/edge-intelligence','仪表识别调度'],['research/inference-scheduling','推理时延实验'],['applications/plant-meters','泵房仪表巡读']],
+  indoor:[['courses/learning-control','连续窄门实训'],['research/indoor-fusion','灯塔遮挡实验'],['applications/bridges','箱梁构件复查']]
+ };
+ return `<section class="more sample-scenes"><h2>在浏览器里预演</h2><p>打开预设场景，点选关键帧，在同一时刻切换基础配置与 Explorer 方案。</p>
+   <div>${visits[t.id].map(([target,name])=>`<a href="../../${target}/#replay"><small>${icon('play')}</small><span>${name}</span>${arrowOut}</a>`).join('')}</div>
+ </section>`;
+}
 function article(t) {
  const next=topics[(topics.indexOf(t)+1)%total];
  const prev=topics[(topics.indexOf(t)+total-1)%total];
@@ -120,6 +131,7 @@ function article(t) {
       ${experiment(t)}
     </div>
   </article>
+  ${replayLinks(t)}
   <section class="more"><h2>相关专题</h2><div>${t.links.map(id=>byId[id]).map(v=>`<a href="${slug(v)}"><small>${num(v)}</small><span>${v.title}</span>${arrowOut}</a>`).join('')}</div></section>
   ${pathways(t)}
   <nav class="paging" aria-label="连续阅读"><a href="${slug(prev)}">${icon('left')} 上一篇</a><a href="../">全部专题</a><a href="${slug(next)}">下一篇 ${icon('right')}</a></nav>

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>机载张量计算与模型部署 · Drone Explorer</title>
-  <meta name="description" content="研究机载资源约束下的模型压缩、推理调度和持续运行性能，追踪从传感器采集到推理结果被使用的全过程。">
+  <meta name="description" content="多块仪表同时进入狭小管廊的视场，点云配准和表号识别争用算力。用这段输入找出感知结果在队列里等了多久。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,19 +26,82 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">电子信息 · 人工智能</p>
-        <h1>机载张量计算与模型部署</h1><p class="summary">研究机载资源约束下的模型压缩、推理调度和持续运行性能，追踪从传感器采集到推理结果被使用的全过程。</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>机载张量计算与模型部署</h1><p class="summary">多块仪表同时进入狭小管廊的视场，点云配准和表号识别争用算力。用这段输入找出感知结果在队列里等了多久。</p>
+        <div class="equipment"><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
       <figure class="visual photo"><img src="../../assets/film/compute.webp" loading="eager" alt="机载张量计算与模型部署"><video data-tour muted loop playsinline preload="none" poster="../../assets/film/compute.webp" data-source="../../assets/film/compute.mp4" aria-label="机载张量计算与模型部署"></video><button class="motion-control" type="button" aria-label="播放特写"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg></span><span hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></span></button></figure>
     </div>
+    <section class="case-lab" id="replay" data-reference="kit">
+  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>管廊多仪表密集段</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">PX4 + GPS</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="管廊多仪表密集段 · 合成数据回放" data-x="315" data-y="89" data-layout="pipes">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><rect class="surface" x="20" y="16" width="600" height="61" rx="3"/><rect class="surface" x="20" y="223" width="600" height="61" rx="3"/><rect class="pipe" x="24" y="18" width="590" height="9" rx="3"/><rect class="pipe" x="24" y="227" width="590" height="10" rx="3"/><rect class="pipe" x="24" y="37" width="590" height="9" rx="3"/><rect class="pipe" x="24" y="246" width="590" height="10" rx="3"/><rect class="pipe" x="24" y="56" width="590" height="9" rx="3"/><rect class="pipe" x="24" y="265" width="590" height="10" rx="3"/><rect class="surface" x="71" y="53" width="28" height="33" rx="3"/><circle class="meter" cx="85" cy="89" r="24"/><circle class="detail" cx="85" cy="89" r="17"/><path class="needle" d="M85 89l-7 -11"/><rect class="surface" x="186" y="53" width="28" height="33" rx="3"/><circle class="meter" cx="200" cy="89" r="24"/><circle class="detail" cx="200" cy="89" r="17"/><path class="needle" d="M200 89l8 -11"/><rect class="surface" x="301" y="53" width="28" height="33" rx="3"/><circle class="meter" cx="315" cy="89" r="24"/><circle class="detail" cx="315" cy="89" r="17"/><path class="needle" d="M315 89l-7 -11"/><rect class="surface" x="416" y="53" width="28" height="33" rx="3"/><circle class="meter" cx="430" cy="89" r="24"/><circle class="detail" cx="430" cy="89" r="17"/><path class="needle" d="M430 89l8 -11"/><rect class="surface" x="531" y="53" width="28" height="33" rx="3"/><circle class="meter" cx="545" cy="89" r="24"/><circle class="detail" cx="545" cy="89" r="17"/><path class="needle" d="M545 89l-7 -11"/><rect class="pipe" x="271" y="29" width="14" height="78" rx="3"/><rect class="pipe" x="271" y="98" width="37" height="12" rx="3"/></g>
+    <path d="M54 173H216Q338 173 401 153T589 159" class="reference-path"/>
+    <path d="M54 173H216Q338 173 401 153T589 159" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(315 89)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>位姿记录</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>三块表盘同时出现，观察采集队列和推理队列的积压位置。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>按数据源输出帧龄、截止时间和单位有效结果的能耗。</p></div>
+     <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留航迹与位置示意。图中的场地轮廓来自预设场景，切回 Explorer 查看机上观测层。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>雷达持续观测管廊形状，双目和彩色相机提供近距仪表区域，IMU 衔接连续帧。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载高算力平台并发运行点云配准、图像推理和深度关联。通过相同回放比较调度策略对最晚交付帧的影响。</p></section>
+    <section><h3>用模拟器复盘</h3><p>多块表盘同时出现时，哪些观测需要优先送入推理队列？ 选「关键帧」，开关「测距采样」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>Holybro X500 V2 基础套件</h3><p>基础飞控可计量控制任务的周期。套件缺少多路视觉、点云输入与伴随计算负载，无法在本机复现张量推理挤占点云处理时间的现象。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>按数据源输出帧龄、截止时间和单位有效结果的能耗。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>选取搭载 PX4 的 Pixhawk 6C、M10 卫星定位模块和 SiK 遥测电台。对照范围为套件清单内的设备，伴随计算机和环境感知载荷属于扩展配置。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。PX4 支持视觉定位、伴随计算和仿真扩展。</p>
+   <div><a href="https://holybro.com/products/px4-development-kit-x500-v2" target="_blank" rel="noopener">Holybro 套件清单 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/companion_computer/" target="_blank" rel="noopener">PX4 伴随计算机 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/ros/external_position_estimation" target="_blank" rel="noopener">PX4 视觉定位 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener">PX4 仿真 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
-   <div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   <p class="teaching">研究机载资源约束下的模型压缩、推理调度和持续运行性能，追踪从传感器采集到推理结果被使用的全过程。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
     <summary><span class="ordinal">01</span><h3>机载计算体系结构</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
       <h4>学习目标</h4><p>识别传感数据进入推理模型时的主要开销。</p>
       <h4>主要内容</h4><ol><li>算子和张量布局</li><li>存储层次与带宽</li><li>数据搬运与并行执行</li></ol>
       <h4>实践成果</h4><p>端侧推理数据路径图</p>
+      <h4>场景实训</h4><p>追踪一帧点云和一幅图像在机载内存中的复制与等待过程。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 飞控处理器负载无法代表独立张量平台的数据搬运。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -48,6 +111,8 @@
       <h4>学习目标</h4><p>定位低精度推理引入的任务误差。</p>
       <h4>主要内容</h4><ol><li>校准集选择</li><li>数值精度与量化尺度</li><li>逐层对比与敏感算子</li></ol>
       <h4>实践成果</h4><p>任务精度和算子误差清单</p>
+      <h4>场景实训</h4><p>固定同一表盘图像，比较量化前后读数和深度区域的对应变化。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 基础套件缺少机载推理输出和同步深度帧。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -57,6 +122,8 @@
       <h4>学习目标</h4><p>处理视觉与点云任务争用计算资源的问题。</p>
       <h4>主要内容</h4><ol><li>队列模型</li><li>截止时间与优先级</li><li>过期帧处理策略</li></ol>
       <h4>实践成果</h4><p>多任务调度对照程序</p>
+      <h4>场景实训</h4><p>在多块仪表同时出现时，记录点云任务被推理队列推迟的时长。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 单一飞控任务表无法展示视觉与点云争用。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -66,6 +133,8 @@
       <h4>学习目标</h4><p>分析长时间运行中的性能波动。</p>
       <h4>主要内容</h4><ol><li>功耗采样</li><li>温度与频率变化</li><li>尾延迟和单位任务能耗</li></ol>
       <h4>实践成果</h4><p>稳态运行曲线与能效表</p>
+      <h4>场景实训</h4><p>在相同输入下对齐处理器温度、输入功率和有效推理数。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 整机电源记录无法分离每次有效推理的计算开销。</p>
       <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -75,16 +144,18 @@
       <h4>学习目标</h4><p>使不同版本的端侧结果可以逐项比较。</p>
       <h4>主要内容</h4><ol><li>模型及配置指纹</li><li>固定输入回放</li><li>异常样本和版本归档</li></ol>
       <h4>实践成果</h4><p>含数据索引和配置的复现实验包</p>
+      <h4>场景实训</h4><p>对照两版部署包在同一密集片段上的过期帧和错读表号。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 基础飞控日志无法逐帧对应模型版本与识别结果。</p>
       <a class="lesson-link" href="#course-5">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
  </section><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>选定一项视觉任务，在相同输入和资源预算下比较三种部署方案，提交可复现实验包及取舍分析。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ai/"><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>在管廊仪表密集段，用相同资源预算比较三种推理调度方案，交付过期帧明细与可复现实验包。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ai/"><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
 
  </aside></div>
    </article>
-   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/inference-scheduling/"><small>科研方向</small><span>机载多任务推理的时延与能耗</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/inference-scheduling/"><small>科研方向</small><span>电缆通道多任务推理的时延与能耗</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../robotics/" title="ROS 2 与机器人视觉开发"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../learning-control/" title="强化学习与自主飞行">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>

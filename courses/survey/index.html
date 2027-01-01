@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>无人机航测与三维建模 · Drone Explorer</title>
-  <meta name="description" content="以一组校园航片和点云为素材，完成测区设计、数据整理、三维重建与成果检查。">
+  <meta name="description" content="在同一测区把俯视航片与立面点云对齐。学生在采集过程中就能定位屋檐下的漏测区，规划下一组补拍视角。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,19 +26,82 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">测绘地理信息技术 · 摄影测量与遥感技术</p>
-        <h1>无人机航测与三维建模</h1><p class="summary">以一组校园航片和点云为素材，完成测区设计、数据整理、三维重建与成果检查。</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>无人机航测与三维建模</h1><p class="summary">在同一测区把俯视航片与立面点云对齐。学生在采集过程中就能定位屋檐下的漏测区，规划下一组补拍视角。</p>
+        <div class="equipment"><a href="../../topics/rtk/">RTK（选配）</a><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/vision/">细节相机（选配）</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
       <figure class="visual vector"><img src="../../assets/diagrams/rtk.svg" loading="eager" alt="无人机航测与三维建模"></figure>
     </div>
+    <section class="case-lab" id="replay" data-reference="camera">
+  <div class="lab-head"><div><p class="eyebrow">拓展场景 · 任务对照</p><h2>校园广场与建筑立面</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">Mini 4K</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="校园广场与建筑立面 · 合成数据回放" data-x="301" data-y="96" data-layout="field">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><rect class="detail" x="38" y="28" width="566" height="239" rx="3"/><rect class="surface" x="71" y="40" width="108" height="53" rx="3"/><rect class="surface" x="108" y="209" width="95" height="37" rx="3"/><rect class="surface" x="262" y="40" width="108" height="53" rx="3"/><rect class="surface" x="288" y="209" width="95" height="37" rx="3"/><rect class="surface" x="453" y="40" width="108" height="53" rx="3"/><rect class="surface" x="468" y="209" width="95" height="37" rx="3"/><rect class="slot" x="280" y="90" width="51" height="15" rx="3"/></g>
+    <path d="M60 164 C190 164 206 140 314 140 S508 155 580 155" class="reference-path"/>
+    <path d="M60 164 C190 164 206 140 314 140 S508 155 580 155" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(301 96)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>单目视场</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>屋檐遮住一段立面，已有航片和点云覆盖出现差异。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>输出带位置的几何缺口与纹理缺口两份清单。</p></div>
+     <div data-stage="stock" hidden><b>Mini 4K</b><p>原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>RTK 提供室外位置参考，IMU 提供姿态变化，雷达采集立面几何，细节相机记录可读纹理。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台把点云按立面分块，将已拍影像投回各块，区分几何覆盖与纹理覆盖，实时生成待补拍清单。</p></section>
+    <section><h3>用模拟器复盘</h3><p>照片里看得见的檐口，激光采样也覆盖到了吗？ 选「关键帧」，开关「测距采样」图层，或切换到 Mini 4K 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>DJI Mini 4K 原厂航拍配置</h3><p>原厂相机可采集多视角照片，供后续摄影测量使用。下视感知缺少立面激光回波，原厂配置无法在机上给出同步的点云覆盖缺口图。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>输出带位置的几何缺口与纹理缺口两份清单。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>按原厂规格考察单目航拍相机、卫星定位和下视感知。比较的是飞行中直接交付的结果，后续人工判读、外部建模和增配载荷另行考虑。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。</p>
+   <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
-   <div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   <p class="teaching">以一组校园航片和点云为素材，完成测区设计、数据整理、三维重建与成果检查。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
     <summary><span class="ordinal">01</span><h3>测区识读与坐标基础</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
       <h4>学习目标</h4><p>在底图上标记测区、基准点与成果范围。</p>
       <h4>主要内容</h4><ol><li>坐标与高程基准</li><li>比例尺与地面分辨率</li><li>控制点和检查点</li></ol>
       <h4>实践成果</h4><p>含坐标说明的测区底图</p>
+      <h4>场景实训</h4><p>将 RTK 参考点、立面点云和影像角点投到校园底图上。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单目照片缺少同一时刻的 RTK 改正解与激光距离。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -48,6 +111,8 @@
       <h4>学习目标</h4><p>依据目标分辨率和场景结构规划影像覆盖。</p>
       <h4>主要内容</h4><ol><li>焦距与地面覆盖</li><li>航向及旁向重叠</li><li>立面遮挡与补拍方向</li></ol>
       <h4>实践成果</h4><p>覆盖图和影像采集清单</p>
+      <h4>场景实训</h4><p>比较两组观察角度，找出有航片但缺少立面几何覆盖的檐下区域。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 航片重叠率无法直接表示立面点云覆盖度。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -57,6 +122,8 @@
       <h4>学习目标</h4><p>将定位记录与照片采集时刻配对。</p>
       <h4>主要内容</h4><ol><li>定位质量状态</li><li>曝光时刻与航迹插值</li><li>天线与相机位置关系</li></ol>
       <h4>实践成果</h4><p>带位置和质量标记的影像索引</p>
+      <h4>场景实训</h4><p>逐帧核对 RTK 解状态、曝光时刻和对应点云块。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通卫星影像标签缺少这三路同步记录。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -66,6 +133,8 @@
       <h4>学习目标</h4><p>从多视角照片生成点云并修整局部缺口。</p>
       <h4>主要内容</h4><ol><li>特征匹配和相机位姿</li><li>稠密重建与离群点</li><li>网格生成与纹理映射</li></ol>
       <h4>实践成果</h4><p>建筑局部点云与纹理网格</p>
+      <h4>场景实训</h4><p>用实测点云约束低纹理墙面，在机上标记需要补采的网格。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 事后摄影测量无法在采集当下给出激光网格缺口。</p>
       <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -75,16 +144,18 @@
       <h4>学习目标</h4><p>使用独立参考值解释模型偏差。</p>
       <h4>主要内容</h4><ol><li>平面与高程误差</li><li>重复表面与孔洞检查</li><li>成果坐标和版本归档</li></ol>
       <h4>实践成果</h4><p>检查点残差图与交付说明</p>
+      <h4>场景实训</h4><p>在立面复查图上分开显示纹理空缺和测距空缺。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 可见光影像只能直接检查影像层的覆盖。</p>
       <a class="lesson-link" href="#course-5">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
  </section><aside class="links-panel">
     <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>提交一份校园建筑群三维模型和正射影像，附独立检查点误差表及遮挡区补采方案。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
 
  </aside></div>
    </article>
-   <section class="more"><h2>相关课题与应用</h2><div><a href="../../applications/bridges/"><small>行业应用</small><span>桥梁表面变化复查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/stockpiles/"><small>行业应用</small><span>料场堆体方量盘测</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+   <section class="more"><h2>相关课题与应用</h2><div><a href="../../applications/bridges/"><small>行业应用</small><span>箱梁内部构件复查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/stockpiles/"><small>行业应用</small><span>封闭料棚分仓方量盘测</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../integration/" title="多旋翼无人机装调与维护"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../inspection/" title="智能巡检与地面站应用">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>

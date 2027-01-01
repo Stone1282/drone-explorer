@@ -16,11 +16,11 @@ export function shell(content,article=null,section='topics',intro) {
   <title>${esc(article?.title||categories[section])} · Drone Explorer</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="${home}assets/mark.svg">
-  <link rel="stylesheet" href="${home}library.css?v=4">
+  <link rel="stylesheet" href="${home}library.css?v=5">
   <link rel="stylesheet" href="${home}navigation.css">
   <script defer src="${home}navigation.js"></script>
   <script defer src="${home}library.js?v=4"></script>
-  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css"><script defer src="${home}programs.js"></script>`}
+  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css?v=2"><link rel="stylesheet" href="${home}missions.css"><script defer src="${home}programs.js?v=2"></script><script defer src="${home}replay.js"></script>`}
 </head>
 <body>
 <header class="top"><div class="wrap">

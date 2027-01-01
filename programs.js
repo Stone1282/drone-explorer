@@ -7,19 +7,26 @@ if(index) {
   const normalize=s=>s.toLowerCase().replace(/[\s·—-]/g,'');
   const url=new URL(location.href);
   const initial=url.searchParams.get('type');
+  const narrow=index.querySelector('#narrow-only');
+  let confined=url.searchParams.get('space')==='tight';
   let type=options.some(b=>b.dataset.key===initial)?initial:'';
   function show(update=true){
     const q=normalize(input.value);
     for(const button of options)button.setAttribute('aria-pressed',String(type===button.dataset.key));
-    let count=0;
+    narrow.setAttribute('aria-pressed',String(confined));
+    let count=0,nearby=0;
     for(const item of items){
-      item.hidden=(!!type&&type!==item.dataset.category)||!normalize(item.dataset.search).includes(q);
+      const match=(!type||type===item.dataset.category)&&normalize(item.dataset.search).includes(q);
+      const tight=item.dataset.tight==='true';
+      if(match&&tight)nearby++;
+      item.hidden=!match||(confined&&!tight);
       if(!item.hidden)count++;
     }
+    narrow.querySelector('b').textContent=nearby;
     output.textContent='共 '+count+' '+output.dataset.unit;
     index.querySelector('.empty').hidden=count!==0;
     if(update) {
-      for(const [key,value] of [['type',type],['q',input.value.trim()]]) {
+      for(const [key,value] of [['type',type],['q',input.value.trim()],['space',confined?'tight':'']]) {
         if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
       }
       history.replaceState(null,'',url);
@@ -27,8 +34,9 @@ if(index) {
   }
   options.forEach(b=>b.onclick=()=>{type=b.dataset.key;show()});
   input.value=url.searchParams.get('q')||'';
+  narrow.onclick=()=>{confined=!confined;show()};
   input.oninput=()=>show();
-  index.querySelector('.empty button').onclick=()=>{input.value='';type='';show();input.focus()};
+  index.querySelector('.empty button').onclick=()=>{input.value='';type='';confined=false;show();input.focus()};
   window.addEventListener('pageshow',()=>show(false));
   show(false);
 }

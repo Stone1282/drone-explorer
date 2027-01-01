@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>林地风倒木调查 · Drone Explorer</title>
-  <meta name="description" content="将林冠高度变化与可见光照片相互印证，为林地调查人员筛选疑似风倒木区域，并安排分区复查。">
+  <meta name="description" content="林冠颜色变化可能来自光照，也可能来自树冠倒伏。把同一位置的高度变化和可见光纹理放到一起，筛选需要复查的样方。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -21,26 +21,87 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main id="top" class="wrap program">
-   <nav class="crumb" aria-label="当前位置"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>行业应用</a><span>/</span><a href="../?type=%E5%86%9C%E4%B8%9A%E4%B8%8E%E7%94%9F%E6%80%81">农业与生态</a><span>/</span><b>09</b></nav>
+   <nav class="crumb" aria-label="当前位置"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>行业应用</a><span>/</span><a href="../?type=%E5%86%9C%E4%B8%9A%E4%B8%8E%E7%94%9F%E6%80%81">农业与生态</a><span>/</span><b>10</b></nav>
    <article>
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">林业调查</p>
-        <h1>林地风倒木调查</h1><p class="summary">将林冠高度变化与可见光照片相互印证，为林地调查人员筛选疑似风倒木区域，并安排分区复查。</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>林地风倒木调查</h1><p class="summary">林冠颜色变化可能来自光照，也可能来自树冠倒伏。把同一位置的高度变化和可见光纹理放到一起，筛选需要复查的样方。</p>
+        <div class="equipment"><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/rtk/">RTK（选配）</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/depth/">彩色图像</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
       <figure class="visual vector"><img src="../../assets/diagrams/forest.svg" loading="eager" alt="林地风倒木调查"></figure>
     </div>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>两期同坐标系点云、地形参考面、可见光影像与样地调查记录。按坡度和冠层稠密度分组评估。</p></section><section class="brief"><h2>作业流程</h2>
-   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>比较冠层高度</h3><p>把两期点云对齐到稳定地物，以统一地形面为基准生成冠层高度变化图。</p></div></li><li><span class="ordinal">02</span><div><h3>筛选变化斑块</h3><p>结合高度下降区域与影像中的倒伏纹理，记录阴影、季节变化和采样密度。</p></div></li><li><span class="ordinal">03</span><div><h3>复核样地</h3><p>对照现场样地结果，区分风倒、采伐和其他变化，更新候选斑块清单。</p></div></li></ol></section>
+    <section class="case-lab" id="replay" data-reference="camera">
+  <div class="lab-head"><div><p class="eyebrow">拓展场景 · 任务对照</p><h2>林地样方与林冠缺口</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">Mini 4K</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="林地样方与林冠缺口 · 合成数据回放" data-x="351" data-y="185" data-layout="forest">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><circle class="plant" cx="65" cy="44" r="12"/><circle class="plant" cx="168" cy="175" r="25"/><circle class="plant" cx="271" cy="100" r="20"/><circle class="plant" cx="374" cy="231" r="15"/><circle class="plant" cx="477" cy="156" r="28"/><circle class="plant" cx="76" cy="81" r="23"/><circle class="plant" cx="179" cy="212" r="18"/><circle class="plant" cx="282" cy="137" r="13"/><circle class="plant" cx="385" cy="62" r="26"/><circle class="plant" cx="488" cy="193" r="21"/><circle class="plant" cx="87" cy="118" r="16"/><circle class="plant" cx="190" cy="249" r="29"/><circle class="plant" cx="293" cy="174" r="24"/><circle class="plant" cx="396" cy="99" r="19"/><circle class="plant" cx="499" cy="230" r="14"/><circle class="plant" cx="98" cy="155" r="27"/><circle class="plant" cx="201" cy="80" r="22"/><circle class="plant" cx="304" cy="211" r="17"/><circle class="plant" cx="407" cy="136" r="12"/><circle class="plant" cx="510" cy="61" r="25"/><circle class="plant" cx="109" cy="192" r="20"/><circle class="plant" cx="212" cy="117" r="15"/><circle class="plant" cx="315" cy="248" r="28"/><circle class="plant" cx="418" cy="173" r="23"/><circle class="plant" cx="521" cy="98" r="18"/><circle class="plant" cx="120" cy="229" r="13"/><circle class="plant" cx="223" cy="154" r="26"/><circle class="plant" cx="326" cy="79" r="21"/><circle class="plant" cx="429" cy="210" r="16"/><circle class="plant" cx="532" cy="135" r="29"/><circle class="plant" cx="131" cy="60" r="24"/><circle class="plant" cx="234" cy="191" r="19"/><circle class="plant" cx="337" cy="116" r="14"/><circle class="plant" cx="440" cy="247" r="27"/><circle class="plant" cx="543" cy="172" r="22"/><circle class="plant" cx="142" cy="97" r="17"/><circle class="plant" cx="245" cy="228" r="12"/><path class="pile" d="M305 191l62 25 32 -46 -54 -23Z"/></g>
+    <path d="M83 191Q173 43 339 90T554 239" class="reference-path"/>
+    <path d="M83 191Q173 43 339 90T554 239" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(351 185)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>单目视场</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>两片区域都变暗，其中一片同时出现高度变化。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>输出需优先复核的样方、相对高度变化与对应原图。</p></div>
+     <div data-stage="stock" hidden><b>Mini 4K</b><p>原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>激光雷达观测林冠结构，RTK 与 IMU 提供空间参考，彩色图像记录倒伏纹理，历史地形面提供高度基准。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台把新点云与预载基准面配准，计算分区高度变化，再用影像筛选候选斑块，记录采样密度与证据。</p></section>
+    <section><h3>用模拟器复盘</h3><p>哪些样方需要同时核对高度剖面和影像纹理？ 选「关键帧」，开关「测距采样」图层，或切换到 Mini 4K 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>DJI Mini 4K 原厂航拍配置</h3><p>单次可见光航拍能发现颜色变化。原厂配置缺少同步激光高度剖面，无法在机上直接把林冠高度变化与同一斑块的纹理证据配对。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>输出需优先复核的样方、相对高度变化与对应原图。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>按原厂规格考察单目航拍相机、卫星定位和下视感知。比较的是飞行中直接交付的结果，后续人工判读、外部建模和增配载荷另行考虑。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。</p>
+   <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>准备同坐标系的历史点云、地形参考面、样方编号和现场调查记录。按坡度与冠层稠密度分组。</p></section><section class="brief"><h2>作业流程</h2>
+   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>对比冠层高度</h3><p>用稳定地物对齐两期点云，在统一地形面上计算冠层高度变化。</p></div></li><li><span class="ordinal">02</span><div><h3>筛选变化斑块</h3><p>综合高度下降区域和纹理方向，给季节差异、阴影与采样密度单独标记。</p></div></li><li><span class="ordinal">03</span><div><h3>复核样地</h3><p>与现场样地结果比对，区分风倒、采伐和其他变化，更新候选斑块。</p></div></li></ol></section>
    <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>样地确认率</li><li>斑块边界偏差</li><li>单位面积复核耗时</li></ul></section></div><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>疑似风倒木斑块地图、影像证据与分区复查路线。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>疑似风倒木样方、两期高度剖面与地面复核路线。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
     <section class="reading"><h2>对应课程体系</h2><a href="../../courses/perception/">多传感器融合与自主定位<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../seedlings/" title="农田出苗调查"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../waterfront/" title="河道岸线与漂浮物巡查">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../solar/" title="光伏组件外观巡检"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../inventory/" title="货架窄巷逐格盘点">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

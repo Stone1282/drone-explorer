@@ -189,3 +189,7 @@ footer svg{transform:rotate(-90deg);height:16px;width:16px}
  .tile-text .term{display:block}
  .tile-text .dash{display:block;height:0;overflow:hidden}
 }
+
+.sample-scenes p{color:#aeb9c8;margin-top:11px;line-height:1.72}
+.sample-scenes a small svg{width:18px;color:var(--orange)}
+@media print{.sample-scenes{display:none}}

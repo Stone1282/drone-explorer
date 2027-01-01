@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>历史建筑数字存档 · Drone Explorer</title>
-  <meta name="description" content="把建筑立面、檐口和屋脊的多视角影像与点云放入同一套构件档案，为后续修缮记录和定期复查保留空间依据。">
+  <title>古建檐廊逐面建档 · Drone Explorer</title>
+  <meta name="description" content="相邻木构件的花纹相近，檐下视角又受柱子遮挡。让每张近景照片回到具体柱间、梁枋和构件面。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,21 +26,82 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">文博与建筑保护</p>
-        <h1>历史建筑数字存档</h1><p class="summary">把建筑立面、檐口和屋脊的多视角影像与点云放入同一套构件档案，为后续修缮记录和定期复查保留空间依据。</p>
-        <div class="plan-actions"><a class="primary" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <h1>古建檐廊逐面建档</h1><p class="summary">相邻木构件的花纹相近，檐下视角又受柱子遮挡。让每张近景照片回到具体柱间、梁枋和构件面。</p>
+        <div class="equipment"><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/vision/">细节相机（选配）</a><a href="../../topics/surround/">环视相机（选配）</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/heritage.svg" loading="eager" alt="历史建筑数字存档"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/heritage.svg" loading="eager" alt="古建檐廊逐面建档"></figure>
     </div>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>建筑构件清单、地面参照点、近景影像、测距点云及档案命名规范。</p></section><section class="brief"><h2>作业流程</h2>
-   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>设计视角</h3><p>按立面和构件分区，对檐下、转角等有遮挡的位置安排互补的拍摄方向。</p></div></li><li><span class="ordinal">02</span><div><h3>重建与配准</h3><p>用影像恢复表面纹理，将点云和纹理模型对齐到共同的建筑坐标系。</p></div></li><li><span class="ordinal">03</span><div><h3>建立档案版本</h3><p>关联构件编号、原始照片和建模日期，记录模型空缺及后续补采位置。</p></div></li></ol></section>
-   <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>构件覆盖率</li><li>参照点残差</li><li>原始影像可追溯率</li></ul></section></div><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>按构件检索的三维档案、纹理模型、照片清单和版本记录。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/twin/"><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="case-lab" id="replay" data-reference="camera">
+  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>古建檐廊与梁枋背面</h2></div>
+   <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="lab-columns">
+   <div class="simulator" data-source="explorer">
+    <div class="lab-toolbar">
+      <div class="mode" role="group" aria-label="对照配置">
+        <button type="button" data-config="explorer" aria-pressed="true">Explorer</button>
+        <button type="button" data-config="stock" aria-pressed="false">Mini 4K</button>
+      </div>
+      <small>教学预演 · 合成数据</small>
+    </div>
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="古建檐廊与梁枋背面 · 合成数据回放" data-x="368" data-y="82" data-layout="eaves">
+    <defs>
+      <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
+      <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="300" fill="url(#field-grid)"/>
+    <g class="scene-geometry"><rect class="surface" x="20" y="27" width="600" height="31" rx="3"/><rect class="surface" x="20" y="240" width="600" height="20" rx="3"/><rect class="surface" x="42" y="65" width="24" height="27" rx="3"/><rect class="detail" x="46" y="70" width="16" height="17" rx="3"/><rect class="surface" x="42" y="210" width="24" height="27" rx="3"/><rect class="detail" x="46" y="215" width="16" height="17" rx="3"/><path class="detail" d="M54 54v53M54 189v49"/><rect class="surface" x="148" y="65" width="24" height="27" rx="3"/><rect class="detail" x="152" y="70" width="16" height="17" rx="3"/><rect class="surface" x="148" y="210" width="24" height="27" rx="3"/><rect class="detail" x="152" y="215" width="16" height="17" rx="3"/><path class="detail" d="M160 54v53M160 189v49"/><rect class="surface" x="254" y="65" width="24" height="27" rx="3"/><rect class="detail" x="258" y="70" width="16" height="17" rx="3"/><rect class="surface" x="254" y="210" width="24" height="27" rx="3"/><rect class="detail" x="258" y="215" width="16" height="17" rx="3"/><path class="detail" d="M266 54v53M266 189v49"/><rect class="surface" x="360" y="65" width="24" height="27" rx="3"/><rect class="detail" x="364" y="70" width="16" height="17" rx="3"/><rect class="surface" x="360" y="210" width="24" height="27" rx="3"/><rect class="detail" x="364" y="215" width="16" height="17" rx="3"/><path class="detail" d="M372 54v53M372 189v49"/><rect class="surface" x="466" y="65" width="24" height="27" rx="3"/><rect class="detail" x="470" y="70" width="16" height="17" rx="3"/><rect class="surface" x="466" y="210" width="24" height="27" rx="3"/><rect class="detail" x="470" y="215" width="16" height="17" rx="3"/><path class="detail" d="M478 54v53M478 189v49"/><rect class="surface" x="572" y="65" width="24" height="27" rx="3"/><rect class="detail" x="576" y="70" width="16" height="17" rx="3"/><rect class="surface" x="572" y="210" width="24" height="27" rx="3"/><rect class="detail" x="576" y="215" width="16" height="17" rx="3"/><path class="detail" d="M584 54v53M584 189v49"/><rect class="slot" x="353" y="73" width="36" height="17" rx="3"/></g>
+    <path d="M60 164 C190 164 206 140 314 140 S508 155 580 155" class="reference-path"/>
+    <path d="M60 164 C190 164 206 140 314 140 S508 155 580 155" class="played-path" pathLength="100"/>
+    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
+    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
+    <path class="rays"/><path class="hits"/>
+    <path class="match"/><g class="selection" transform="translate(368 82)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
+    <g class="cursor"><g class="symbol">
+    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
+    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+  </svg>
+    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>单目视场</span></div>
+    <div class="runbar">
+      <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
+      <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
+      <button class="key-frame" type="button">关键帧</button>
+      <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>经过柱子后看见另一面梁枋，检查两张照片的归属。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>形成构件编号、各面覆盖图与建议补拍角度。</p></div>
+     <div data-stage="stock" hidden><b>Mini 4K</b><p>原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。</p></div>
+    </div>
+   </div>
+   <div class="roles">
+    <section><h3>传感器如何配合</h3><p>雷达记录柱网，双目恢复近距层次，IMU 记录镜头方向，侧视和细节相机补充构件背面纹理。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台将纹理投回局部构件模型，逐面统计成像覆盖。一面已有多张照片时，优先标出尚缺纹理的另一面。</p></section>
+    <section><h3>用模拟器复盘</h3><p>经过一根廊柱后，梁枋的哪一面进入视场？ 选「关键帧」，开关「测距采样」图层，或切换到 Mini 4K 对照同一时刻。</p></section>
+   </div>
+  </div>
+  <div class="comparison">
+    <div><h3>DJI Mini 4K 原厂航拍配置</h3><p>单路航拍可留存檐下照片。缺少同步柱网点云与多方向深度参照，无法在机上判定同一梁枋的正面、背面和遮挡面分别覆盖了多少。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>形成构件编号、各面覆盖图与建议补拍角度。</p></div>
+  </div>
+  <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <p>按原厂规格考察单目航拍相机、卫星定位和下视感知。比较的是飞行中直接交付的结果，后续人工判读、外部建模和增配载荷另行考虑。</p>
+   <p>预演使用合成场景，在相同进度下展示两套配置的观测差异。实际项目按传感器选配、标定和现场试验评估。</p>
+   <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+  </details>
+ </section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>建立柱网、梁枋和檐口构件清册，将既有照片与相邻柱号对应，记录纹理采样要求。</p></section><section class="brief"><h2>作业流程</h2>
+   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>以柱间为索引</h3><p>用柱网定位观察位置，将同一构件的正面、侧面和背面分别编号。</p></div></li><li><span class="ordinal">02</span><div><h3>融合点云与纹理</h3><p>用几何边界和相机姿态定位纹理，比较各面清晰度，识别只有几何记录的构件面。</p></div></li><li><span class="ordinal">03</span><div><h3>归档与补采</h3><p>保存模型版本、原始图像、采集日期和缺口，给下一次补采列出目标面和参考方向。</p></div></li></ol></section>
+   <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>构件面覆盖率</li><li>参照点残差</li><li>原图可追溯率</li></ul></section></div><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>可从构件面回查原始照片的檐廊档案、纹理覆盖图和补采清单。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/lidar/"><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/depth/"><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/surround/"><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/twin/"><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
     <section class="reading"><h2>对应课程体系</h2><a href="../../courses/digital-twin/">数字孪生与虚拟仿真实验<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../stockpiles/" title="料场堆体方量盘测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../seedlings/" title="农田出苗调查">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../stockpiles/" title="封闭料棚分仓方量盘测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../seedlings/" title="温室苗床窄行出苗调查">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

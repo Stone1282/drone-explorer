@@ -56,7 +56,17 @@
 | [科研方向](https://stone1282.github.io/drone-explorer/research/) | 对应六类架构的 10 个研究选题 | 对照研究问题、实验方案、评价指标和预期成果。 |
 | [行业应用](https://stone1282.github.io/drone-explorer/applications/) | 10 个行业试点构想 | 按现场任务查看数据需求、作业流程、交付物和评价方式。 |
 
-课程大纲含学习目标、主要内容和实践成果。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
+每组 10 项中各有 8 项面向狭小空间，点击“只看狭小空间”即可筛选。目录中的“场景对照”直达预设回放。课程大纲含学习目标、主要内容、实践成果、场景实训与配置对照。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
+
+## 狭小空间任务对照
+
+[窄门装调](https://stone1282.github.io/drone-explorer/courses/integration/#replay) · [折返走廊定位](https://stone1282.github.io/drone-explorer/research/indoor-fusion/#replay) · [箱梁复查](https://stone1282.github.io/drone-explorer/applications/bridges/#replay)
+
+在浏览器内播放合成场景，拖动时间轴或点选关键帧。切换 Explorer 与对照配置时会暂停并保留进度。观测层可单独显示，电气试验按任务展示参考测力、单体电压或分路负载。
+
+对照范围按 [Holybro X500 V2 的 Pixhawk 6C 与 M10 套件](https://holybro.com/products/px4-development-kit-x500-v2)或 [DJI Mini 4K 原厂配置](https://www.dji.com/mini-2-se/specs)界定。比较聚焦标配传感器、机上处理及所需交付物。[PX4 视觉定位](https://docs.px4.io/main/en/ros/external_position_estimation)、[伴随计算机](https://docs.px4.io/main/en/companion_computer/)及定制载荷可扩展能力。Explorer 部分描述方案目标，场地灯塔、测力台与选配传感器按场景单列。
+
+30 个场景的输入、算力用途及任务差异见 `scripts/missions.mjs`，50 个课堂练习见 `scripts/labs.mjs`。预演图形由 `scripts/replay-scene.mjs` 生成，交互由 `replay.js` 实现。
 
 三组内容分别维护在 `scripts/curricula.mjs`、`scripts/research.mjs` 和 `scripts/applications.mjs`。执行 `npm run build` 生成包含三个目录和 30 个详情页的静态网站。
 
