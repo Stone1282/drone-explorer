@@ -214,7 +214,7 @@ document.addEventListener('keydown',e=>{
 function showStill() {
   ready=false;fallback=true;
   document.body.classList.add('fallback');
-  $('viewport').innerHTML='<img id="still" alt="无人机结构图"><div id="warning">三维模式不可用 · 可打开部件图鉴查看详情</div>';
+  $('viewport').innerHTML='<img id="still" alt="无人机结构图"><div id="warning">当前为静态预览 · 打开部件图鉴查看详情</div>';
   $('loader').hidden=true;route(true);
 }
 async function init() {

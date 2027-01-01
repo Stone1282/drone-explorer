@@ -7,8 +7,8 @@
   <title>“大脑”——规划与决策模型 · Drone Explorer</title>
   <meta name="description" content="把一句巡查要求写成可以确认、可以执行、可以复盘的任务。先确定要观察什么，再决定去哪里看、什么时候返回。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css">
-  <script defer src="../../library.js"></script>
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <script defer src="../../library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,7 +17,7 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap topic" id="top">
-  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>智能与控制<span>/</span><b>03</b></div>
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span><a href="../?group=models">自主飞行智能模型</a><span>/</span><b>01</b></div>
   <article>
     <div class="cover">
       <div class="copy">
@@ -31,9 +31,9 @@
     <ol class="process" aria-label="工作流程"><li><b>01</b>任务意图<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>范围与约束<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>观察点<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>巡查记录</li></ol>
     <div id="principles" class="body-grid">
       <div class="prose">
-        <section><h2>从一句话中找出空白</h2><p>“看一下场地里哪些锥桶倒了。”这句话给出了目标，却没有指出场地边界、观察距离和完成标准。规划模型把缺失的信息提出来，请操作者在地图上确认，保留仍有歧义的地方。</p></section>
+        <section><h2>从一句话提取任务</h2><p>“看一下场地里哪些锥桶倒了。”规划模型从这句话中提取巡查对象和判断标准，再请操作者在地图上确认场地边界、观察距离和完成条件。</p></section>
 <section><h2>用观察条件定义任务</h2><p>一张巡查清单记录每个观察点的位置、视线方向和需要保留的证据。计划还要容纳绕行和返程。如果目标被遮挡，换一个观察角度可能比重复同一段航线更有效。</p></section>
-<section><h2>给出有证据的结论</h2><p>每条判断都可以回到原图、时间和观察位置。已确认正常、发现异常、未能取证分别列出。这样再次巡查时，操作者能直接补看上一次留下的空白。</p></section>
+<section><h2>给出有证据的结论</h2><p>每条判断都可以回到原图、时间和观察位置。报告按正常、异常和待补查三类整理观察点。这样再次巡查时，操作者能直接补看上一次留下的空白。</p></section>
 
       </div>
       <aside class="example">
@@ -46,14 +46,14 @@
     <h3>记录目标</h3><p>照片、时间和位置齐全，状态判断可以附在对应观察点下。</p>
   </section><section class="result" hidden>
 
-    <h3>保留待查</h3><p>先检查已确认范围中有没有其他可用视角。没有时把遮挡写入报告，保留补查入口。</p>
+    <h3>保留待查</h3><p>在确认过的范围内寻找其他视角。若目标仍被遮挡，报告会标记遮挡原因和补查位置。</p>
   </section>
   </div>
 </aside>
     </div>
   </article>
-  <section class="more"><h2>相关专题</h2><div><a href="../cerebellum/"><small>04</small><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../console/"><small>16</small><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ai/"><small>19</small><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-  <nav class="paging" aria-label="连续阅读"><a href="../foc/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../cerebellum/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+  <section class="more"><h2>相关专题</h2><div><a href="../cerebellum/"><small>02</small><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../console/"><small>16</small><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ai/"><small>21</small><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../rl-base/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../cerebellum/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
 </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

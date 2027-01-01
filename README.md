@@ -10,11 +10,11 @@
 
 ## 结构与数据来源
 
-- 机架、上层安装板、支柱、起落架、相机支架、传感器外形及电机基于 STEP 装配几何。展示网格经过简化并复用了重复零件。原始工程文件未包含在仓库中。
+- 机架、上层安装板、支柱、起落架、相机支架、传感器外形及电机基于 STEP 装配几何。展示网格经过简化并复用了重复零件。原始工程文件保存在本地。
 - [自研 ARM 强化学习飞控](https://stone1282.github.io/drone-explorer/topics/arm-flight/)在机上执行策略推理，经控制分配形成四路目标推力。[查看三维飞控](https://stone1282.github.io/drone-explorer/#fc)
-- [自研四合一 FOC 电调](https://stone1282.github.io/drone-explorer/topics/foc/)采用直接式定推力环控制的设计，区分目标推力、推力反馈和电流内环。两块自研电路板均为功能示意，未指定额定电流、反馈器件或定版尺寸。[查看三维电调](https://stone1282.github.io/drone-explorer/#esc)
+- [自研四合一 FOC 电调](https://stone1282.github.io/drone-explorer/topics/foc/)采用直接式定推力环控制的设计，区分目标推力、推力反馈和电流内环。三维视图标出了控制单元、飞控接口、电源输入和功率级。[查看三维电调](https://stone1282.github.io/drone-explorer/#esc)
 - 感知组件可查阅 [Livox Mid-360](https://www.livoxtech.com/cn/mid-360) 和 [RealSense D435i](https://www.realsenseai.com/product-family/430-series/) 产品资料。
-- 螺旋桨按参考图和 [HQProp 7×4×3 Light Grey 规格](https://www.hqprop.com/hq-durable-prop-7x4x3-light-grey-2cw2ccw-poly-carbonate-popo-p0133.html)重建。四组直径 177.8 mm 的三叶桨分成两组正旋和两组反旋。AI 计算核心的尺寸取自模型中的预留空间，散热片和铭牌为示意，芯片与算力规格待定。板上元件、外观、材质和爆炸间距用于讲解，实际装机、接线与尺寸请核对实物和厂商图纸。
+- 螺旋桨按参考图和 [HQProp 7×4×3 Light Grey 规格](https://www.hqprop.com/hq-durable-prop-7x4x3-light-grey-2cw2ccw-poly-carbonate-popo-p0133.html)重建。四组直径 177.8 mm 的三叶桨分成两组正旋和两组反旋。AI 计算核心的尺寸取自装配模型中的预留空间。
 
 ## 浏览与操作
 
@@ -29,11 +29,22 @@
 
 开场使用同一套装配网格在 Blender 中布光、运镜和渲染。七段循环片和一段 28 秒短片均为 1080p、24 fps、无声。启用减少动态效果时，开场默认展示静帧。
 
-三维拆解使用 WebGL 2。无法使用三维渲染时，网页提供整机静态图和图鉴。
+三维拆解使用 WebGL 2。网页还提供整机静态图和部件图鉴。
 
 ## 技术专题
 
-[25 个独立页面](https://stone1282.github.io/drone-explorer/topics/)按智能与控制、感知与定位、机体与能源、链路与开发、学习与仿真分组。专题包含方案介绍、流程图与可切换的情境示例。示意曲线不代表实测性能。
+[25 个独立页面](https://stone1282.github.io/drone-explorer/topics/)分为六类。每个分类都可直接分享，文章页顶部的分类名称可返回同组文章。
+
+| 分类 | 篇数 |
+| --- | ---: |
+| [自主飞行智能模型](https://stone1282.github.io/drone-explorer/topics/?group=models) | 2 |
+| [机载计算与飞控](https://stone1282.github.io/drone-explorer/topics/?group=computing) | 2 |
+| [环境感知与定位](https://stone1282.github.io/drone-explorer/topics/?group=perception) | 4 |
+| [无人机整机平台](https://stone1282.github.io/drone-explorer/topics/?group=airframes) | 2 |
+| [动力与配套系统](https://stone1282.github.io/drone-explorer/topics/?group=systems) | 6 |
+| [仿真与开发平台](https://stone1282.github.io/drone-explorer/topics/?group=simulation) | 9 |
+
+专题包含方案介绍、流程图与可切换的情境示例。FOC 专题通过三条示意曲线对比不同的推力反馈状态。
 
 修改 scripts/library.mjs 中的正文、scripts/plates.mjs 中的插图或 scripts/build-topics.mjs 中的模板，再运行 npm run build，即可生成目录和全部文章。文章正文与链接均为静态 HTML。
 
@@ -54,7 +65,7 @@ npm run build
 
 ## 模型与缩略图
 
-在已有网页资源上开发无需安装 CAD 工具。重新转换时需要对应的原始装配文件和 Python 3.12。转换脚本面向这套装配的部件顺序，首次处理其他文件须检查映射。
+现有展示网格可直接用于网页开发。重新转换时需要对应的原始装配文件和 Python 3.12。转换脚本面向这套装配的部件顺序，首次处理其他文件须检查映射。
 
 ~~~sh
 python -m pip install -r scripts/requirements.txt
@@ -72,7 +83,7 @@ python scripts/previews.py
 
 ## 重新渲染开场
 
-浏览现成页面不需要渲染软件。更新镜头时，先安装 Node.js 依赖、Playwright、Blender 4.5 和 FFmpeg，保持本地预览服务运行，然后在仓库根目录执行以下命令。中间网格和帧序列保存在已忽略的 .work 目录。
+成片随网页资源一同提供。更新镜头时，先安装 Node.js 依赖、Playwright、Blender 4.5 和 FFmpeg，保持本地预览服务运行，然后在仓库根目录执行以下命令。中间网格和帧序列保存在已忽略的 .work 目录。
 
 ~~~sh
 python scripts/export_film.py

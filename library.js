@@ -2,26 +2,43 @@ const list=document.querySelector('.directory');
 if(list) {
   const search=list.querySelector('input');
   const filterBtns=[...list.querySelectorAll('[data-filter]')];
-  const cards=[...list.querySelectorAll('[data-category]')];
+  const sections=[...list.querySelectorAll('[data-group]')];
   const normalize=v=>v.toLowerCase().replace(/[\s·—-]+/g,'');
-  let group='-1';
+  function currentGroup(){
+    const key=new URL(location.href).searchParams.get('group');
+    return sections.some(s=>s.dataset.group===key)?key:'all';
+  }
   function filter(){
     const query=normalize(search.value);
-    const tags=group!=='-1'||query.length>0;
-    list.querySelector('.grid').classList.toggle('highlights',!tags);
+    const group=currentGroup();
     for(const b of filterBtns)b.setAttribute('aria-pressed',String(b.dataset.filter===group));
     let shown=0;
-    for(const card of cards) {
-      card.hidden=(group!=='-1'&&card.dataset.category!==group)||!normalize(card.dataset.text).includes(query);
-      if(!card.hidden)shown++;
+    for(const section of sections) {
+      const selected=group==='all'||section.dataset.group===group;
+      let matches=0;
+      for(const card of section.querySelectorAll('.tile')) {
+        card.hidden=!selected||!normalize(card.dataset.text).includes(query);
+        if(!card.hidden)matches++;
+      }
+      section.hidden=matches===0;
+      section.querySelector('h2 span').textContent=matches+' 篇';
+      shown+=matches;
     }
     list.querySelector('output').textContent='共 '+shown+' 篇';
     list.querySelector('.empty').hidden=shown!==0;
   }
-  filterBtns.forEach(b=>b.onclick=()=>{group=b.dataset.filter;filter()});
+  function select(key) {
+    const url=new URL(location.href);
+    if(key==='all')url.searchParams.delete('group');
+    else url.searchParams.set('group',key);
+    history.replaceState(null,'',url);
+    filter();
+  }
+  filterBtns.forEach(b=>b.onclick=()=>select(b.dataset.filter));
   search.oninput=filter;
-  list.querySelector('.empty button').onclick=()=>{group='-1';search.value='';filter();search.focus()};
+  list.querySelector('.empty button').onclick=()=>{search.value='';select('all');search.focus()};
   window.addEventListener('pageshow',filter);
+  filter();
 }
 const controls=[...document.querySelectorAll('[data-case]')];
 controls.forEach((btn,i)=>{

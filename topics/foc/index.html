@@ -7,8 +7,8 @@
   <title>自研四合一 FOC 电调 · Drone Explorer</title>
   <meta name="description" content="核心设计是直接式定推力环控制。飞控给出每个旋翼需要的推力，电调根据目标与反馈之间的偏差，持续调整电机驱动力。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css">
-  <script defer src="../../library.js"></script>
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <script defer src="../../library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,7 +17,7 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap topic" id="top">
-  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>智能与控制<span>/</span><b>02</b></div>
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span><a href="../?group=systems">动力与配套系统</a><span>/</span><b>13</b></div>
   <article>
     <div class="cover">
       <div class="copy">
@@ -32,8 +32,8 @@
     <div id="principles" class="body-grid">
       <div class="prose">
         <section><h2>直接给出期望推力</h2><p>飞行器需要靠四个旋翼合成升力和力矩。电调接口以单个旋翼的目标推力表达飞控需求，目标变化可以直接对应到该动力通道。</p></section>
-<section><h2>两层控制各自跟踪什么</h2><p>外层比较目标推力与反馈推力，给出转矩请求。内层采用磁场定向控制，通过调节电流分量来控制电机转矩。电流环跟踪良好，仅能说明电流响应，还要单独检查推力误差。</p></section>
-<section><h2>让推力反馈有可核对的依据</h2><p>反馈可以来自测量或经过标定的估计，具体实现尚未确定。验证时需要用独立测力结果对照，分别记录不同桨叶、供电状态和负载下的偏差、响应时间与饱和情况。</p></section>
+<section><h2>两层控制各自跟踪什么</h2><p>外层比较目标推力与反馈推力，给出转矩请求。内层采用磁场定向控制，通过调节电流分量来控制电机转矩。将电流响应与推力误差分别记录，就能看出每一层的跟踪效果。</p></section>
+<section><h2>推力反馈如何标定</h2><p>推力反馈可采用直接测量或标定后的估计值。台架试验用独立测力结果作基准，比较不同桨叶、供电状态和负载下的偏差、响应时间与饱和情况。</p></section>
         <a class="ref" href="https://www.mathworks.com/discovery/field-oriented-control.html" target="_blank" rel="noopener">磁场定向控制原理 · MathWorks <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
       </div>
       <aside class="example">
@@ -44,25 +44,25 @@
   <section class="result">
   <svg viewBox="0 0 360 134" aria-label="恒定目标与推力反馈的趋势示意" role="img">
     <path d="M12 14V116H348 M12 76H348" stroke="#444951" fill="none"/><path d="M12 37H348" stroke="#a0bed4" stroke-width="1.5" stroke-dasharray="6 6"/>
-    <path class="trend" d="M12 106 C60 106 78 87 111 59 S178 38 230 37 S316 38 348 38" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>原理示意，非实测数据</small>
-    <h3>请求增加转矩</h3><p>正向偏差会推动外环提高转矩请求。可用电流和温度等约束仍然生效。</p>
+    <path class="trend" d="M12 106 C60 106 78 87 111 59 S178 38 230 37 S316 38 348 38" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>推力反馈原理示意</small>
+    <h3>请求增加转矩</h3><p>外环根据正向偏差提高转矩请求，调节范围由可用电流和温度共同决定。</p>
   </section><section class="result" hidden>
   <svg viewBox="0 0 360 134" aria-label="恒定目标与推力反馈的趋势示意" role="img">
     <path d="M12 14V116H348 M12 76H348" stroke="#444951" fill="none"/><path d="M12 37H348" stroke="#a0bed4" stroke-width="1.5" stroke-dasharray="6 6"/>
-    <path class="trend" d="M12 47 C64 31 88 39 123 37 S198 38 243 37 S318 37 348 37" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>原理示意，非实测数据</small>
+    <path class="trend" d="M12 47 C64 31 88 39 123 37 S198 38 243 37 S318 37 348 37" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>推力反馈原理示意</small>
     <h3>保持当前输出</h3><p>偏差很小时，控制器维持所需的驱动水平。目标稳定也需要持续输出转矩。</p>
   </section><section class="result" hidden>
   <svg viewBox="0 0 360 134" aria-label="恒定目标与推力反馈的趋势示意" role="img">
     <path d="M12 14V116H348 M12 76H348" stroke="#444951" fill="none"/><path d="M12 37H348" stroke="#a0bed4" stroke-width="1.5" stroke-dasharray="6 6"/>
-    <path class="trend" d="M12 106 C53 106 66 77 110 70 S205 68 241 68 L348 68" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>原理示意，非实测数据</small>
-    <h3>报告推力缺口</h3><p>继续提高请求已不能换来相应推力，应把饱和状态与剩余误差反馈给飞控。</p>
+    <path class="trend" d="M12 106 C53 106 66 77 110 70 S205 68 241 68 L348 68" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>推力反馈原理示意</small>
+    <h3>报告推力缺口</h3><p>通道达到输出上限时，电调将饱和状态和剩余推力误差反馈给飞控。</p>
   </section>
   </div>
 </aside>
     </div>
   </article>
-  <section class="more"><h2>相关专题</h2><div><a href="../arm-flight/"><small>01</small><span>自研 ARM 强化学习飞控</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../indoor/"><small>11</small><span>室内无人机 · 7–8 寸</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../twin/"><small>24</small><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-  <nav class="paging" aria-label="连续阅读"><a href="../arm-flight/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../brain/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+  <section class="more"><h2>相关专题</h2><div><a href="../arm-flight/"><small>04</small><span>自研 ARM 强化学习飞控</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../indoor/"><small>09</small><span>室内无人机 · 7–8 寸</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../twin/"><small>24</small><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../bms/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../lighthouse/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
 </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

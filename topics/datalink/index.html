@@ -7,8 +7,8 @@
   <title>自研图传与数据链系统 · Drone Explorer</title>
   <meta name="description" content="画面流畅与状态新鲜是两件事。将视频、遥测和任务确认分别记录，即使其中一路出现延迟，操作者也知道哪些信息仍然有效。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css">
-  <script defer src="../../library.js"></script>
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <script defer src="../../library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,7 +17,7 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap topic" id="top">
-  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>链路与开发<span>/</span><b>15</b></div>
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span><a href="../?group=systems">动力与配套系统</a><span>/</span><b>15</b></div>
   <article>
     <div class="cover">
       <div class="copy">
@@ -33,12 +33,12 @@
       <div class="prose">
         <section><h2>给不同内容定义不同的时效</h2><p>画面用于观察，遥测描述机体状态，任务确认说明一次请求是否生效。三者对带宽、迟到和丢失的容忍度不同，需要分别显示质量。</p></section>
 <section><h2>把画面与位姿对回同一时刻</h2><p>在图像采集时保留原始时间，以时间接近的位姿生成画面标注。若直接取最新遥测叠在缓存画面上，转弯时指示框可能明显偏离目标。</p></section>
-<section><h2>明确显示已经失效的信息</h2><p>视频停住时，地面端保留最后有效时间并提示画面陈旧。任务请求缺少确认时应保留待确认状态。链路距离和传输速率须通过实测确定。</p></section>
+<section><h2>明确显示已经失效的信息</h2><p>画面停顿时，地面端显示最后一帧的采集时间。任务请求从发送到收到回执期间显示为“待确认”，操作者可以分别查看视频延迟和指令往返时间。</p></section>
 
       </div>
       <aside class="example">
   <div class="eyebrow">情境推演</div>
-  <h2>地面屏幕里无人机看起来没有移动</h2>
+  <h2>画面静止时，如何分辨哪一路数据在更新？</h2>
   <div class="choices" role="group" aria-label="切换情境"><button data-case="0" aria-pressed="true">画面暂停更新</button><button data-case="1" aria-pressed="false">遥测暂停更新</button></div>
   <div aria-live="polite">
   <section class="result">
@@ -52,8 +52,8 @@
 </aside>
     </div>
   </article>
-  <section class="more"><h2>相关专题</h2><div><a href="../console/"><small>16</small><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../surround/"><small>08</small><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ros/"><small>18</small><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-  <nav class="paging" aria-label="连续阅读"><a href="../bms/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../console/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+  <section class="more"><h2>相关专题</h2><div><a href="../console/"><small>16</small><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../surround/"><small>07</small><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ros/"><small>20</small><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../lighthouse/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../console/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
 </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

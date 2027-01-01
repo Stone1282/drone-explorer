@@ -7,8 +7,8 @@
   <title>激光雷达 · Drone Explorer</title>
   <meta name="description" content="把四周物体的方向与距离记录成三维点云。雷达装在机身顶部，水平视场覆盖 360°，垂直视场为 59°。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css">
-  <script defer src="../../library.js"></script>
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <script defer src="../../library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,7 +17,7 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap topic" id="top">
-  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>感知与定位<span>/</span><b>06</b></div>
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span><a href="../?group=perception">环境感知与定位</a><span>/</span><b>05</b></div>
   <article>
     <div class="cover">
       <div class="copy">
@@ -32,8 +32,8 @@
     <div id="principles" class="body-grid">
       <div class="prose">
         <section><h2>用空间点描述周围</h2><p>每个有效回波在雷达坐标系里对应一个点。同一面墙由许多点共同描出，门框、立柱和墙角则为不同视角之间的配准提供几何线索。</p></section>
-<section><h2>把机身运动从点云里分离</h2><p>一帧点云中的点并非同时采集。转弯时若忽略各点对应的位姿，直墙也可能向一边弯曲。融合时要保留采集时间和雷达到机身的安装变换。</p></section>
-<section><h2>在整机上看真实视野</h2><p>上置安装为环视留下空间，但机身、支架和装配误差仍会改变覆盖范围。没有收到有效回波的方向应保留未知标记，不能仅凭空白认定没有障碍。</p></section>
+<section><h2>把机身运动从点云里分离</h2><p>一帧点云包含多个时刻的采样点。转弯时若忽略各点对应的位姿，直墙也可能向一边弯曲。融合时要保留采集时间和雷达到机身的安装变换。</p></section>
+<section><h2>在整机上看真实视野</h2><p>上置安装为环视留下空间，但机身、支架和装配误差仍会改变覆盖范围。地图用单独的标记区分有效回波、已观测的自由空间和待观测区域。</p></section>
         <a class="ref" href="https://www.livoxtech.com/cn/mid-360/specs" target="_blank" rel="noopener">Mid-360 规格 · Livox <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
       </div>
       <aside class="example">
@@ -52,8 +52,8 @@
 </aside>
     </div>
   </article>
-  <section class="more"><h2>相关专题</h2><div><a href="../depth/"><small>07</small><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../cerebellum/"><small>04</small><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../lighthouse/"><small>10</small><span>灯塔系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-  <nav class="paging" aria-label="连续阅读"><a href="../tensor/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../depth/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+  <section class="more"><h2>相关专题</h2><div><a href="../depth/"><small>06</small><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../cerebellum/"><small>02</small><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../lighthouse/"><small>14</small><span>灯塔系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../arm-flight/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../depth/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
 </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

@@ -7,8 +7,8 @@
   <title>计算机视觉开发 · Drone Explorer</title>
   <meta name="description" content="用一次场地巡查贯穿图像采集、目标识别和空间定位。最终结果既要说明看到了什么，也要指出在哪里看到、依据是哪一帧。">
   <link rel="icon" href="../../assets/mark.svg">
-  <link rel="stylesheet" href="../../library.css">
-  <script defer src="../../library.js"></script>
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <script defer src="../../library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -17,7 +17,7 @@
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap topic" id="top">
-  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>链路与开发<span>/</span><b>17</b></div>
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span><a href="../?group=simulation">仿真与开发平台</a><span>/</span><b>19</b></div>
   <article>
     <div class="cover">
       <div class="copy">
@@ -31,7 +31,7 @@
     <ol class="process" aria-label="工作流程"><li><b>01</b>原始画面<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>目标识别<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>深度关联<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>证据归档</li></ol>
     <div id="principles" class="body-grid">
       <div class="prose">
-        <section><h2>把问题定义到可以标注</h2><p>以锥桶巡查为例，直立、倒伏和遮挡需要不同标签。保留反光、截断和背光帧，避免只在清楚、居中的目标上评估模型。</p></section>
+        <section><h2>把问题定义到可以标注</h2><p>以锥桶巡查为例，直立、倒伏和遮挡需要不同标签。把反光、截断和背光帧也放进评估集，对照各类场景中的识别结果。</p></section>
 <section><h2>从像素找到空间位置</h2><p>记录缩放和裁切前后的像素映射，再把检测区域投回深度图。对齐采集时间、相机内参与机身位姿后，才有条件将结果标到地图上。</p></section>
 <section><h2>回看一次误检的完整路径</h2><p>保存原帧、检测框、置信度和用于定位的有效像素。若图像分类正确而地图标记偏离，优先检查深度关联和坐标转换。</p></section>
 
@@ -46,14 +46,14 @@
     <h3>生成候选位置</h3><p>保存目标内部像素的距离分布，并附上相机位姿和原始图像。</p>
   </section><section class="result" hidden>
 
-    <h3>标记位置待核</h3><p>保留识别结果，暂不把背景距离写成锥桶坐标，交给下一视角复核。</p>
+    <h3>标记位置待核</h3><p>保留识别结果，等待下一视角确认锥桶的空间位置。</p>
   </section>
   </div>
 </aside>
     </div>
   </article>
-  <section class="more"><h2>相关专题</h2><div><a href="../depth/"><small>07</small><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ai/"><small>19</small><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ros/"><small>18</small><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-  <nav class="paging" aria-label="连续阅读"><a href="../console/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../ros/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+  <section class="more"><h2>相关专题</h2><div><a href="../depth/"><small>06</small><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ai/"><small>21</small><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../ros/"><small>20</small><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../rl-training/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../ros/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
 </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

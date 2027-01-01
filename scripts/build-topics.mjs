@@ -10,9 +10,7 @@ const num=t=>n(topics.indexOf(t)+1);
 const byId=Object.fromEntries(topics.map(t=>[t.id,t]));
 const picture=t=>t.media?'assets/film/'+t.media+'.webp?v=3':drawings+'/'+t.id+'.svg';
 const total=topics.length;
-const featured=['arm-flight','foc'];
 const aliases={'arm-flight':'自研ARM飞控 强化学习飞行控制器','foc':'自研四合一FOC控制器 直接式定推力环控制','indoor':'7-8寸 HQProp 三叶桨','brain':'规划与决策','cerebellum':'感知与控制'};
-topics.sort((a,b)=>Number(featured.includes(b.id))-Number(featured.includes(a.id)));
 const arrow=icon('arrow'),arrowOut=icon('external');
 const slug=t=>'../'+t.id+'/';
 const write=(filename,text)=>writeFileSync(filename,text.trim().replace(/[ \t]+$/gm,'')+'\n');
@@ -36,8 +34,8 @@ function shell(content,t=null){
   <title>${esc(t?t.title:'技术专题')} · Drone Explorer</title>
   <meta name="description" content="${esc(t?t.intro:'从规划与决策、ARM 强化学习飞控到直接式定推力环控制，探索 25 个无人机技术专题。')}">
   <link rel="icon" href="${home}assets/mark.svg">
-  <link rel="stylesheet" href="${home}library.css">
-  <script defer src="${home}library.js"></script>
+  <link rel="stylesheet" href="${home}library.css?v=4">
+  <script defer src="${home}library.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +48,21 @@ ${content}
 </body></html>`;
 }
 function card(t) {
- return `<a data-category="${t.section}" class="tile${t.media?' video-tile':''}" href="./${t.id}/" data-text="${esc(t.title+' '+t.english+' '+t.intro+' '+t.flow.join(' ')+' '+(aliases[t.id]||''))}">
+ const label=esc(t.title)
+   .replace('——','<span class="dash">——</span><wbr>')
+   .replace(/(张量计算平台|强化学习飞控|FOC 电调|智能电池|与数据链系统|遥控与上位机|与教学模拟器)$/, '<span class="term">$1</span>');
+ return `<a data-category="${t.group.id}" class="tile${t.media?' video-tile':''}" href="./${t.id}/" data-text="${esc(t.group.name+' '+t.title+' '+t.english+' '+t.intro+' '+t.flow.join(' ')+' '+(aliases[t.id]||''))}">
   <div class="tile-graphic"><img src="../${picture(t)}" alt="" loading="${topics.indexOf(t)<6?'eager':'lazy'}"><span>${num(t)}</span></div>
-  <div class="tile-text"><small>${groups[t.section]}</small><h2>${t.title}</h2>${arrowOut}</div>
+  <div class="tile-text"><h3>${label}</h3>${arrowOut}</div>
 </a>`;
+}
+
+function section(group){
+ const {id,name,ids}=group;
+ return `<section class="topic-group" data-group="${id}" aria-labelledby="heading-${id}">
+    <h2 id="heading-${id}">${name}<span>${ids.length} 篇</span></h2>
+    <div class="grid" data-size="${ids.length}">${ids.map(key=>card(byId[key])).join('\n')}</div>
+  </section>`;
 }
 
 write(root+'/index.html',shell(`<main class="wrap directory" id="top">
@@ -63,12 +72,13 @@ write(root+'/index.html',shell(`<main class="wrap directory" id="top">
   </div>
   <div class="filter-row">
     <div class="filter" role="group" aria-label="筛选专题">
-    ${['全部',...groups].map((s,i)=>`<button data-filter="${i-1}" aria-pressed="${!i}">${s}</button>`).join('')}
+    <button data-filter="all" aria-pressed="true">全部</button>
+    ${groups.map(g=>`<button data-filter="${g.id}" aria-pressed="false">${g.name}</button>`).join('')}
     </div>
     <output class="count" aria-live="polite">共 ${total} 篇</output>
   </div>
-  <div class="grid highlights">${topics.map(card).join('\n')}</div>
-  <div class="empty" hidden>没有匹配的专题 <button>清除筛选</button></div>
+  ${groups.map(section).join('\n  ')}
+  <div class="empty" hidden>匹配到 0 篇专题 <button>清除筛选</button></div>
 </main>`));
 
 function cover(t) {
@@ -90,7 +100,7 @@ function experiment(t) {
   ${t.choices.map(([,b,c],i)=>`<section class="result"${i?' hidden':''}>
   ${highlights?`<svg viewBox="0 0 360 134" aria-label="恒定目标与推力反馈的趋势示意" role="img">
     <path d="M12 14V116H348 M12 76H348" stroke="#444951" fill="none"/><path d="M12 37H348" stroke="#a0bed4" stroke-width="1.5" stroke-dasharray="6 6"/>
-    <path class="trend" d="${highlights[i]}" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>原理示意，非实测数据</small>`:''}
+    <path class="trend" d="${highlights[i]}" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>推力反馈原理示意</small>`:''}
     <h3>${b}</h3><p>${c}</p>
   </section>`).join('')}
   </div>
@@ -101,7 +111,7 @@ function article(t) {
  const prev=topics[(topics.indexOf(t)+total-1)%total];
  const title=t.title.replace('——','<br>').replace(' · ','<br>');
  return `<main class="wrap topic" id="top">
-  <div class="crumb"><a href="../">${icon('left')}全部专题</a><span>/</span>${groups[t.section]}<span>/</span><b>${num(t)}</b></div>
+  <div class="crumb"><a href="../">${icon('left')}全部专题</a><span>/</span><a href="../?group=${t.group.id}">${t.group.name}</a><span>/</span><b>${num(t)}</b></div>
   <article>
     <div class="cover">
       <div class="copy">
