@@ -6,17 +6,22 @@ if(index) {
   const output=index.querySelector('output');
   const normalize=s=>s.toLowerCase().replace(/[\s·—-]/g,'');
   const map=index.querySelector('.course-map');
+  const classic=index.querySelector('.classic-index');
+  const subjects=[...index.querySelectorAll('.classic-group a')];
   const directory=index.querySelector('.entries');
   const track=index.querySelector('.area-select select');
   const switchers=[...index.querySelectorAll('[data-view]')];
   const url=new URL(location.href);
-  let mode=map&&url.searchParams.get('view')==='map'?'map':'list';
+  let mode=switchers.find(b=>b.dataset.view===url.searchParams.get('view'))?.dataset.view||'list';
   if(track&&[...track.options].some(o=>o.value===url.searchParams.get('track')))track.value=url.searchParams.get('track');
-  function showMap(matches){
+  function showView(matches,count){
     if(!map)return;
     map.hidden=mode!=='map'||matches.size===0;
-    directory.hidden=mode==='map';
+    directory.hidden=mode!=='list';
+    if(classic)classic.hidden=mode!=='classic'||count===0;
+    if(mode==='classic')for(const group of classic.children)group.hidden=!group.querySelector('a:not([hidden])');
     switchers.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+    if(map.hidden)return;
     const levels=[...map.querySelectorAll('[data-level]')];
     const active=levels.map(h=>[...matches.values()].includes(h.dataset.level));
     map.style.setProperty('--levels',Math.max(1,active.filter(Boolean).length));
@@ -40,22 +45,25 @@ if(index) {
     narrow.setAttribute('aria-pressed',String(confined));
     let count=0,nearby=0,lessons=0;
     const matches=new Map();
-    for(const item of items){
-      const match=(!type||type===item.dataset.category)&&(!track?.value||track.value===item.dataset.track)&&normalize(item.dataset.search).includes(q);
+    const classicMode=mode==='classic';
+    const eligible=item=>(!type||type===item.dataset.category)&&(!track?.value||track.value===item.dataset.track);
+    const exact=q&&subjects.find(a=>eligible(a)&&normalize(a.querySelector('strong').textContent)===q);
+    for(const item of classicMode?subjects:items){
+      const match=eligible(item)&&(exact?(classicMode?item===exact:item.dataset.code===exact.dataset.code):normalize(item.dataset.search).includes(q));
       const tight=item.dataset.tight==='true';
       if(match&&tight)nearby++;
       item.hidden=!match||(confined&&!tight);
       if(!item.hidden){
         count++;
-        if(map){matches.set(item.dataset.code,item.dataset.category);lessons+=Number(item.dataset.lessons)}
+        if(map&&!classicMode){matches.set(item.dataset.code,item.dataset.category);lessons+=Number(item.dataset.lessons)}
       }
     }
     narrow.querySelector('b').textContent=nearby;
-    showMap(matches);
-    output.textContent='共 '+count+' '+output.dataset.unit+(map?' · '+lessons+' 门课程':'');
+    showView(matches,count);
+    output.textContent='共 '+count+' '+(classicMode?'门经典课程':output.dataset.unit+(map?' · '+lessons+' 门课程':''));
     index.querySelector('.empty').hidden=count!==0;
     if(update) {
-      for(const [key,value] of [['type',type],['q',input.value.trim()],['space',confined?'tight':''],['track',track?.value],['view',mode==='map'?'map':'']]) {
+      for(const [key,value] of [['type',type],['q',input.value.trim()],['space',confined?'tight':''],['track',track?.value],['view',mode==='list'?'':mode]]) {
         if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
       }
       history.replaceState(null,'',url);

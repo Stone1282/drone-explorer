@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css">
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -182,13 +182,15 @@
     </div>
    </details>
 <details class="outline" id="course-2">
-    <summary><span class="ordinal">02</span><h3>指令理解与实体绑定</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">02</span><h3>自然语言处理</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>对齐文本中的对象和三维实例。</p>
-      <h4>主要内容</h4><ol><li>实体抽取</li><li>候选检索</li><li>歧义处理</li></ol>
-      <h4>实践成果</h4><p>实体关联程序</p>
-      <h4>场景实训</h4><p>用三个同义句查找同一目标。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通图像索引缺少语言与深度约束。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>指令理解与实体绑定</span></div>
+      <h4>学习目标</h4><p>从中文巡检指令中提取任务与对象，把自然语言里的位置描述对应到三维货格。</p>
+      <h4>主要内容</h4><ol><li>分词、词向量与上下文表示</li><li>意图分类、实体识别与槽位填充</li><li>指代消解与候选检索</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">把“补拍后排第二格的标签”拆成动作、排号、格号和对象。换成“再拍一下它”时，需要从上一轮对话恢复哪些字段？</p>
+      <h4>实践成果</h4><p>指令解析程序、实体关联表和歧义样本集</p>
+      <h4>场景实训</h4><p>用三个同义句查找同一货格，再改变观察方向。对照深度和货架立柱，检查“左侧”“后排”等词对应的对象。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通图像索引缺少语言指代与货格深度的对应关系。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -204,13 +206,15 @@
     </div>
    </details>
 <details class="outline" id="course-4">
-    <summary><span class="ordinal">04</span><h3>任务图搜索</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">04</span><h3>数据结构与算法</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>按代价排序观察点。</p>
-      <h4>主要内容</h4><ol><li>图结构</li><li>路径代价</li><li>信息收益</li></ol>
-      <h4>实践成果</h4><p>两种规划器轨迹</p>
-      <h4>场景实训</h4><p>比较短路径与新增可读标签数。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 简单航点顺序无法估计单个视角的信息收益。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>任务图搜索</span></div>
+      <h4>学习目标</h4><p>把货架观察点表示为带权图，选择合适的搜索算法，并解释结果与运行代价。</p>
+      <h4>主要内容</h4><ol><li>数组、队列、优先队列与邻接表</li><li>广度优先搜索与 Dijkstra 最短路径</li><li>时间复杂度和空间复杂度</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">A 到 C 的直达边权重为 8，经 B 的两段权重为 2 和 3。按边数搜索选直达，按总权重搜索选经过 B 的路径，总成本为 5。</p>
+      <h4>实践成果</h4><p>任务图、两种搜索算法的执行轨迹与耗时对照</p>
+      <h4>场景实训</h4><p>在同一组观察点上分别按移动次数和总距离规划，复盘两条路线能读到的新增标签，记录机上重规划耗时。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 航点顺序只描述既定路径，评估候选视点还需要货架深度和标签可见性。</p>
       <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -232,7 +236,7 @@
 
  </aside></div>
    </article>
-   <div class="course-cross"><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=models">自主飞行智能模型 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="course-cross"><a href="../?view=classic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>浏览经典课程</a><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=models">自主飞行智能模型 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
    <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/active-view/"><small>科研方向</small><span>能主动求证的具身多模态大模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../data-studio/" title="无人机视觉数据采集与标注"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../active-perception/" title="主动视觉与多视角决策">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>

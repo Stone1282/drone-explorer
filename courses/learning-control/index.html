@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css">
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -171,13 +171,15 @@
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
    <p class="teaching">把通过连续窄门时的横向误差和门柱余量一起作为策略评估依据，比较强化学习策略与基线控制器的恢复过程。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
-    <summary><span class="ordinal">01</span><h3>具身任务与奖励设计</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">01</span><h3>强化学习</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>定义可以复现实验的观测、动作和评价。</p>
-      <h4>主要内容</h4><ol><li>任务语义</li><li>部分可观测过程</li><li>奖励与终止条件</li></ol>
-      <h4>实践成果</h4><p>任务规范与基线</p>
-      <h4>场景实训</h4><p>比较动作误差相同、门宽不同的两组任务。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 位置记录缺少门框局部关系。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>具身任务与奖励设计</span></div>
+      <h4>学习目标</h4><p>将连续窄门任务建模为序列决策问题，研究奖励设计如何影响智能体行为。</p>
+      <h4>主要内容</h4><ol><li>马尔可夫决策过程与部分可观测性</li><li>价值函数、贝尔曼更新与策略学习</li><li>折扣回报、奖励设计与跨场景评估</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">某次试验连续三步的奖励为 0、1、2，折扣因子为 0.9。第一步的折扣回报为 0 + 0.9 × 1 + 0.81 × 2 = 2.52。</p>
+      <h4>实践成果</h4><p>环境定义、奖励曲线、策略基线及分场景评估表</p>
+      <h4>场景实训</h4><p>在模拟器中固定初始偏移，分别调整门宽和侧向扰动，比较两种奖励设计下的通过率、通行时间与最小余量。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 基础位置记录缺少门框局部几何，计算侧向余量奖励需要与机体同步的距离观测。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -232,7 +234,7 @@
 
  </aside></div>
    </article>
-   <div class="course-cross"><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=models">自主飞行智能模型 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="course-cross"><a href="../?view=classic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>浏览经典课程</a><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=models">自主飞行智能模型 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
    <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/policy-latency/"><small>科研方向</small><span>视觉语言动作模型与分层飞行控制</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../software-loop/" title="飞控软件在环与自动化测试"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../vla-navigation/" title="视觉语言动作模型与长程导航">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css">
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -171,13 +171,15 @@
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
    <p class="teaching">让学生追踪一次低梁前的减速请求，从深度帧、局部几何到 ARM 控制周期，查出响应延迟发生在哪一段。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
-    <summary><span class="ordinal">01</span><h3>读取飞行记录</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">01</span><h3>Python 程序设计</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>建立通道与单位对照。</p>
-      <h4>主要内容</h4><ol><li>日志结构</li><li>单位与量程</li><li>采样频率</li></ol>
-      <h4>实践成果</h4><p>通道字典</p>
-      <h4>场景实训</h4><p>找出与减速有关的三路信号。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 控制通道缺少现场梁位信息。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>读取飞行记录</span></div>
+      <h4>学习目标</h4><p>编写可重复运行的 Python 脚本，读取飞控日志，并把原始数据整理成有单位的时间序列。</p>
+      <h4>主要内容</h4><ol><li>变量、条件判断与循环</li><li>列表、字典、函数与异常处理</li><li>CSV 文件读写、时间戳换算与绘图</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">相邻两行的时间戳为 1250 和 1270 毫秒。用函数计算采样间隔 0.02 秒，再用循环找出间隔超过 0.04 秒的记录。</p>
+      <h4>实践成果</h4><p>日志解析脚本、通道字典和减速过程曲线</p>
+      <h4>场景实训</h4><p>读取连续门框场景中的速度、姿态和测距记录，用时间戳对齐三路数据，标出开始减速的时刻。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 飞控日志可以用于编程练习。同步的梁底距离让脚本能把减速事件关联到具体障碍物。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -193,13 +195,15 @@
     </div>
    </details>
 <details class="outline" id="course-3">
-    <summary><span class="ordinal">03</span><h3>异常段筛选</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">03</span><h3>数字信号处理</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>识别突变与正常转弯。</p>
-      <h4>主要内容</h4><ol><li>滑动窗口</li><li>事件阈值</li><li>误报复核</li></ol>
-      <h4>实践成果</h4><p>疑似异常片段集</p>
-      <h4>场景实训</h4><p>标记目标变化早于机体响应的片段。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 卫星位置缺少短时姿态细节。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>异常段筛选</span></div>
+      <h4>学习目标</h4><p>从带有噪声的惯性记录中识别转弯与减速事件，比较降噪效果和滤波延迟。</p>
+      <h4>主要内容</h4><ol><li>采样频率、混叠与离散信号</li><li>傅里叶变换与频谱分析</li><li>滑动平均、低通滤波与群延迟</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">以 100 Hz 采样，长度为 5 的因果滑动平均滤波器在通带内延迟 2 个采样点，即 20 毫秒。检查平滑后的峰值位置。</p>
+      <h4>实践成果</h4><p>原始与滤波波形、频谱图和异常片段清单</p>
+      <h4>场景实训</h4><p>对低梁前的角速度记录使用不同长度的滑动窗口。对照深度观测和目标变化，记录转弯起点的判定偏差。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 卫星位置难以呈现短时角速度变化，惯性采样与距离记录可以对应到同一次转弯。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -232,7 +236,7 @@
 
  </aside></div>
    </article>
-   <div class="course-cross"><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=computing">机载计算与飞控 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="course-cross"><a href="../?view=classic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>浏览经典课程</a><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=computing">机载计算与飞控 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
 
    <nav class="paging" aria-label="连续阅读"><a href="../mission-language/" title="自然语言任务编排与证据审核"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../edge-service/" title="机载 AI 部署与性能巡检">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>

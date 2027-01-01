@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css">
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -193,13 +193,15 @@
     </div>
    </details>
 <details class="outline" id="course-3">
-    <summary><span class="ordinal">03</span><h3>学习型位置识别</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">03</span><h3>模式识别</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>从相似场景检索候选位置。</p>
-      <h4>主要内容</h4><ol><li>描述子</li><li>对比学习</li><li>困难负样本</li></ol>
-      <h4>实践成果</h4><p>检索排序与失败对</p>
-      <h4>场景实训</h4><p>从两个相似墙角中识别真值位置。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 位置坐标没有外观与几何描述子。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>学习型位置识别</span></div>
+      <h4>学习目标</h4><p>把走廊重定位表述为检索问题，比较手工特征和学习型描述子对相似转角的区分能力。</p>
+      <h4>主要内容</h4><ol><li>特征表示与距离度量</li><li>最近邻分类、对比学习和困难负样本</li><li>混淆矩阵与前 K 名召回率</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">20 次查询中，正确地点有 14 次排第一、18 次进入前三。首位召回率为 70%，前三召回率为 90%。复查排名第二和第三的候选。</p>
+      <h4>实践成果</h4><p>检索排序表、混淆矩阵和典型失败样本对</p>
+      <h4>场景实训</h4><p>将不同楼层的相似墙角加入检索库。用独立的折返路径测试，比较图像描述子和融合点云后的检索结果。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>PX4 + GPS</b> · 基础位置日志缺少可供检索的外观与几何描述子。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -232,7 +234,7 @@
 
  </aside></div>
    </article>
-   <div class="course-cross"><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=perception">环境感知与定位 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="course-cross"><a href="../?view=classic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>浏览经典课程</a><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=perception">环境感知与定位 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
    <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/indoor-fusion/"><small>科研方向</small><span>神经场景记忆与遮挡下的连续定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../policy-runtime/" title="学习型飞控的实时计算与验证"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../spatial-models/" title="三维多模态基础模型与自监督学习">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>

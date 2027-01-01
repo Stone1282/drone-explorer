@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css">
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=3"></script><script defer src="../../replay.js"></script><link rel="stylesheet" href="../../curriculum.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -182,13 +182,15 @@
     </div>
    </details>
 <details class="outline" id="course-2">
-    <summary><span class="ordinal">02</span><h3>影像质检与去重</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">02</span><h3>数字图像处理</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>筛掉重复和低质量样本。</p>
-      <h4>主要内容</h4><ol><li>运动模糊</li><li>清晰度分级</li><li>跨帧相似度</li></ol>
-      <h4>实践成果</h4><p>清洗记录</p>
-      <h4>场景实训</h4><p>识别相邻画面里同一株幼苗。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 单帧照片缺少目标的连续身份。</p>
+      <div class="lesson-context"><a href="../?view=classic">经典课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><span>影像质检与去重</span></div>
+      <h4>学习目标</h4><p>为温室苗床的连续图像设计清晰度检查与去重流程，保留有助于标注的画面。</p>
+      <h4>主要内容</h4><ol><li>灰度变换与直方图</li><li>高斯滤波、边缘检测与清晰度</li><li>图像配准与相邻帧差分</li></ol>
+      <h4>课堂示例</h4><p class="worked-example">两张图中的苗床边沿相差 4 个像素。先平移对齐再做差分，观察哪些亮边消失，哪些仍来自叶片运动。</p>
+      <h4>实践成果</h4><p>处理前后对照图、去重清单和误删样本</p>
+      <h4>场景实训</h4><p>从苗床转角选择明暗不同的画面，用 OpenCV 比较滤波前后的叶片边缘。结合深度与行号检查相邻两帧是否拍到同一株苗。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单目画面可以进行滤波和差分。同步深度和苗床坐标可帮助区分重复拍摄与相邻植株。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
@@ -232,7 +234,7 @@
 
  </aside></div>
    </article>
-   <div class="course-cross"><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=simulation">仿真与开发平台 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="course-cross"><a href="../?view=classic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>浏览经典课程</a><a href="../?view=map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>查看全部课程地图</a><a href="../?view=map&amp;track=simulation">仿真与开发平台 · 各层次课程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
    <section class="more"><h2>相关课题与应用</h2><div><a href="../../applications/seedlings/"><small>行业应用</small><span>温室幼苗表型与跨期追踪</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
    <nav class="paging" aria-label="连续阅读"><a href="../sim-basics/" title="无人机模拟器与飞行教学实训"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../task-planning/" title="大模型任务规划与约束求解">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>

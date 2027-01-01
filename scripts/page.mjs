@@ -20,7 +20,7 @@ export function shell(content,article=null,section='topics',intro) {
   <link rel="stylesheet" href="${home}navigation.css">
   <script defer src="${home}navigation.js"></script>
   <script defer src="${home}library.js?v=4"></script>
-  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css?v=2"><link rel="stylesheet" href="${home}missions.css"><link rel="stylesheet" href="${home}intelligence.css"><script type="module" src="${home}timing.js"></script><script defer src="${home}programs.js?v=3"></script><script defer src="${home}replay.js"></script>`}${section==='courses'?`<link rel="stylesheet" href="${home}curriculum.css">`:''}
+  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css?v=2"><link rel="stylesheet" href="${home}missions.css"><link rel="stylesheet" href="${home}intelligence.css"><script type="module" src="${home}timing.js"></script><script defer src="${home}programs.js?v=${section==='courses'&&!article?4:3}"></script><script defer src="${home}replay.js"></script>`}${section==='courses'?`<link rel="stylesheet" href="${home}curriculum.css?v=2">`:''}
 </head>
 <body>
 <header class="top"><div class="wrap">

@@ -16,7 +16,7 @@ const disciplines=new Map(groups.map(g=>[g.id,g.name]));
 const unitCount=items=>items.reduce((n,t)=>n+t.units.length,0);
 const catalogs=[
   {id:'courses',name:'课程体系',heading:'高校课程体系',english:'AI Education',art:'indoor',sample:'edge-intelligence',unit:'套',data:courses,
-    intro:`${courses.length} 套课程体系，${unitCount(courses)} 门课程。高职专科、本科、研究生各 12 套，从 AI 感知实训到飞行智能体研究。`},
+    intro:`${courses.length} 套课程体系，${unitCount(courses)} 门课程，其中包括 20 门经典课。在无人机实训中学习计算机视觉、机器学习和自动控制原理。`},
   {id:'research',name:'科研方向',heading:'科研方向',english:'Embodied AI Research',art:'ai-flight',sample:'inference-scheduling',unit:'项',data:research,
     intro:'飞行器能否听懂任务、记住三维世界、推演下一步？10 个研究方向探索机载高算力平台如何支撑多模态大模型与具身智能。'},
   {id:'applications',name:'行业应用',heading:'行业应用',english:'AI in the Field',art:'inventory',unit:'项',data:applications,
@@ -89,8 +89,8 @@ const coverArt={'active-view':'multiview','inference-scheduling':'tensor','polic
 function tile(s,t,i) {
   const href='./'+t.id+'/';
   const m=t.mission;
-  const match=['AI 人工智能 机载高算力平台',t.workload.model,t.workload.why,t.paper?.[1],t.workload.first,t.workload.second,t.workload.result,m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),disciplines.get(t.track),...(t.units||[]).flatMap(u=>[u.name,u.goal,...u.steps])].join(' ');
-  const more=t.units?`<ul class="subject-list">${t.units.map((u,j)=>`<li><a href="${href}#course-${j+1}">${u.name}</a></li>`).join('')}</ul>`:`<p>${t.lead}</p>`;
+  const match=['AI 人工智能 机载高算力平台',t.workload.model,t.workload.why,t.paper?.[1],t.workload.first,t.workload.second,t.workload.result,m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),disciplines.get(t.track),...(t.units||[]).flatMap(lessonTerms)].join(' ');
+  const more=t.units?`<ul class="subject-list">${t.units.map((u,j)=>`<li><a${u.classic?' class="classic-unit"':''} href="${href}#course-${j+1}">${u.name}</a></li>`).join('')}</ul>`:`<p>${t.lead}</p>`;
   return `<article class="entry" data-tight="${m.tight}" data-category="${esc(t.category)}"${t.units?` data-track="${t.track}" data-code="${t.id}" data-lessons="${t.units.length}"`:''} data-search="${esc(match)}">
     <a class="art-link" href="${href}" aria-label="${t.title}" tabindex="-1">${artwork(t.id==='integration'?'assembly':(coverArt[t.id]||t.art),'','../',false,i)}</a>
     <div class="entry-copy">
@@ -104,6 +104,41 @@ function tile(s,t,i) {
       </div>
     </div>
   </article>`;
+}
+const classicGroups=[
+  ['视觉与空间感知',['计算机视觉','数字图像处理','模式识别','多传感器信息融合','摄影测量学']],
+  ['人工智能与机器学习',['人工智能导论','机器学习','深度学习','自然语言处理','强化学习']],
+  ['计算机与信号处理',['Python 程序设计','数据结构与算法','计算机网络','嵌入式系统','数字信号处理']],
+  ['机器人与控制',['传感器原理与应用','机器人学基础','自动控制原理','系统辨识','电机学']]
+];
+const classics=new Map();
+for(const t of courses)t.units.forEach((u,i)=>{
+  if(!u.classic)return;
+  const {lab,terms,example}=u.classic;
+  if(!lab||!terms||!example)throw Error('Incomplete classic course '+u.name);
+  classics.set(u.name,{t,u,href:`./${t.id}/#course-${i+1}`});
+});
+const classicNames=classicGroups.flatMap(([,names])=>names);
+if(classics.size!==20||classicNames.length!==classics.size||new Set(classicNames).size!==classics.size||classicNames.some(key=>!classics.has(key)))
+  throw Error('Check classic course links');
+const lessonTerms=u=>[u.name,u.classic?.lab,u.classic?.terms,u.goal,...u.steps];
+function classicIndex(){
+  return `<div class="classic-index" hidden role="region" aria-label="经典课程">
+    ${classicGroups.map(([group,names],i)=>`<section class="classic-group">
+      <h2><small>${num(i)}</small>${group}</h2>
+      ${names.map(name=>{
+        const {t,u,href}=classics.get(name);
+        const match=[...lessonTerms(u),t.title,t.category,t.subject,t.mission.place,disciplines.get(t.track),group].join(' ');
+        return `<a href="${href}" data-code="${t.id}" data-category="${t.category}" data-track="${t.track}" data-tight="${t.mission.tight}" data-search="${esc(match)}">
+          <strong>${name}</strong>${out}<span>${t.category} · ${u.classic.lab}</span>
+        </a>`;
+      }).join('')}
+    </section>`).join('')}
+  </div>`;
+}
+function summary(s){
+  if(s.id!=='courses')return s.intro;
+  return s.intro.replace(/计算机视觉|机器学习|自动控制原理/g,name=>`<a class="classic-direct" href="${classics.get(name).href}">${name}</a>`);
 }
 function courseMap(){
   const lookup=new Map(courses.map(t=>[t.id,t]));
@@ -122,7 +157,7 @@ function indexPage(s){
  const sample=s.sample?s.data.find(t=>t.id===s.sample):s.data[0];
  return `<main id="top" class="wrap program-index ${s.id}">
    <div class="hero-band">
-    <div class="hero-intro"><p class="eyebrow">${s.english}</p><h1>${s.heading}</h1><p class="summary">${s.intro}</p>
+    <div class="hero-intro"><p class="eyebrow">${s.english}</p><h1>${s.heading}</h1><p class="summary">${summary(s)}</p>
       <div class="ai-actions"><a class="sample-link" href="./${sample.id}/#compute">${icon('layers')} 推理时延测算</a>
         <a class="sample-link" href="./${sample.id}/#memory">${icon('grid')} 模型内存测算</a>
         <a class="sample-link" href="./${sample.id}/#replay">${icon('play')} 体验场景回放</a></div></div>
@@ -131,9 +166,9 @@ function indexPage(s){
    ${filters(s)}
    ${scenarios(s)}
    <div class="quantity"><output aria-live="polite" data-unit="${s.unit}">共 ${s.data.length} ${s.unit}${s.id==='courses'?` · ${unitCount(s.data)} 门课程`:''}</output><i></i>
-     ${s.id==='courses'?`<div class="view-switch" role="group" aria-label="课程视图"><button type="button" data-view="list" aria-pressed="true">${icon('book')}课程目录</button><button type="button" data-view="map" aria-pressed="false">${icon('grid')}课程地图</button></div>`:''}
+     ${s.id==='courses'?`<div class="view-switch" role="group" aria-label="课程视图"><button type="button" data-view="list" aria-pressed="true">${icon('book')}课程目录</button><button type="button" data-view="classic" aria-pressed="false">${icon('layers')}经典课程</button><button type="button" data-view="map" aria-pressed="false">${icon('grid')}课程地图</button></div>`:''}
    </div>
-   ${s.id==='courses'?courseMap():''}
+   ${s.id==='courses'?classicIndex()+courseMap():''}
    <div class="entries">${s.data.map((t,i)=>tile(s,t,i)).join('\n')}</div>
    <div class="empty" hidden>匹配到 0 项 <button type="button">清除筛选</button></div>
  </main>`;
@@ -143,9 +178,11 @@ function syllabus(t) {
    <p class="teaching">${t.mission.lead}</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 ${icon('chev')}</button></div>
    ${t.units.map((u,i)=>`<details class="outline" id="course-${i+1}"${i===0?' open':''}>
     <summary><span class="ordinal">${num(i)}</span><h3>${u.name}</h3>${icon('chev')}</summary>
-    <div class="lesson">
+    <div class="lesson">${u.classic?`
+      <div class="lesson-context"><a href="../?view=classic">经典课程 ${out}</a><span>${u.classic.lab}</span></div>`:''}
       <h4>学习目标</h4><p>${u.goal}</p>
-      <h4>主要内容</h4><ol>${u.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+      <h4>主要内容</h4><ol>${u.steps.map(step=>`<li>${step}</li>`).join('')}</ol>${u.classic?`
+      <h4>课堂示例</h4><p class="worked-example">${u.classic.example}</p>`:''}
       <h4>实践成果</h4><p>${u.work}</p>
       <h4>场景实训</h4><p>${u.exercise} <a class="to-replay" href="#replay">回放场景 ${icon('arrow')}</a></p>
       <h4>配置对照</h4><p><b>${references[t.mission.ref].short}</b> · ${u.comparison}</p>
@@ -200,7 +237,7 @@ function item(s,t,i){
     ${trial(t.mission)}
     <div class="article-plan" id="outline">${content}${sidebar(t)}</div>
    </article>
-   ${t.units?`<div class="course-cross"><a href="../?view=map">${icon('grid')}查看全部课程地图</a><a href="../?view=map&amp;track=${t.track}">${disciplines.get(t.track)} · 各层次课程 ${forward}</a></div>`:''}
+   ${t.units?`<div class="course-cross"><a href="../?view=classic">${icon('layers')}浏览经典课程</a><a href="../?view=map">${icon('grid')}查看全部课程地图</a><a href="../?view=map&amp;track=${t.track}">${disciplines.get(t.track)} · 各层次课程 ${forward}</a></div>`:''}
    ${connections(s,t)}
    <nav class="paging" aria-label="连续阅读"><a href="../${prev.id}/" title="${prev.title}">${icon('left')}${t.units?'上一套':'上一项'}</a><a href="../">全部${s.name}</a><a href="../${next.id}/" title="${next.title}">${t.units?'下一套':'下一项'} ${icon('right')}</a></nav>
  </main>`;

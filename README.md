@@ -56,6 +56,8 @@
 | [科研方向](https://stone1282.github.io/drone-explorer/research/) | 对应六类架构的 10 个研究选题 | 对照研究问题、实验方案、评价指标和预期成果。 |
 | [行业应用](https://stone1282.github.io/drone-explorer/applications/) | 10 个行业试点构想 | 按现场任务查看数据需求、作业流程、交付物和评价方式。 |
 
+[经典课程](https://stone1282.github.io/drone-explorer/courses/?view=classic)从 180 份大纲中选出 20 门，按视觉与空间感知、人工智能与机器学习、计算机与信号处理、机器人与控制分组。点击[计算机视觉](https://stone1282.github.io/drone-explorer/courses/visual-inertial/#course-2)可查看图像特征跟踪的课堂示例和转角实训。支持按课名、原实训名称、专业和知识点搜索。课程数据中的 `classic` 字段保存实训主题、检索词和课堂示例，`scripts/build-programs.mjs` 中的 `classicGroups` 维护分组和显示顺序。
+
 36 套高校课程中有 29 套包含狭小空间实训，10 个行业应用中有 8 个面向狭小空间。科研方向包括 7 个通用课题和 3 个[狭小空间课题](https://stone1282.github.io/drone-explorer/research/?space=tight)，点击“只看狭小空间”即可筛选。目录中的“场景对照”直达预设回放。课程大纲含学习目标、主要内容、实践成果、场景实训与配置对照。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
 
 ## 机载 AI 与算力需求
