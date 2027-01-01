@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>深度摄像头 · Drone Explorer</title>
+  <meta name="description" content="机头的双目相机把画面里的位置换成距离。彩色画面帮助识别物体，深度图回答它离飞机有多远。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css">
+  <script defer src="../../library.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../" aria-current="location">技术专题</a></nav>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main class="wrap topic" id="top">
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>感知与定位<span>/</span><b>07</b></div>
+  <article>
+    <div class="cover">
+      <div class="copy">
+        <p class="eyebrow">RealSense D435i</p>
+        <h1>深度摄像头</h1>
+        <p class="lead">机头的双目相机把画面里的位置换成距离。彩色画面帮助识别物体，深度图回答它离飞机有多远。</p>
+        <a class="primary" href="../../#camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7"/></svg> 查看三维部件 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <figure class="feature"><video src="../../assets/film/depth.mp4?v=3" poster="../../assets/film/depth.webp?v=3" muted playsinline loop preload="metadata" aria-label="深度摄像头三维特写"></video><button id="motion" aria-label="暂停特写"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></span><span hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg></span></button></figure>
+    </div>
+    <ol class="process" aria-label="工作流程"><li><b>01</b>双目图像<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>视差匹配<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>深度图<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>空间目标</li></ol>
+    <div id="principles" class="body-grid">
+      <div class="prose">
+        <section><h2>两个视角给出距离线索</h2><p>同一个边角在左右图像上的位置略有不同。经过标定和校正后，视差越大通常表示物体越近。D435i 还提供彩色图像和惯性观测。</p></section>
+<section><h2>让颜色与深度指向同一个物体</h2><p>识别框可能同时框住前景和背景。先对齐两种图像，再从目标内部选取一组有效深度，能减少边缘背景对距离判断的影响。</p></section>
+<section><h2>保留无效像素</h2><p>低纹理、强反光或遮挡可能让双目匹配失去可靠对应。显示时单独标记无效区域，避免把缺失值混入距离统计。</p></section>
+        <a class="ref" href="https://www.realsenseai.com/product-family/430-series/" target="_blank" rel="noopener">D435i 产品系列 · RealSense <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      </div>
+      <aside class="example">
+  <div class="eyebrow">情境推演</div>
+  <h2>同一个目标框里有两组距离</h2>
+  <div class="choices" role="group" aria-label="切换情境"><button data-case="0" aria-pressed="true">目标边界清楚</button><button data-case="1" aria-pressed="false">目标被遮挡</button></div>
+  <div aria-live="polite">
+  <section class="result">
+
+    <h3>分离前景</h3><p>优先查看目标中心与轮廓内部的深度分布，保留代表前景的那组有效像素。</p>
+  </section><section class="result" hidden>
+
+    <h3>暂缓给出距离</h3><p>深度跨越多个物体且无法分离时，标记置信度不足并保留原图。</p>
+  </section>
+  </div>
+</aside>
+    </div>
+  </article>
+  <section class="more"><h2>相关专题</h2><div><a href="../vision/"><small>17</small><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../lidar/"><small>06</small><span>激光雷达</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../tensor/"><small>05</small><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../lidar/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../surround/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+</main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

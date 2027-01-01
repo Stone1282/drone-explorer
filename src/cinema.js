@@ -13,11 +13,14 @@ export function setupCinema({open,stopViewer,onApproach}) {
   const url=index=>'assets/film/'+shots[index].dataset.name;
   const progress=()=>Math.max(0,section.offsetHeight-pin.offsetHeight);
   let index=-1, inFrame=true, frozen=reduced.matches||!!navigator.connection?.saveData;
-  let scrollTick=0, previouslyVisible=true, active=null;
+  let scrollTick=0, previouslyVisible=true, active=null, scrollScene=-1;
   function load(id) {
     const video=shots[id].querySelector('video');
-    if(!video.poster)video.poster=url(id)+'.webp';
-    if(!video.getAttribute('src')&&!frozen)video.src=url(id)+'.mp4';
+    if(!video.poster)video.poster=url(id)+'.webp?v=3';
+    if(!video.getAttribute('src')&&!frozen){
+      video.muted=true;
+      video.src=url(id)+'.mp4?v=3';
+    }
     return video;
   }
   function syncPlayback() {
@@ -31,6 +34,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
       const video=load(index);
       active=video;
       video.muted=true;
+      if(video.ended)video.currentTime=0;
       video.play().catch(e=>{
         if(e.name!=='AbortError'&&active===video){frozen=true;syncPlayback()}
       });
@@ -44,13 +48,18 @@ export function setupCinema({open,stopViewer,onApproach}) {
     index=i;
     pin.dataset.shot=shots[i].dataset.name;
 
-    if(inFrame)load(i);
+    if(inFrame){
+      const v=load(i);
+      if(v.readyState>=1 && v.currentTime>0 && !frozen)v.currentTime=0;
+    }
     for(let n=0;n<=last;n++){
       shots[n].classList.toggle('is-on',n===i);
       captions[n].classList.toggle('is-on',n===i);
       captions[n].inert=n!==i;
       cues[n].setAttribute('aria-pressed',String(n===i));
     }
+    const row=cues[i].parentElement;
+    if(row.scrollWidth>row.clientWidth)row.scrollTo({left:cues[i].offsetLeft-(row.clientWidth-cues[i].offsetWidth)/2,behavior:reduced.matches?'instant':'smooth'});
     $('cue-count').textContent=String(i+1).padStart(2,'0');
     $('film-next').ariaLabel=i===last?'进入 3D 拆解':'下一镜';
     $('film-next').title=$('film-next').ariaLabel;
@@ -64,7 +73,11 @@ export function setupCinema({open,stopViewer,onApproach}) {
     const position=scrollY/Math.max(1,progress());
     const visible=top>=3&&document.fullscreenElement!==document.documentElement&&!document.body.classList.contains('immersive');
     if(!visible&&inFrame){inFrame=false;syncPlayback()}
-    switchTo(Math.max(0,Math.min(last,Math.round(position*(last+.33)))));
+    const scrollToScene=Math.max(0,Math.min(last,Math.round(position*(last+.33))));
+    if(scrollScene!==scrollToScene) {
+      scrollScene=scrollToScene;
+      switchTo(scrollScene);
+    }
     if(visible&&!inFrame){inFrame=true;load(index);syncPlayback()}
     // Let the document finish scrolling before the canvas consumes wheel events.
     const settled=top<3;
@@ -84,6 +97,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
   }
   function showOverview() {
     window.scrollTo(0,0);
+    scrollScene=-1;
     measure();
   }
   function showViewer(){
@@ -91,6 +105,19 @@ export function setupCinema({open,stopViewer,onApproach}) {
     window.scrollTo(0,stage.offsetTop);
     measure();
   }
+  // Advance only the visible film, never scroll the document or open a modal.
+  shots.forEach((shot,i)=>{
+    const v=shot.querySelector('video');
+    v.addEventListener('ended',()=>{
+      if(active===v && inFrame && i===index&&!frozen && scrollY<=progress()+1) {
+        switchTo((i+1)%shots.length);
+      }else if(active===v){v.play().catch(()=>{});}
+    });
+    v.addEventListener('timeupdate',()=>{
+      const progress=v.duration?v.currentTime/v.duration:0;
+      cues[i].style.setProperty('--played',(progress*100).toFixed(2));
+    });
+  });
   $('film-motion').onclick=()=>{frozen=!frozen;syncPlayback()};
   $('film-prev').onclick=()=>cue(index-1);
   $('film-next').onclick=$('scroll-cue').onclick=()=>cue(index+1);
@@ -100,7 +127,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
   $('reel-open').onclick=()=>{
     reel.showModal();
     syncPlayback();
-    if(!movie.getAttribute('src'))movie.src='assets/film/explorer.mp4';
+    if(!movie.getAttribute('src'))movie.src='assets/film/explorer.mp4?v=3';
     movie.currentTime=0;
     movie.play().catch(()=>{});
   };

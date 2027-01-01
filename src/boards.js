@@ -4,43 +4,30 @@ import {M, batch, box, collar, disk, group, ink, put} from './geometry.js';
 const signs=[-1,1];
 const corners=[[-15.25,-15.25],[-15.25,15.25],[15.25,-15.25],[15.25,15.25]];
 
-// Based on the outline drawings, not a wiring diagram or a fabrication model.
-// Board surface is y=0. The hole pattern is centred on the origin.
+// Concept models for the Explorer avionics. The mounting pattern follows
+// the frame's existing holes. Placements illustrate functions only.
+const copper=Object.assign(M.gold.clone(),{roughness:.42});
+copper.color.setHex(0xd9934a);
+const mask=M.pcb.clone();mask.color.setHex(0x13272a);
 function outline(root,esc) {
   const s=new T.Shape();
-  if (esc) {
-    s.moveTo(-14.9,-20.3); s.lineTo(14.9,-20.3);
-    s.quadraticCurveTo(20.5,-20.3,20.5,-15);
-    s.lineTo(20.5,-13); s.lineTo(22.5,-12);s.lineTo(22.5,12);
-    s.lineTo(20.5,13); s.lineTo(20.5,15);
-    s.quadraticCurveTo(20.5,20.4,15.2,20.4);
-    s.lineTo(9.2,20.4); s.lineTo(8.8,24.9); s.lineTo(-8.8,24.9);s.lineTo(-9.2,20.4);s.lineTo(-15.2,20.4);
-    s.quadraticCurveTo(-20.5,20.4,-20.5,15);
-    s.lineTo(-20.5,13); s.lineTo(-22.5,12); s.lineTo(-22.5,-12);
-    s.lineTo(-20.5,-13); s.lineTo(-20.5,-15);
-    s.quadraticCurveTo(-20.5,-20.3,-14.9,-20.3);
-  } else {
-    const w=18.3, r=3.05;
-    s.moveTo(-w+r,-w);s.lineTo(w-r,-w);s.absarc(w-r,-w+r,r,-Math.PI/2,0,false);
-    s.lineTo(17.5,-13);s.lineTo(17.5,13);s.absarc(w-r,w-r,r,0,Math.PI/2,false);
-    s.lineTo(-w+r,w);s.absarc(-w+r,w-r,r,Math.PI/2,Math.PI,false);
-    s.lineTo(-17.5,13);s.lineTo(-17.5,-13);s.absarc(-w+r,-w+r,r,Math.PI,1.5*Math.PI,false);
-  }
+  const w=esc?22.5:19,cut=esc?5.4:3.8;
+  s.moveTo(-w+cut,-w);
+  for(const [x,z] of [[w-cut,-w],[w,-w+cut],[w,w-cut],[w-cut,w],[-w+cut,w],[-w,w-cut],[-w,-w+cut]])s.lineTo(x,z);
   s.closePath();
-  const holes=esc ? [...corners,[-6.4,22.55],[6.4,22.55]] : corners;
-  const thick=esc?1.65:1.6;
-  for (let i=0; i<holes.length; ++i) {
-    const [x,z]=holes[i], r=i<4?2:1;
-    const hole=new T.Path();
-    hole.absarc(x,z,r,0,2*Math.PI,true); s.holes.push(hole);
-    collar(root,M.gold,x,-thick/2,z,i<4?2.34:2.08,r,thick+.08);
-    if (i<4) {
-      collar(root,M.rubber,x,-thick/2,z,2.04,1.52,thick+1.1);
-      collar(root,esc?M.white:M.gold,x,.035,z,esc?2.91:2.53,esc?2.80:2.44,.05);
+  const thick=1.6;
+  const holes=esc?[...corners,[-5,19.35],[5,19.35]]:corners;
+  for(let i=0;i<holes.length;i++){
+    const [x,z]=holes[i],r=i<4?2:1.4;
+    const cutout=new T.Path();cutout.absarc(x,z,r,0,2*Math.PI,true);s.holes.push(cutout);
+    collar(root,copper,x,-thick/2,z,2.38,r,thick+.12);
+    if(i<4){
+      collar(root,M.rubber,x,-thick/2,z,2,1.52,thick+1);
+      collar(root,esc?M.gold:M.white,x,.04,z,2.72,2.6,.05);
     }
   }
   const geo=new T.ExtrudeGeometry(s,{depth:thick,bevelEnabled:false,curveSegments:18});
-  put(root,geo.rotateX(Math.PI/2),M.pcb);
+  put(root,geo.rotateX(Math.PI/2),esc?M.pcb:mask);
 }
 function chip(g,x,z,w,n,h=1.1) {
   box(g,M.ic,x,h/2+.12,z,w,h,w,.15);
@@ -82,109 +69,94 @@ function terminals(g,list,z) {
 export function flightController(parent) {
   const g=group(parent,0,-8.2,0);
   outline(g,false);
-  for(const a of signs) for(let i=0;i<14;i++) {
-    const p=i*.62-4;
-    box(g,M.trace,a*9.4,.023,p+4,8,.035,.15);
-    box(g,M.trace,p,.03,a*10, .15,.035,10);
+  for(const a of signs)for(let i=0;i<17;i++){
+    box(g,M.trace,a*8,.042,(i-8)*.64,7,.044,.11);
+    box(g,M.trace,(i-8)*.64,.04,a*8,.11,.044,7);
   }
-  chip(g,0,5,13.8,25,1.34);
-  ink(g,'STM32H743',0,1.49,4.6,9,1.7,'#a9acb0');
-  ink(g,'ARM  Cortex-M7',0,1.49,6.5,8,.95,'#797e85');
-  ink(g,'H7D Pro',8.3,.09,-4.4,5,1.35);
-  ink(g,'MK1',8.6,.09,-2.9,3,1.2);
-  ink(g,'FlyingRC',-11.8,.09,8.4,7,1.6).rotation.z=-Math.PI/2;
-  socket(g,-.4,-7.5,8);
-  chip(g,-2.1,-14.32,3.16,4);
-  chip(g,11.1,-9.27,3,4);
-  for(const [x,z] of [[-8.3,-15.3],[13,-3.1]]) {
-    box(g,M.gold,x,.08,z,5.3,.17,3.97);
-    box(g,M.silver,x,1.21,z,4.45,2.19,4.3,.26);
-    ink(g,'4R7',x,2.32,z,3,1.3,'#545960');
+  chip(g,0,0,13.4,22,1.3);
+  box(g,M.anodized,0,1.455,-4.75,9.5,.06,.24);
+  ink(g,'ARM',0,1.49,-.86,10,3.55,'#f4f7f9');
+  ink(g,'RL  CONTROL',0,1.49,2,9.7,1.43,'#becad3');
+  socket(g,0,-15.8,10);
+  socket(g,-15.75,6.87,6,Math.PI/2);
+  socket(g,15.72,-6.9,6,-Math.PI/2);
+  const usb=group(g,-15.63,1.61,-5.16);
+  box(usb,M.tin,0,0,0,7.66,3.1,9.2,.91);
+  box(usb,M.rubber,-3.84,0,0,.11,2.04,7.6);
+  box(usb,M.alloy,-3.9,0,0,.18,.6,6.13);
+  for(const a of signs)box(usb,M.alloy,1.88,1.55,a*2.5,1,.09,1.54);
+  chip(g,10.49,8.15,4.25,6,.91);
+  ink(g,'IMU',10.49,1.06,8.15,3.5,1.1);
+  box(g,M.silver,-9.73,.99,8.66,4.29,1.86,3.62,.32);
+  disk(g,M.black,-10.6,1.96,8.45,.36,.09,16);
+  for(const a of signs){
+    for(let i=0;i<10;i++){
+      smd(g,a*9.35,-7.5+i*1.28,i%3,.94);
+      smd(g,-5.86+1.32*i,9*a,2-i%3,.84);
+    }
+    smd(g,9*a,-11.23,0,2.27);
+    smd(g,9*a,-14.1,1,2.27);
+    for(let k=0;k<4;k++){
+      disk(g,M.gold,a*(4.4+k*2.5),.09,16.61,.92,.17,20);
+      disk(g,M.pcb,a*(4.4+k*2.5),.19,16.61,.38,.07,20);
+    }
   }
-  for (const [x,z] of [[-9.7,-10.2],[-14.4,-10.2],[3.6,-12.6]]) smd(g,x,z,1,3.1);
-  const usb=group(g,-14.8,1.59,-3.74);
-  box(usb,M.tin,0,0,0,7.5,3.14,9.4,.95);
-  box(usb,M.rubber,-3.75,0,0,.12,2.35,8.02,.06);
-  box(usb,M.alloy,-3.82,.06,0,.1,.65,6.7);
-  for (const a of signs) box(usb,M.alloy,1.9,1.56,a*2.3,.74,.07,1.4);
-  for (let i=0;i<10;i++) box(g,M.gold,-10.89,.22,-6.8+i*.67,.75,.35,.32);
-  terminals(g,[-10.19,-7.65,-5.11,-2.57,2.57,5.11,7.65,10.19],17);
-  terminals(g,[2,4.9,7.8,10.5],-16.87);
-  for(let i=0;i<4;i++) {
-    box(g,M.gold,16.13,.09,2.5+i*2.54,1.73,.22,1.83);
-    disk(g,M.gold,-10.3,.11,1.8+i*1.29,.39,.2,16);
-    smd(g,-16,1.8+i*.92,i+2);
-    smd(g,16,-10+i*1.51,0,1.55);
+  for(let j=0;j<5;j++){
+    box(g,M.gold,16.86,.08,1.87+j*2.19,2,.16,1.33,.07);
+    smd(g,14.83,2.02+j*2.21,j%3,.67);
   }
-  box(g,M.tin,-15.37,.57,8.55,2.95,1.13,3.68,.14);
-  disk(g,M.rubber,-15.37,1.32,8.55,1.15,.48,16);
-  ink(g,'BOOT',-15.37,.09,11.35,3.44,1);
-  for(let i=0;i<9;i++) {
-    for(const a of signs) smd(g,a*9.51,2+i*1.12,i);
-    smd(g,-5.1+i*1.26,14.68,2+i);
-    smd(g,-5.95+i*1.29,-10.73,i,.69);
-    smd(g,11.64+i%2*1.7,1+i*1.07,i+1);
+  ink(g,'EXPLORER',0,.12,12.27,13.6,2.12);
+  for(const a of signs)box(g,M.orange,a*9.26,.11,12.34,3.44,.12,.5);
+  ink(g,'RL  FC',0,.1,-11.39,7,1.59);
+  const back=group(g,0,-1.6,0);back.rotation.x=Math.PI;
+  socket(back,-6,15,7,Math.PI);socket(back,6,15,7,Math.PI);
+  for(const a of signs){
+    chip(back,7*a,-3.4,5,7);
+    for(let k=0;k<10;k++)smd(back,k*1.7-7.54,8*a,k%4);
   }
-  const back=group(g,0,-1.6,0); back.rotation.x=Math.PI;
-  socket(back,0,-15.4,8);
-  socket(back,-5.1,15.4,6,Math.PI);socket(back,5.5,15.4,6,Math.PI);
-  for (const a of signs) {
-    socket(back,14.73*a,5.1,5,-a*Math.PI/2);
-    socket(back,14.73*a,-5.2,6,-a*Math.PI/2);
-    chip(back,5.12*a,1,4.8,6);
-    for(let i=0;i<9;i++){smd(back,-7+i*1.74,7,i);smd(back,-7+i*1.74,-6,3-i%4)}
-  }
-  box(back,M.alloy,1,.58,-9,6,1.07,3.8,.15);
-  ink(back,'H7D PRO   MK1',0,.1,10.2,15,2);
+  ink(back,'ARM   /   FLIGHT CONTROL',0,.12,2.8,21,1.7);
   batch(g);
 }
+
 export function speedController(parent) {
   const g=group(parent,0,-16.18,0);
   outline(g,true);
-  socket(g,0,-17.35,8);
-  ink(g,'4 IN 1     75A',0,.09,-12.66,11.2,1.62);
-  const back=group(g,0,-1.65,0); back.rotation.x=Math.PI;
-  function transistor(parent,x,z,flip=false) {
-    const m=group(parent,x,0,z);
-    if(flip)m.rotation.y=Math.PI/2;
-    box(m,M.gold,0,.07,0,7.04,.12,4.3);
-    box(m,M.ic,0,.49,0,6.37,.82,5.1,.15);
-    box(m,M.tin,0,.96,0,6.32,.29,5.2,.13);
-    box(m,M.gold,0,1.16,0,5.6,.19,4.58,.09);
-    for(const s of signs)box(m,M.brass,s*2.55,1.255,0,.065,.03,3.95);
-  }
-  for (const side of signs) {
-    box(g,M.gold,side*13,.22,0,2.27,.46,22.24,.11);
-    box(g,M.gold,side*8.4,.22,12.35,8.19,.46,2.25,.11);
-    for(let j=0;j<4;j++) {
-      const z=-9.45+j*6.3;
-      transistor(g,side*18.25,z);
-      transistor(back,side*18.25,-z);
-    }
-    transistor(g,side*9.71,-15.3,true);
-    transistor(g,side*8.5,16.75);
-    transistor(back,side*9.71,15.3,true);
-    transistor(back,side*8.5,-16.75);
-    for(const a of signs) {
-      chip(g,side*4.28,a*4.59,5.14,10,.86);
-      for(let i=0;i<3;i++) for(let k=0;k<3;k++) smd(g,side*(6.5+k*1.68),a*(8.36+i*1.06),i+k);
-      for(let i=0;i<3;i++) {
-        box(back,M.gold,side*9.71,.1,a*(2.63+4.82*i),6,.27,3.43,.12);
+  socket(g,0,-19.45,10);
+  ink(g,'4 IN 1    /    FOC',0,.1,-14.98,16.32,1.92);
+  ink(g,'THRUST   LOOP',0,.1,13.93,15.6,1.99,'#f7c48f');
+  box(g,M.orange,0,.086,0,1,.13,22.45,.054);
+  box(g,M.orange,0,.086,0,21.7,.13,.44);
+  const back=group(g,0,-1.6,0);back.rotation.x=Math.PI;
+  for(const side of signs) {
+    for(const dir of signs) {
+      const n=1+Number(side>0)+2*Number(dir>0);
+      const x=side*6.02,z=dir*6.47;
+      chip(g,x,z,5.27,9,.94);
+      ink(g,'FOC '+n,x,1.1,z,4.2,1.1);
+      for(let k=0;k<6;k++){
+        smd(g,side*(2+k*1.48),dir*10.87,k,1);
+        smd(g,side*(2+k*1.48),dir*2.07,k+1,.87);
       }
+      for(const a of [g,back]){
+        box(a,copper,10.49*side,.19,dir*6.75,1.04,.36,11.7,.09);
+        for(let k=0;k<3;k++){
+          const y=dir*(2.14+k*3.82);
+          box(a,M.tin,14.96*side,.22,y,6.45,.4,3.04,.1);
+          box(a,M.black,14.96*side,.71,y,5.24,.85,3.24,.14);
+          box(a,M.alloy,14.96*side,1.17,y,4.36,.17,2.6,.06);
+          for(let j=0;j<3;j++)box(a,copper,side*17.81,.41,y-.96+j*.96,.86,.57,.46);
+          box(a,M.gold,20.48*side,.09,y,2.98,.19,3.04,.05);
+        }
+      }
+      box(g,copper,9*side,.14,15.62*dir,3.1,.22,4.77,.11);
+      box(g,M.tin,9*side,.46,15.62*dir,2.51,.46,3.05,.1);
+      box(g,M.charcoal,9*side,.7,15.62*dir,2.56,.1,1.13);
+      chip(back,x,z,4.6,6,.71);
     }
-    for(let i=0;i<15;i++) {
-      smd(g,side*10.59,-10.52+i*1.52,0,1.17);
-      smd(g,side*8.68,-6.8+i*.98,i+1,.91);
-    }
-    for(let i=0;i<4;i++) for(let j=0;j<2;j++) {
-      smd(g,side*(1.32+i*1.31),-10.91+j*1.29,i+j,.75);
-      smd(g,side*(1.32+i*1.31),9.38+j*1.29,i+1,.8);
-    }
-    smd(g,side*1.72,15.75,1,2.5);
-    ink(g,side<0?'+':'−',side*3.23,.15,22.3,1.9,2.15);
-    box(back,M.alloy,side*2.08,.59,0,3.68,1.1,27,.21);
+    ink(g,side<0?'+':'−',side*1.64,.1,19.4,2.11,2.84);
+    box(g,copper,side*9.21,.1,19.58,2.56,.24,2.38,.1);
+    box(back,M.tin,side*10,.17,0,1.91,.29,24,.1);
   }
-  chip(g,0,20.48,3.32,4,.93);
-  for(let i=0;i<12;i++)disk(g,M.gold,0,.11,-7.6+i*1.36,.24,.21,12);
+  ink(back,'EXPLORER   /   FOC',0,.08,0,15,1.78);
   batch(g);
 }

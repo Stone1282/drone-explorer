@@ -9,40 +9,41 @@ function screw(g,x,y,z,r=2.65) {
   disk(g,M.black,x,y+1.08,z,r*.49,.13,6);
 }
 
-// Symmetric pusher propellers fit the diameter of the CAD swept volumes.
-// Each half consists of sections with varying pitch, chord and camber.
-function rotor(spin) {
+// HQProp 7 x 4 x 3 Light Grey. Nominal dimensions in millimetres.
+// The silhouette follows the reference photo. These sections are display geometry.
+export const PROP = {radius:88.9, pitch:101.6, hub:13.5, bore:5, height:6.8};
+export function rotor(spin) {
   const g=new T.Group();
-  const blade=new T.BufferGeometry(), xyz=[], idx=[], uvs=[];
-  const stops=[0,.09,.23,.46,.66,.85,.91,.93,.95,.98,1];
-  const chords=[9,13,17,18.4,16.5,12.9,11.6,11.2,10.9,9.8,6.7];
-  const n=24;
-  for (let k=0;k<stops.length;k++) {
-    const t=stops[k], chord=chords[k], pitch=(.52-.34*t)*spin;
-    for (let j=0;j<n;j++) {
-      const a=2*Math.PI*j/n,s=.5+.5*Math.cos(a);
-      const cross=chord*(s-.5);
-      const height=(.64+.64*(1-t))*Math.sin(a)*(1.3-.62*s)+.92*(1-(s-.5)**2*4);
-      xyz.push(4+71.9*t, cross*Math.sin(pitch)+height*Math.cos(pitch),
-        spin*(8*t*t-2.5*Math.sin(t*Math.PI))+cross*Math.cos(pitch)-height*Math.sin(pitch));
-      uvs.push(t,s);
-      if(k===0)continue;
+  const xyz=[],idx=[],uvs=[];
+  const count=64,n=32;
+  const curve=new T.CatmullRomCurve3([
+    [4.7,8.6,0],[8,10.2,.64],[15,13.9,1.2],[24,18.1,1.78],
+    [34,19.8,1],[47,18.62,-.17],[60,15.14,-1.5],[73,11.07,-3.06],
+    [82,8.52,-4.15],[86.4,6.55,-4.7],[88.15,3.98,-4.94],[88.78,.14,-4.93]
+  ].map(q=>new T.Vector3(...q)));
+  for(let k=0;k<=count;k++){
+    const {x:r,y:chord,z:sweep}=curve.getPoint(k/count);
+    const pitch=spin*Math.min(.71,Math.atan(PROP.pitch/(2*Math.PI*r)));
+    for(let j=0;j<n;j++){
+      const a=2*Math.PI*j/n, f=(1+Math.cos(a))/2, span=f-.5;
+      const rise=(.069*chord+1.42*Math.exp(-r/12))*Math.sin(a)*(1.25-.58*f)+.057*chord*(1-4*span*span);
+      const z=spin*sweep+span*chord*Math.cos(pitch)-rise*Math.sin(pitch);
+      xyz.push(Math.min(r,Math.sqrt(PROP.radius**2-z*z)),span*chord*Math.sin(pitch)+rise*Math.cos(pitch),z);
+      uvs.push(k/count,f);
+      if(!k)continue;
       const u=(k-1)*n+j,v=(k-1)*n+(j+1)%n;
-      idx.push(u,v,u+n,v,v+n,u+n);
+      idx.push(u,u+n,v,v,u+n,v+n);
     }
-    if(k>0)blade.addGroup((k-1)*n*6,n*6,k===7||k>=9?1:0);
   }
-  const b=(stops.length-1)*n;
-  for(let j=1;j<n-1;j++) idx.push(b,b+j,b+j+1);
-  blade.addGroup(b*6,(n-2)*3,1);
+  const b=count*n;
+  for(let j=1;j<n-1;j++)idx.push(b,b+j+1,b+j);
+  const blade=new T.BufferGeometry();
   blade.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   blade.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
   blade.setIndex(idx);blade.computeVertexNormals();
-  for(const a of [0,Math.PI])put(g,blade,[M.blade,M.tip]).rotation.y=a;
-  disk(g,M.charcoal,0,0,0,8.4,6.7);
-  collar(g,M.silver,0,3.28,0,5.3,2.28,.86);
-  disk(g,M.black,0,3.44,0,2.25,.44,20);
-  for (const s of signs) screw(g,0,3.35,s*6.37,1.55);
+  for(let k=0;k<3;k++)put(g,blade,M.blade).rotation.y=k*2*Math.PI/3;
+  collar(g,M.blade,0,0,0,PROP.hub/2,PROP.bore/2,PROP.height);
+  for(const a of signs)collar(g,M.blade,0,3.33*a,0,6.13,2.52,.3);
   return g;
 }
 
@@ -124,7 +125,7 @@ export function createAircraft(scene,geos,{markCore=true}={}) {
   }
   batch(motor);
   const blades=[rotor(-1),rotor(1)];
-  for (const [a,b,theta] of [[-1,1,-.23],[1,-1,.6],[-1,-1,.16],[1,1,-.38]]) {
+  for (const [a,b,theta] of [[-1,1,.91],[1,-1,.68],[-1,-1,.36],[1,1,.18]]) {
     const at=[a*offset,0,b*offset];
     const motorGroup=unit('motor',[a*64,-12,b*39],at);
     motorGroup.add(motor.clone());

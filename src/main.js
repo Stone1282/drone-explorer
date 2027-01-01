@@ -137,7 +137,7 @@ function renderCatalog() {
   document.querySelector('.filters').innerHTML=filters.map(v=>'<button aria-pressed="'+(v===category)+'">'+v+'</button>').join('');
   $$('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;renderCatalog()});
   document.querySelector('.cards').innerHTML=list.map(p=>
-    '<button class="card" data-id="'+p.id+'"><span class="card-id">'+p.number+'</span><img src="assets/parts/'+p.id+'.webp?v=2" alt=""><div class="row"><div><h3>'+p.name+'</h3><small>'+p.model+'</small></div>'+icon('arrow')+'</div></button>'
+    '<button class="card" data-id="'+p.id+'"><span class="card-id">'+p.number+'</span><img src="assets/parts/'+p.id+'.webp?v=3" alt=""><div class="row"><div><h3>'+p.name+'</h3><small>'+p.model+'</small></div>'+icon('arrow')+'</div></button>'
   ).join('');
   $$('.card').forEach(b=>b.onclick=()=>navigate(b.dataset.id));
 }
@@ -146,9 +146,10 @@ function about(p) {
   const facts=p.facts.map(([term,val])=>'<div><dt>'+term+'</dt><dd>'+val+'</dd></div>').join('');
   const note=p.note?'<p class="note">'+p.note+'</p>':'';
   const link=p.link?'<a class="external" target="_blank" rel="noopener" href="'+p.link+'">查看厂商资料 '+icon('external')+'</a>':'';
+  const article=p.topic?'<a class="topic-jump" href="topics/'+p.topic+'/">'+icon('book')+' 阅读技术专题 '+icon('arrow')+'</a>':'';
   const features=p.details?'<h3>板上部件</h3><ul>'+p.details.map(d=>'<li><b>'+d[0]+'</b>'+d[1]+'</li>').join('')+'</ul>':'';
   sidebar.innerHTML='<div class="info-head"><div class="eyebrow"><b></b>'+p.category+' &nbsp; / &nbsp; '+p.number+'</div><button id="close-info" aria-label="关闭部件说明">'+icon('close')+'</button></div>'+
-    '<div class="read"><h2>'+p.name+'</h2><p class="model">'+p.model+'</p><p class="desc">'+p.description+'</p><dl>'+facts+'</dl>'+features+note+link+'</div>'+
+    '<div class="read"><h2>'+p.name+'</h2><p class="model">'+p.model+'</p><p class="desc">'+p.description+'</p>'+article+'<dl>'+facts+'</dl>'+features+note+link+'</div>'+
     '<div class="pager"><button id="prev">'+icon('left')+' 上一件</button><span>'+p.number+' / '+parts.length+'</span><button id="next">下一件 '+icon('right')+'</button></div>';
   $('close-info').onclick=back;
   $('prev').onclick=()=>navigate(parts[(idx-1+parts.length)%parts.length].id);
@@ -191,7 +192,7 @@ function route(first=false){
       else transition(mode==='exploded'?100:0);
     }
   }else if(fallback){
-    $('still').src=(part?'assets/parts/'+part.id+'.webp':(mode==='assembled'?'assets/assembled.png':'assets/exploded.png'))+'?v=2';
+    $('still').src=(part?'assets/parts/'+part.id+'.webp':(mode==='assembled'?'assets/assembled.png':'assets/exploded.png'))+'?v=3';
   }
   restore=false;
 }

@@ -1,4 +1,5 @@
 const paths={
+  book:'<path d="M3 4.5c4-1 6-.6 9 1.35 3-1.95 5-2.35 9-1.35v15c-4-1-6-.6-9 1.35-3-1.95-5-2.35-9-1.35zM12 6v14"/>',
   layers:'<path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
   box:'<path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',

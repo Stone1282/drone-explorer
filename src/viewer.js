@@ -125,7 +125,8 @@ export class Viewer {
     let [a,b]=viewAngles[key];
     if (key==='iso'&&this.focus) {
       a=this.focus.details?-15:26; b=this.focus.details?55:27;
-      if(['plate','frame','prop'].includes(this.focus.id))b=40;
+      if(['plate','frame'].includes(this.focus.id))b=40;
+      if(this.focus.id==='prop'){b=69;a=-7}
       if(this.focus.id==='camera'){a=-20;b=15}
     }
     if(!animate||this.reduced()) {
@@ -169,7 +170,7 @@ export class Viewer {
     } else {
       const padX=narrow?70:Math.max(344,Math.min(422,w*.296));
       const padY=narrow?171:Math.max(143,Math.min(166,h*.2));
-      unitsPerPixel=Math.max((375+187*t)/(w-padX),(274+135*t)/Math.max(1,h-padY));
+      unitsPerPixel=Math.max((405+192*t)/(w-padX),(289+136*t)/Math.max(1,h-padY));
       center=vec(0,-2-13*t,0);
       shiftY=narrow?-20:-30;
     }
@@ -320,7 +321,7 @@ export class Viewer {
       for(let i=group.length-1;i>=0;i--) {
         const lab=group[i];
         lab.endY=Math.min(lab.endY,next-(focus?Math.min(98,gap):gap));next=lab.endY;
-        const anchors={lidar:.224,plate:.155,camera:.348,payload:.273,frame:.372,motor:.482,prop:.54,fc:.681,esc:.655,tray:.77,battery:.797,legs:.871};
+        const anchors={lidar:.224,plate:.155,camera:.348,payload:.273,frame:.372,motor:.482,prop:.54,fc:.697,esc:.655,tray:.782,battery:.797,legs:.871};
         if(standard&&!narrow) {
           lab.endY=anchors[lab.id]*h;
           if(lab.id==='lidar')lab.endY=Math.max(lab.endY,133);
@@ -341,7 +342,7 @@ export class Viewer {
         if(standard&&!narrow) {
           if(lab.id==='lidar')path='M'+x+' '+y+' H'+(x-147*this.pixels)+' L'+(endX+22)+' '+endY+' H'+endX;
           if(lab.id==='fc')path='M'+x+' '+y+' l'+(-35*this.pixels)+' '+(endY-y)+' H'+endX;
-          if(lab.id==='esc')path='M'+x+' '+y+' l'+(29*this.pixels)+' '+(-13*this.pixels)+' H'+(endX-65)+' L'+(endX-19)+' '+endY+' H'+endX;
+          if(lab.id==='esc')path='M'+x+' '+y+' l'+(29*this.pixels)+' '+(-6*this.pixels)+' H'+(endX-65)+' L'+(endX-19)+' '+endY+' H'+endX;
         }
         lab.line.setAttribute('d',path);
         for(const n of [lab.ring,lab.dot]){n.setAttribute('cx',x);n.setAttribute('cy',y)}

@@ -1,0 +1,120 @@
+// Original monochrome technical drawings. All coordinates are illustrative.
+const white='#e8edf4',metal='#96b2c8',blue='#669ec1',orange='#ff763d',dark='#101822';
+const g=(t,s)=>`<g transform="${t}">${s}</g>`;
+const loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const path=(d,c=metal,w=1.5,fill='none',a=1,dash='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" opacity="${a}" stroke-dasharray="${dash||'none'}"/>`;
+const circle=(x,y,r,c=metal,f=dark,w=1.4,a=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" fill="${f}" stroke-width="${w}" opacity="${a}"/>`;
+const dot=(x,y,c=orange,r=4)=>circle(x,y,r*3,c,c,0,.11)+circle(x,y,r,c,c,0)+circle(x,y,r*.44,white,white,0);
+const rect=(x,y,w,h,r=5,c=metal,f=dark)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="1.5"/>`;
+const text=(x,y,t,c=white,size=14)=>`<text font-family="Consolas,monospace" font-size="${size}" fill="${c}" x="${x}" y="${y}" text-anchor="middle" letter-spacing="1">${t}</text>`;
+const at=(x,y,k,v)=>g(`translate(${x} ${y}) scale(${k})`,v);
+const iso=v=>g('matrix(.89 .44 -.89 .44 320 212)',v);
+const grid=iso(loop(17,i=>path(`M-200 ${i*25-200}h400M${i*25-200} -200v400`,metal,.8,'none',.14)));
+const axes=path('M62 200H578M320 36V365',metal,1,'none',.23,'5 9');
+const halo=(r,c=metal)=>circle(320,200,r,c,'none',1,.45);
+const radar=axes+halo(160)+halo(123)+halo(79)+loop(72,i=>g('rotate('+i*5+' 320 200)',path('M320 38v'+(i%6?4:12),metal,1.3,'none',.6)));
+const shadow=`<ellipse cx="320" cy="259" rx="158" ry="73" fill="url(#halo)"/>`;
+function block(x,y,w,h,c=metal) {
+  const b=w/2;
+  return at(x,y,1,path(`M-${w} 0l${w} ${b}v${-h}l${-w} ${-b}z`,c,1.25,'#253343')+
+    path(`M${w} 0l${-w} ${b}v${-h}l${w} ${-b}z`,c,1.25,'#121d29')+
+    path(`M0 ${-h-b}l${w} ${b}-${w} ${b}-${w} ${-b}z`,c,1.45,'url(#titanium)'));
+}
+function drone(x,y,k=1,flat=false,wire=false) {
+  const c=wire?orange:metal,fill=wire?'#492516':'#152432';
+  const rotors=loop(4,i=>g('rotate('+i*90+')',
+    path('M7 -8L52 -53',c,10)+path('M7 -8L52 -53',dark,5)+
+    at(54,-54,1,circle(0,0,38,c,'none',1.2,.51)+loop(3,j=>g(`rotate(${120*j+22})`,path('M1 -2Q19 -10 36 0Q36 4 15 5L0 2Z',c,1,wire?fill:'url(#titanium)')))+circle(0,0,6,orange,dark,2))));
+  const body=rotors+rect(-27,-27,54,57,9,c,fill)+rect(-18,-16,36,36,5,orange,fill)+circle(0,0,13,white,fill,1.6)+circle(0,0,8,c,dark)+rect(-16,-36,32,10,4,white,dark)+dot(-9,-31,blue,2.5)+dot(9,-31,blue,2.5);
+  return at(x,y,k,g(flat?'scale(1)':'scale(1 .62) rotate(24)',body));
+}
+function tower(x,y,s=1) {
+  return at(x,y,s,path('M-19 86L0 0L19 86M-15 71H15M-11 50H11M-6 28H6',metal,3)+circle(0,0,9,orange)+dot(0,0)+loop(3,i=>{
+    const r=19+i*12;
+    return path(`M${r*.67} ${-r*.7}q${r*.67} ${r*.7} 0 ${1.4*r}M${-r*.67} ${-r*.7}q${-r*.67} ${r*.7} 0 ${1.4*r}`,orange,2);
+  }));
+}
+const route=path('M96 232L196 282L280 240L372 286L536 204L307 89L190 148',orange,3)+[[96,232],[196,282],[280,240],[372,286],[536,204],[307,89],[190,148]].map(([x,y])=>dot(x,y)).join('');
+const graph=path('M78 51V322H564',metal,1.4)+loop(6,i=>path(`M80 ${71+44*i}H554`,blue,.9,'none',.3,'3 6'));
+const base=rect(102,67,436,233,19,metal,'#0e151e')+rect(115,81,410,203,12,'#3b5166','#07111d');
+const disc=(x,y,r,c=metal)=>at(x,y,1,circle(0,0,r,c,'none',1.6)+circle(0,0,r-6,c,'none',1,.27)+dot(0,0,c,3.5));
+function gate(x,y,k,c){
+  return at(x,y,k,path('M-76 40V-80H76V40',c,7)+path('M-68 39V-72H68V39',c,1.5)+path('M-105 40H-50M50 40H105',c,3));
+}
+function cubePlane(y,k,c=blue){
+  return at(320,y,k,path('M0 -82L194 0 0 82-194 0Z',c,1.5,'#12202e',.88)+path('M-194 0V9L0 91 194 9V0',c,1.2)+path('M-134 -24L50 54M135 -24L-50 54',c,.8,'none',.43));
+}
+const pictures={
+ brain:()=>grid+block(324,138,49,67)+block(216,196,35,62)+block(388,210,61,69)+block(275,293,34,34)+route+drone(115,152,.68)+path('M115 169V220',blue,1,'none',1,'3 5'),
+ cerebellum:()=>grid+iso(circle(0,0,151,blue,'none',1,.65)+circle(0,0,104,blue,'none',1,.5))+
+   path('M168 262L420 108',metal,1.4,'none',.7,'6 7')+block(334,192,41,96)+path('M165 267C333 323 434 231 443 108',orange,3.5)+dot(443,108)+drone(174,236,.98)+
+   loop(3,i=>path(`M${284+19*i} ${277+11*i}q118 9 151 -82`,blue,1,'none',.66,'2 6')),
+ surround:()=>radar+loop(4,i=>g(`rotate(${i*90} 320 200)`,path('M320 201L203 114Q320 -22 437 114Z',i===0?orange:blue,1.4,i===0?'url(#hot)':'url(#cool)',.69)))+drone(320,200,.94,true),
+ rtk:()=>grid+path('M132 76L155 245L300 67L410 215L530 98L155 245L410 215L132 76',blue,1.3,'none',.69,'4 5')+
+   [[132,76],[300,67],[530,98]].map(([x,y],i)=>at(x,y,.9,g(`rotate(${-22+i*27})`,rect(-53,-8,31,16,1,blue,'#254765')+rect(22,-8,31,16,1,blue,'#254765')+path('M-24 0H24',white,2)+rect(-15,-15,30,30,4,metal,'url(#titanium)')+dot(0,0)))).join('')+
+   tower(155,214,.83)+path('M164 214L402 202',orange,2,'none',1,'4 5')+drone(410,208,1.09)+dot(408,202),
+ lighthouse:()=>grid+path('M113 106L484 298L274 226Z',orange,1,'url(#hot)',.55)+path('M519 92L138 274L363 210Z',blue,1,'url(#cool)',.76)+
+   [[113,106],[519,92]].map(([x,y])=>at(x,y,1,path('M0 0V138M-27 149L0 121 27 149M0 128V159',metal,3)+rect(-28,-23,56,47,11,white,'url(#titanium)')+disc(0,0,14,orange))).join('')+
+   path('M113 106L319 205 519 92',orange,1.8,'none',.96,'5 5')+drone(319,205,.85)+dot(319,205),
+ outdoor:()=>axes+halo(146)+halo(111)+drone(320,200,1.71,true)+path('M224 104L416 296M210 118L238 90M402 310L430 282',orange,1.8,'none',1,'3 4')+
+   dot(224,104)+dot(416,296)+rect(273,185,94,30,4,orange,'#191613')+text(320,206,'550',white,19),
+ charging:()=>grid+shadow+block(320,275,160,19)+g('translate(320 253) scale(1 .5)',disc(0,0,102,orange)+disc(0,0,72,white))+
+   loop(3,i=>g(`translate(320 ${236-28*i}) scale(1 .4)`,circle(0,0,65-i*6,orange,'none',1.3,.8-i*.18)))+
+   path('M297 230L329 181 321 209 345 209 310 264 318 230Z',orange,1,orange)+drone(318,120,1.46),
+ bms:()=>grid+shadow+loop(6,i=>{
+    const x=165+i*61,y=234+Math.abs(i-3)*9,c=i===2?orange:metal;
+    return rect(x-25,y-125,52,164,8,c,'url(#cell)')+rect(x-11,y-136,24,11,3,c,'url(#titanium)')+
+      loop(5,k=>rect(x-16,y+20-23*k,34,12,1,'none',i===2?(k>1?'#482513':orange):(k>3?'#283947':blue)))+path(`M${x-5} ${y-96}h12m-6-6v12`,white,2);
+  })+path('M156 120V51H476V122',metal,1.6,'none',.7,'4 5')+dot(287,51),
+ datalink:()=>grid+tower(145,195,1.42)+drone(466,120,1.12)+loop(3,i=>{
+   const c=[orange,blue,metal][i];
+   return path(`M196 ${180+22*i}L413 ${107+22*i}`,c,1.8,'none',.97,i?'7 7':'')+dot(267+21*i,156+15*i,c);
+  })+path('M466 168V275',blue,1,'none',.7,'4 6')+g('translate(466 275) scale(1 .43)',disc(0,0,32,blue)),
+ console:()=>base+at(91,32,.66,grid+route)+rect(355,100,156,162,6,'#385169','#121e2d')+
+   loop(7,i=>path(`M374 ${116+i*20}h${[85,108,65,111,48,87,99][i]}`,i===2?orange:metal,3))+
+   at(315,290,1,rect(-153,-47,306,112,36,metal,'url(#titanium)')+disc(-91,8,35,white)+disc(91,8,35,white)+dot(-91,-3,orange,10)+dot(82,5,orange,10)+rect(-38,-13,76,42,5,'#496580','#06101c')+path('M-26 14L-11 6 0 11 14 1 25 9',orange,2)),
+ vision:()=>grid+[[155,270,.9],[326,302,1.21],[496,227,.78]].map(([x,y,k],j)=>at(x,y,k,
+    rect(-67,-186,134,210,2,j===1?orange:blue,'none')+path('M-56 2L0 18 56 2 0 -14Z',metal,1.3,'url(#titanium)')+
+    path('M-37 0L-6 -133H6L37 0Q0 12-37 0Z','#ffc19c',1,'url(#cone)')+
+    path('M-14 -98Q0 -92 14 -98L19 -77Q0 -70-19 -77ZM-24 -57Q0 -48 24 -57L29 -36Q0 -25-29 -36Z','none',0,white)+dot(-66,-186,j===1?orange:blue)+text(0,-157,'0'+(j+1)))).join(''),
+ ros:()=>axes+loop(3,i=>path(`M168 ${96+i*102}H217L267 201H384L426 ${96+i*102}H480`,i===1?orange:blue,2.2,'none',.85,'6 5'))+
+   loop(3,i=>rect(64,72+102*i,105,48,9,metal,'url(#titanium)')+text(116,102+102*i,['RGB','IMU','LiDAR'][i])+
+     rect(475,72+102*i,105,48,9,metal,'url(#titanium)')+text(527,102+102*i,['TF','MAP','BAG'][i]))+
+   disc(320,201,65,blue)+circle(320,201,54,metal,dark)+text(320,209,'ROS 2',white,20)+dot(255,201)+dot(385,201),
+ ai:()=>{
+    const layers=[3,6,8,6,3].map((n,i)=>Array.from({length:n},(_,j)=>[99+110*i,200+(j-(n-1)*.5)*38]));
+    return layers.slice(1).map((nodes,i)=>nodes.map(([x,y])=>layers[i].map(([a,b])=>path(`M${a} ${b}L${x} ${y}`,blue,1,'none',.365)).join('')).join('')).join('')+
+    path('M99 200L209 143 319 219 429 143 539 162',orange,2.8)+layers.map(a=>a.map(([x,y])=>circle(x,y,8,metal,dark)+dot(x,y,blue,2)).join('')).join('')+
+    [[99,200],[209,143],[319,219],[429,143],[539,162]].map(p=>dot(...p,orange,5)).join('');
+ },
+ 'rl-flight':()=>graph+path('M76 201H562',orange,1.4,'none',1,'6 5')+path('M82 201L135 201C175 -42 224 373 293 231S387 215 421 205S489 206 560 201',blue,2.4)+
+   path('M82 201L135 201C185 1 234 278 294 219S384 207 421 201H560',white,2.1)+drone(251,153,.88)+dot(135,201)+dot(421,201),
+ 'rl-training':()=>graph+loop(12,i=>{
+    let p='M80 302';
+    for(let j=1;j<=108;j++)p+='L'+(80+j*4.4).toFixed(1)+' '+(300-((169+i*5)*(1-Math.exp(-j/(15+i*5))))+Math.sin(j*.37+i*6.71)*13+Math.cos(j*.179-i)*11+Math.sin(j*1.87+i)*5).toFixed(1);
+    return path(p,blue,1.6,'none',.45)
+  })+path('M81 301Q121 272 157 204T269 139T410 104T552 82',orange,3)+dot(270,138)+dot(552,82),
+ simulator:()=>loop(12,i=>path(`M320 160L${35+i*52} 344`,blue,.9,'none',.43))+
+   loop(8,i=>path(`M65 ${162+i*i*3.6}H575`,metal,1,'none',.22))+
+   gate(347,160,.45,blue)+gate(332,189,.87,metal)+gate(314,235,1.53,orange)+drone(309,284,.98)+path('M41 99V53H99M540 53H599V99M41 289V336H99M540 336H599V289',white,2),
+ virtualization:()=>loop(3,i=>cubePlane(285-i*89,.92,i===1?orange:blue)+drone(320,268-i*89,.72,false,i===1))+path('M143 100V291M498 100V291',metal,1,'none',.64,'5 6'),
+ twin:()=>grid+path('M320 42V350',metal,1.4,'none',.48,'4 7')+drone(176,182,1.29)+drone(464,182,1.29,false,true)+
+   path('M173 268L173 299H464V268',blue,1.7)+dot(173,268)+dot(464,268)+text(173,335,'LOG',metal)+text(464,335,'MODEL',orange),
+ 'rl-base':()=>grid+loop(3,i=>{
+   const x=133+187*i;
+   return path(`M${x} 138L320 232`,metal,1.6,'none',.81,'5 5')+at(x,115,.44,path('M0 -87L180 0 0 87-180 0Z',blue,3,'url(#titanium)')+drone(0,-22,1.25,false,i===1))+dot(x,148);
+  })+block(320,273,97,38,orange)+path('M239 216L317 257 401 215',white,2)+dot(320,214,orange,9)+text(320,359,'POLICY',metal)
+};
+export function illustration(id,title) {
+  const content=pictures[id]();
+  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 640 400" stroke-linecap="round" stroke-linejoin="round">
+  <title>${title} · 原理示意</title><defs>
+  <radialGradient id="sky"><stop stop-color="#21364f" stop-opacity=".59"/><stop offset="1" stop-color="#152234" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop stop-color="#89b4df" stop-opacity=".22"/><stop offset="1" stop-color="#6081a1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="titanium" x2=".42" y2=".95"><stop stop-color="#5b768e"/><stop offset=".52" stop-color="#26394b"/><stop offset="1" stop-color="#142232"/></linearGradient>
+  <linearGradient id="cell"><stop stop-color="#172334"/><stop offset=".4" stop-color="#4b6075"/><stop offset="1" stop-color="#0e1924"/></linearGradient>
+  <linearGradient id="cone"><stop stop-color="#a93416"/><stop offset=".5" stop-color="#f97b40"/><stop offset="1" stop-color="#a5370b"/></linearGradient>
+  <linearGradient id="cool" x1="0" x2="0" y2="1"><stop stop-color="#4cb4ff" stop-opacity=".6"/><stop offset="1" stop-color="#4174a9" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hot" x1="0" x2="0" y2="1"><stop stop-color="#ff7c41" stop-opacity=".68"/><stop offset="1" stop-color="#ff5400" stop-opacity="0"/></linearGradient>
+  </defs><rect width="640" height="400" fill="url(#sky)"/>${content}</svg>`;
+}

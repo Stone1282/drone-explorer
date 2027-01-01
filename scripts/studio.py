@@ -6,7 +6,7 @@ from mathutils import Vector, Euler
 from math import sin,cos,pi,radians
 
 arg=argparse.ArgumentParser()
-arg.add_argument('--shots',default='hero,depth,radar,compute,drive')
+arg.add_argument('--shots',default='hero,depth,radar,compute,flight,thrust,drive')
 arg.add_argument('--width',type=int,default=960)
 arg.add_argument('--samples',type=int,default=10)
 arg.add_argument('--frames',type=int,default=1)
@@ -81,8 +81,10 @@ finish('silver',(.19,.21,.245),.86,.31)
 finish('silver.001',(.105,.122,.145),.88,.34)
 finish('alloy',(.106,.12,.145),.86,.29)
 finish('anodized',(.76,.087,.009),.76,.315,.32)
-finish('blade',(.042,.048,.059),.62,.28,.09)
-finish('tip',(.89,.117,.009),.33,.22,.11)
+resin=finish('blade',(.23,.25,.245),.14,.28,.62)
+resin.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1
+resin.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.39
+resin.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.58
 finish('rubber',(.011,.013,.016),.1,.66)
 finish('charcoal',(.03,.034,.046),.79,.31)
 finish('black',(.009,.012,.017),.58,.38)
@@ -236,9 +238,10 @@ def shoot(shot,t):
     floor.hide_render=shot!='hero'
     for l in lights.values():l.hide_render=True
     for obj in ai_extras:obj.hide_render=shot!='compute'
-    for obj in optics+motor_trim:obj.hide_render=shot=='compute'
+    solo={'compute':'payload_1','flight':'fc_1','thrust':'esc_1'}.get(shot)
+    for obj in optics+motor_trim:obj.hide_render=bool(solo)
     for obj in list(units.values()):
-        visible = shot!='compute' or obj.name=='payload_1'
+        visible = solo is None or obj.name==solo
         for child in obj.children_recursive:
             if child.type=='MESH' and not (obj.name=='camera_1' and child.parent!=obj):
                 child.hide_render=not visible
@@ -273,6 +276,16 @@ def shoot(shot,t):
         light('sweep',(-74+t*150,90,77),(0,0,20),13,131,47,blue,-31)
         light('warm',(103,20,41),(0,0,18),152,21,71,amber,10)
         light('front',(63,-140,-5),(0,0,20),156,11,35,blue,5)
+    elif shot in ('flight','thrust'):
+        fc=shot=='flight'
+        at=(0,-.5,-7.3 if fc else -15.3)
+        film(at,(-19+28*t) if fc else (28-18*t),39+t*14 if fc else 50-t*12,
+             (63-11*t) if fc else (75-8*t),78,2.4,-.115,9 if fc else -11)
+        light('key',(-65,-45,98),at,62,52,32,ice,-28)
+        light('rim',(75,31,45),at,54,11,51,white,16)
+        light('warm',(62,-32,-3),at,42,13,32,amber,22)
+        light('sweep',(-72+t*135,77,56),at,14,55,30,blue,-22)
+        light('edge',(-45,68,13),at,74,9,52,ice,12)
     elif shot=='drive':
         film((99,-102,-10),43-30*t,-22+t*16,66+22*t,83,1.83,-.12,-14)
         camera.data.dof.focus_distance-=.128

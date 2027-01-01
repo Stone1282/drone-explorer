@@ -1,8 +1,8 @@
 # Drone Explorer
 
-[产品概览](https://stone1282.github.io/drone-explorer/) · [20 秒短片](https://stone1282.github.io/drone-explorer/assets/film/explorer.mp4) · [三维爆炸图](https://stone1282.github.io/drone-explorer/#exploded) · [整机装配](https://stone1282.github.io/drone-explorer/#assembled) · [部件图鉴](https://stone1282.github.io/drone-explorer/#catalog)
+[产品概览](https://stone1282.github.io/drone-explorer/) · [技术专题](https://stone1282.github.io/drone-explorer/topics/) · [28 秒短片](https://stone1282.github.io/drone-explorer/assets/film/explorer.mp4) · [三维爆炸图](https://stone1282.github.io/drone-explorer/#exploded) · [整机装配](https://stone1282.github.io/drone-explorer/#assembled) · [部件图鉴](https://stone1282.github.io/drone-explorer/#catalog)
 
-在浏览器里探索一架 280 mm 轴距的 AI 四旋翼无人机。向下滚动或点击缩略图，依次查看整机、深度相机、激光雷达、[AI 计算核心](https://stone1282.github.io/drone-explorer/#payload)和电机。也可以直接进入 3D 拆解。
+在浏览器里探索一架 280 mm 轴距的 AI 四旋翼无人机。打开首页即可观看整机、深度相机、激光雷达、[AI 计算核心](https://stone1282.github.io/drone-explorer/#payload)、ARM 强化学习飞控、四合一 FOC 电调与三叶桨动力系统的自动轮播。也可以直接进入 3D 拆解。
 
 拖动滑块可连续调整拆解程度，点击机身、部件名称或手机上的编号可单独查看相应部件。
 
@@ -11,10 +11,10 @@
 ## 结构与数据来源
 
 - 机架、上层安装板、支柱、起落架、相机支架、传感器外形及电机基于 STEP 装配几何。展示网格经过简化并复用了重复零件。原始工程文件未包含在仓库中。
-- [H7D Pro MK1 飞控特写](https://stone1282.github.io/drone-explorer/#fc)参照 [FlyingRC 飞控尺寸图与布局](https://www.flyingrctech.com/zh/wiki/h7d-pro/)绘制。主控芯片、USB-C、电调接口与外设焊盘均可点选标注。
-- [75A 四合一电调特写](https://stone1282.github.io/drone-explorer/#esc)参照 [FlyingRC 四合一电调资料](https://www.flyingrctech.com/zh/wiki/am32-4in1-75a/)绘制。一路电源输入供四个电机通道使用。图中只有飞控和电调两块电路板。
+- [自研 ARM 强化学习飞控](https://stone1282.github.io/drone-explorer/topics/arm-flight/)在机上执行策略推理，经控制分配形成四路目标推力。[查看三维飞控](https://stone1282.github.io/drone-explorer/#fc)
+- [自研四合一 FOC 电调](https://stone1282.github.io/drone-explorer/topics/foc/)采用直接式定推力环控制的设计，区分目标推力、推力反馈和电流内环。两块自研电路板均为功能示意，未指定额定电流、反馈器件或定版尺寸。[查看三维电调](https://stone1282.github.io/drone-explorer/#esc)
 - 感知组件可查阅 [Livox Mid-360](https://www.livoxtech.com/cn/mid-360) 和 [RealSense D435i](https://www.realsenseai.com/product-family/430-series/) 产品资料。
-- 桨叶按模型中 153 mm 的扫掠圆盘补绘。AI 计算核心的尺寸取自模型中的预留空间，散热片和铭牌为示意，芯片与算力规格待定。板上元件、外观、材质和爆炸间距用于讲解，实际装机、接线与尺寸请核对实物和厂商图纸。
+- 螺旋桨按参考图和 [HQProp 7×4×3 Light Grey 规格](https://www.hqprop.com/hq-durable-prop-7x4x3-light-grey-2cw2ccw-poly-carbonate-popo-p0133.html)重建。四组直径 177.8 mm 的三叶桨分成两组正旋和两组反旋。AI 计算核心的尺寸取自模型中的预留空间，散热片和铭牌为示意，芯片与算力规格待定。板上元件、外观、材质和爆炸间距用于讲解，实际装机、接线与尺寸请核对实物和厂商图纸。
 
 ## 浏览与操作
 
@@ -27,9 +27,15 @@
 | 查看细节 | 点击标注或部件。按 Esc 返回 |
 | 播放装拆 | 点击播放或按空格键 |
 
-开场使用同一套装配网格在 Blender 中布光、运镜和渲染。五段循环片和一段 20 秒短片均为 1080p、24 fps、无声。启用减少动态效果时，开场默认展示静帧。
+开场使用同一套装配网格在 Blender 中布光、运镜和渲染。七段循环片和一段 28 秒短片均为 1080p、24 fps、无声。启用减少动态效果时，开场默认展示静帧。
 
 三维拆解使用 WebGL 2。无法使用三维渲染时，网页提供整机静态图和图鉴。
+
+## 技术专题
+
+[25 个独立页面](https://stone1282.github.io/drone-explorer/topics/)按智能与控制、感知与定位、机体与能源、链路与开发、学习与仿真分组。专题包含方案介绍、流程图与可切换的情境示例。示意曲线不代表实测性能。
+
+修改 scripts/library.mjs 中的正文、scripts/plates.mjs 中的插图或 scripts/build-topics.mjs 中的模板，再运行 npm run build，即可生成目录和全部文章。文章正文与链接均为静态 HTML。
 
 ## 本地预览
 

@@ -1,4 +1,4 @@
-"""Encode five web loops and a single silent, forward-only product reel."""
+"""Encode seven web loops and a single silent, forward-only product reel."""
 from pathlib import Path
 import subprocess
 import argparse
@@ -11,7 +11,7 @@ args=parser.parse_args()
 source=Path('.work/film')
 dest=Path('assets/film')
 dest.mkdir(parents=True,exist_ok=True)
-shots=['hero','depth','radar','compute','drive']
+shots=['hero','depth','radar','compute','drive','flight','thrust']
 def encode(*argv):
     subprocess.run([args.ffmpeg,'-v','error','-y',*map(str,argv)],check=True)
 quality=['-an','-c:v','libx264','-threads','6','-preset','slow','-crf','20',
@@ -33,8 +33,8 @@ for name in shots:
     print(clip,clip.stat().st_size,flush=True)
 # Hard cuts between optical, mechanical, and compute details, then a wide reveal.
 inputs=[]
-for name in ['depth','radar','compute','drive','hero']:
+for name in ['depth','radar','compute','flight','thrust','drive','hero']:
     inputs.extend(['-t','4','-i',dest/(name+'.mp4')])
 encode(*inputs,'-filter_complex',
-    '[0:v][1:v][2:v][3:v][4:v]concat=n=5:v=1:a=0,fade=in:0:11,fade=out:461:19',
+    '[0:v][1:v][2:v][3:v][4:v][5:v][6:v]concat=n=7:v=1:a=0,fade=in:0:11,fade=out:653:19',
     *quality,dest/'explorer.mp4')

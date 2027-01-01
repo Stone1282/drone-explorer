@@ -4,26 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <link rel="preload" as="image" href="assets/film/hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/film/hero.webp?v=3" fetchpriority="high">
   <title>Drone Explorer · AI 四旋翼无人机</title>
-  <meta name="description" content="以五组镜头探索 AI 四旋翼无人机。旋转三维模型，拆解机体，近距离查看深度相机、激光雷达、AI 计算核心和飞控组件。">
+  <meta name="description" content="以七组镜头探索 AI 四旋翼无人机。旋转三维模型，拆解机体，近距离查看深度相机、激光雷达、AI 计算核心和飞控组件。">
   <meta property="og:title" content="Drone Explorer · AI 四旋翼无人机">
-  <meta property="og:description" content="从五段产品特写进入三维拆解，逐层查看 包括 AI 计算核心在内的 12 组部件。">
-  <meta property="og:image" content="https://stone1282.github.io/drone-explorer/assets/film/hero.webp">
-  <link rel="icon" href="assets/mark.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="cinema.css?v=2">
-  <script src="assets/explorer.js?v=2" defer></script>
+  <meta property="og:description" content="从七段产品特写进入三维拆解，逐层查看包括 AI 计算核心在内的 12 组部件。">
+  <meta property="og:image" content="https://stone1282.github.io/drone-explorer/assets/film/hero.webp?v=3">
+  <link rel="icon" href="assets/mark.svg?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="cinema.css?v=3">
+  <script src="assets/explorer.js?v=3" defer></script>
 </head>
 <body>
   <section id="overview" aria-label="产品概览">
     <div id="cinema" data-shot="hero">
       <header class="film-nav">
-        <a href="#overview" class="brand"><img src="assets/mark.svg?v=2" width="36" height="36" alt="">Drone Explorer</a>
+        <a href="#overview" class="brand"><img src="assets/mark.svg?v=3" width="36" height="36" alt="">Drone Explorer</a>
         <nav aria-label="主要导航">
           <a href="#overview" aria-current="page">产品概览</a>
           <a href="#exploded">3D 拆解</a>
           <a href="#catalog">部件图鉴</a>
+          <a href="topics/" class="topics-home">技术专题</a>
         </nav>
         <div class="actions">
           <button id="film-help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
@@ -33,11 +34,13 @@
       </header>
       <div class="film-body">
         <div class="film-images" aria-hidden="true">
-          <div class="shot is-on" data-name="hero"><video poster="assets/film/hero.webp" src="assets/film/hero.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="shot" data-name="depth"><video muted loop playsinline preload="none"></video></div>
-          <div class="shot" data-name="radar"><video muted loop playsinline preload="none"></video></div>
-          <div class="shot" data-name="compute"><video muted loop playsinline preload="none"></video></div>
-          <div class="shot" data-name="drive"><video muted loop playsinline preload="none"></video></div>
+          <div class="shot is-on" data-name="hero"><video poster="assets/film/hero.webp?v=3" muted autoplay playsinline preload="none"></video></div>
+          <div class="shot" data-name="depth"><video muted playsinline preload="none"></video></div>
+          <div class="shot" data-name="radar"><video muted playsinline preload="none"></video></div>
+          <div class="shot" data-name="compute"><video muted playsinline preload="none"></video></div>
+          <div class="shot" data-name="flight"><video muted playsinline preload="none"></video></div>
+          <div class="shot" data-name="thrust"><video muted playsinline preload="none"></video></div>
+          <div class="shot" data-name="drive"><video muted playsinline preload="none"></video></div>
         </div>
         <div class="captions">
           <section class="scene-copy intro is-on">
@@ -67,21 +70,35 @@
             <a class="inspect-link" href="#payload">查看计算核心<i data-icon="arrow"></i></a>
           </section>
           <section class="scene-copy" inert>
+            <p class="film-model">ARM · Reinforcement Learning</p>
+            <h2>自研 ARM<br> 强化学习飞控</h2>
+            <p>把训练好的控制策略带上飞机。ARM 主控读取机身状态，计算姿态修正量并分配四路推力。</p>
+            <a class="inspect-link" href="topics/arm-flight/">了解飞控设计<i data-icon="arrow"></i></a>
+          </section>
+          <section class="scene-copy" inert>
+            <p class="film-model">Direct Thrust Control</p>
+            <h2>自研四合一<br> FOC 电调</h2>
+            <p><strong>直接式定推力环控制</strong>比较目标推力与反馈值，分别修正四路电机的驱动力。</p>
+            <a class="inspect-link" href="topics/foc/">查看推力控制原理<i data-icon="arrow"></i></a>
+          </section>
+          <section class="scene-copy" inert>
             <p class="film-model">T-Motor MN2806</p>
             <h2>无刷动力</h2>
-            <p>四台下挂式电机独立调速，改变四组螺旋桨的推力，让机身转向、俯仰或横滚。</p>
+            <p>四台下挂式电机搭配 HQProp 7×4×3 浅灰三叶桨。四组桨叶独立调速，合力改变机身姿态。</p>
             <a class="inspect-link" href="#motor">查看电机结构<i data-icon="arrow"></i></a>
           </section>
         </div>
       </div>
       <div class="film-foot">
-        <div class="scene-count"><span id="cue-count">01</span><span class="count-rule"></span><span>05</span></div>
+        <div class="scene-count"><span id="cue-count">01</span><span class="count-rule"></span><span>07</span></div>
         <div class="cues" role="group" aria-label="切换特写">
-          <button data-cue="0" aria-pressed="true"><img src="assets/film/hero.webp" alt=""><span>整机</span></button>
-          <button data-cue="1" aria-pressed="false"><img src="assets/film/depth.webp" alt=""><span>深度相机</span></button>
-          <button data-cue="2" aria-pressed="false"><img src="assets/film/radar.webp" alt=""><span>激光雷达</span></button>
-          <button data-cue="3" aria-pressed="false"><img src="assets/film/compute.webp" alt=""><span>AI 计算核心</span></button>
-          <button data-cue="4" aria-pressed="false"><img src="assets/film/drive.webp" alt=""><span>无刷动力</span></button>
+          <button data-cue="0" aria-pressed="true"><img src="assets/film/hero.webp?v=3" alt=""><span>整机</span></button>
+          <button data-cue="1" aria-pressed="false"><img src="assets/film/depth.webp?v=3" alt=""><span>深度相机</span></button>
+          <button data-cue="2" aria-pressed="false"><img src="assets/film/radar.webp?v=3" alt=""><span>激光雷达</span></button>
+          <button data-cue="3" aria-pressed="false"><img src="assets/film/compute.webp?v=3" alt=""><span>AI 计算核心</span></button>
+          <button data-cue="4" aria-pressed="false"><img src="assets/film/flight.webp?v=3" alt=""><span>强化学习飞控</span></button>
+          <button data-cue="5" aria-pressed="false"><img src="assets/film/thrust.webp?v=3" alt=""><span>FOC 电调</span></button>
+          <button data-cue="6" aria-pressed="false"><img src="assets/film/drive.webp?v=3" alt=""><span>无刷动力</span></button>
         </div>
         <div class="transport">
           <button class="circle-btn" id="film-prev" aria-label="上一镜"><i data-icon="left"></i></button>
@@ -93,18 +110,19 @@
     </div>
   </section>
   <dialog id="reel" aria-label="Explorer 产品短片">
-    <video id="full-film" controls playsinline preload="none" aria-label="无人机特写短片，时长 20 秒，无声"></video>
+    <video id="full-film" controls playsinline preload="none" aria-label="无人机特写短片，时长 28 秒，无声"></video>
     <button id="reel-close" aria-label="关闭短片"><i data-icon="close"></i></button>
   </dialog>
   <div id="teardown">
   <header class="bar">
-    <a href="#overview" title="回到产品概览" class="brand"><img src="assets/mark.svg?v=2" width="36" height="36" alt="">Drone Explorer</a>
+    <a href="#overview" title="回到产品概览" class="brand"><img src="assets/mark.svg?v=3" width="36" height="36" alt="">Drone Explorer</a>
     <nav aria-label="展示方式">
       <button data-mode="exploded" aria-pressed="true"><i data-icon="layers"></i>爆炸视图</button>
       <button data-mode="assembled" aria-pressed="false"><i data-icon="box"></i>装配视图</button>
       <button data-mode="catalog" aria-pressed="false"><i data-icon="grid"></i>部件图鉴</button>
     </nav>
     <div class="actions">
+      <a href="topics/" class="tech-shortcut" aria-label="技术专题"><i data-icon="book"></i><span>技术专题</span></a>
       <button id="help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
       <span class="divider"></span>
       <a href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><i data-icon="github"></i></a>
@@ -162,7 +180,7 @@
     <section id="catalog" aria-label="部件图鉴" hidden>
       <div class="catalog-inner">
         <div class="eyebrow"><b></b>COMPONENTS</div>
-        <h2>部件图鉴</h2>
+        <div class="guide-heading"><h2>部件图鉴</h2><a href="topics/" class="topic-jump">浏览 25 个技术专题<i data-icon="arrow"></i></a></div>
         <div class="filters" aria-label="部件分类"></div>
         <div class="cards"></div>
       </div>
@@ -172,7 +190,7 @@
   <dialog id="guide">
     <div class="dialog-head"><h2>操作指南</h2><button aria-label="关闭" id="close"><i data-icon="close"></i></button></div>
     <div class="instructions">
-      <div><i data-icon="play"></i><b>看特写</b><span>滚动页面或点选缩略图切换镜头。点击左上角标志返回概览。</span></div>
+      <div><i data-icon="play"></i><b>看特写</b><span>首页自动轮播。滚动或点选缩略图切换镜头，按空格暂停。点击左上角标志返回概览。</span></div>
       <div><i data-icon="rotate"></i><b>旋转</b><span>拖动模型，或用方向键改变视角。</span></div>
       <div><i data-icon="zoom"></i><b>缩放</b><span>滚动鼠标滚轮，或双指捏合。右键或双指拖动可平移。</span></div>
       <div><i data-icon="layers"></i><b>拆解</b><span>拖动下方滑块，或按空格键播放、暂停装拆动画。</span></div>

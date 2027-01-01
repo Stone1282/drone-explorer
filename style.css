@@ -317,3 +317,18 @@ dd{font-weight:600}
   #inspector .desc{font-size:13px;margin:12px 0}
   .pager{height:40px;padding:0 10px}
 }
+
+.actions .tech-shortcut,.topic-jump,.guide-heading{display:flex;gap:8px;align-items:center}
+.actions .tech-shortcut{color:#dadde2}
+.actions .tech-shortcut:hover,.topic-jump:hover{color:var(--orange)}
+.topic-jump{color:#f5f5f5;font-size:14px;font-weight:550;min-height:44px}
+.topic-jump svg:last-child{color:var(--orange);width:18px}
+.guide-heading{justify-content:space-between;margin-top:6px}
+.read .topic-jump{margin:-12px 0 12px}
+.label[data-part=fc] .caption b,.label[data-part=esc] .caption b{font-size:14px;letter-spacing:0}
+@media(min-width:740px) and (max-width:1240px){
+  .actions .tech-shortcut span{display:none}
+  .label[data-part=fc] .caption b,.label[data-part=esc] .caption b{font-size:12px}
+  .label[data-part=esc]{transform-origin:left center}
+}
+@media(max-width:739px){.guide-heading .topic-jump{font-size:12px;gap:5px}}

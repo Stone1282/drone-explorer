@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>RTK 高精度定位 · Drone Explorer</title>
+  <meta name="description" content="室外任务需要把航迹、照片和复查点放进同一套坐标。RTK 利用参考站与机载接收机的卫星观测差分，提供精细的相对位置。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css">
+  <script defer src="../../library.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../" aria-current="location">技术专题</a></nav>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main class="wrap topic" id="top">
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>感知与定位<span>/</span><b>09</b></div>
+  <article>
+    <div class="cover">
+      <div class="copy">
+        <p class="eyebrow">Real-time kinematic</p>
+        <h1>RTK 高精度定位</h1>
+        <p class="lead">室外任务需要把航迹、照片和复查点放进同一套坐标。RTK 利用参考站与机载接收机的卫星观测差分，提供精细的相对位置。</p>
+        <a class="jump" href="#principles">阅读原理 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <figure class="drawing"><img src="../../assets/diagrams/rtk.svg" alt="RTK 高精度定位原理示意"></figure>
+    </div>
+    <ol class="process" aria-label="工作流程"><li><b>01</b>卫星观测<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>参考改正<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>位置解算<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>航迹归档</li></ol>
+    <div id="principles" class="body-grid">
+      <div class="prose">
+        <section><h2>一套共同的参考</h2><p>参考站位置已知，机载接收机同时观测卫星并取得改正信息。解算结果还要经过坐标系与天线安装位置换算，才能准确对应机体参考点。</p></section>
+<section><h2>位置旁边还需要质量状态</h2><p>固定解、浮点解和普通定位的质量不同。保留解算状态、改正数据的时效和位置不确定度，才能判断两次航线偏差是否足以说明真实运动。</p></section>
+<section><h2>让复查点回到同一张地图</h2><p>记录采用的坐标基准、高程定义和采样时间。高楼、树冠和反射环境可能影响观测，本方案不预先承诺全程固定解或某个精度数值。</p></section>
+        <a class="ref" href="https://gssc.esa.int/navipedia/index.php/RTK_Fundamentals" target="_blank" rel="noopener">RTK 原理 · ESA Navipedia <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      </div>
+      <aside class="example">
+  <div class="eyebrow">情境推演</div>
+  <h2>一次复查中，位置解发生变化</h2>
+  <div class="choices" role="group" aria-label="切换情境"><button data-case="0" aria-pressed="true">固定解持续</button><button data-case="1" aria-pressed="false">退化为浮点解</button></div>
+  <div aria-live="polite">
+  <section class="result">
+
+    <h3>保留质量记录</h3><p>将照片与同一采集时刻的位置和解算状态关联，供下次复查对比。</p>
+  </section><section class="result" hidden>
+
+    <h3>标出不确定轨迹</h3><p>保留该段原始结果和质量变化，避免将定位跳变误判成目标位置移动。</p>
+  </section>
+  </div>
+</aside>
+    </div>
+  </article>
+  <section class="more"><h2>相关专题</h2><div><a href="../outdoor/"><small>12</small><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../console/"><small>16</small><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../twin/"><small>24</small><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../surround/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../lighthouse/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+</main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

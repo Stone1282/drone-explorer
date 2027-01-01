@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>技术专题 · Drone Explorer</title>
+  <meta name="description" content="从规划与决策、ARM 强化学习飞控到直接式定推力环控制，探索 25 个无人机技术专题。">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../library.css">
+  <script defer src="../library.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav aria-label="主要导航"><a href="../">产品概览</a><a href="../#exploded">3D 拆解</a><a href="../#catalog">部件图鉴</a><a href="./" aria-current="page">技术专题</a></nav>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main class="wrap directory" id="top">
+  <div class="directory-head">
+    <div><p class="eyebrow">Explorer Technology</p><h1>技术专题</h1></div>
+    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索技术专题" placeholder="搜索 25 个专题" autocomplete="off"></label>
+  </div>
+  <div class="filter-row">
+    <div class="filter" role="group" aria-label="筛选专题">
+    <button data-filter="-1" aria-pressed="true">全部</button><button data-filter="0" aria-pressed="false">智能与控制</button><button data-filter="1" aria-pressed="false">感知与定位</button><button data-filter="2" aria-pressed="false">机体与能源</button><button data-filter="3" aria-pressed="false">链路与开发</button><button data-filter="4" aria-pressed="false">学习与仿真</button>
+    </div>
+    <output class="count" aria-live="polite">共 25 篇</output>
+  </div>
+  <div class="grid highlights"><a data-category="0" class="tile video-tile" href="./arm-flight/" data-text="自研 ARM 强化学习飞控 ARM · RL flight controller 让训练好的策略在机上运行。ARM 主控读取机身状态，计算运动修正量，并经控制分配形成四路目标推力。 状态观测 策略推理 输出检查 推力分配 自研ARM飞控 强化学习飞行控制器">
+  <div class="tile-graphic"><img src="../assets/film/flight.webp?v=3" alt="" loading="eager"><span>01</span></div>
+  <div class="tile-text"><small>智能与控制</small><h2>自研 ARM 强化学习飞控</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="0" class="tile video-tile" href="./foc/" data-text="自研四合一 FOC 电调 Four-channel motor drive 核心设计是直接式定推力环控制。飞控给出每个旋翼需要的推力，电调根据目标与反馈之间的偏差，持续调整电机驱动力。 目标推力 推力偏差 FOC 电流环 旋翼输出 自研四合一FOC控制器 直接式定推力环控制">
+  <div class="tile-graphic"><img src="../assets/film/thrust.webp?v=3" alt="" loading="eager"><span>02</span></div>
+  <div class="tile-text"><small>智能与控制</small><h2>自研四合一 FOC 电调</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="0" class="tile" href="./brain/" data-text="“大脑”——规划与决策模型 Mission planning 把一句巡查要求写成可以确认、可以执行、可以复盘的任务。先确定要观察什么，再决定去哪里看、什么时候返回。 任务意图 范围与约束 观察点 巡查记录 规划与决策">
+  <div class="tile-graphic"><img src="../assets/diagrams/brain.svg" alt="" loading="eager"><span>03</span></div>
+  <div class="tile-text"><small>智能与控制</small><h2>“大脑”——规划与决策模型</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="0" class="tile" href="./cerebellum/" data-text="“小脑”——感知与控制模型 Perception &amp; control 让局部感知跟得上机体的运动。在两次任务决策之间，持续检查前方是否仍然可通行，并把可执行的运动目标交给飞控。 时间对齐 局部环境 运动目标 状态反馈 感知与控制">
+  <div class="tile-graphic"><img src="../assets/diagrams/cerebellum.svg" alt="" loading="eager"><span>04</span></div>
+  <div class="tile-text"><small>智能与控制</small><h2>“小脑”——感知与控制模型</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="0" class="tile video-tile" href="./tensor/" data-text="自研高性能张量计算平台 Tensor computing AI 计算核心位于机架中层。它要让深度图、点云与模型推理共享同一条时间线，及时交付下一次决策需要的结果。 传感器帧 张量预处理 本地推理 任务输出 ">
+  <div class="tile-graphic"><img src="../assets/film/compute.webp?v=3" alt="" loading="eager"><span>05</span></div>
+  <div class="tile-text"><small>智能与控制</small><h2>自研高性能张量计算平台</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="1" class="tile video-tile" href="./lidar/" data-text="激光雷达 Livox Mid-360 把四周物体的方向与距离记录成三维点云。雷达装在机身顶部，水平视场覆盖 360°，垂直视场为 59°。 测距回波 带时标点云 运动补偿 局部地图 ">
+  <div class="tile-graphic"><img src="../assets/film/radar.webp?v=3" alt="" loading="eager"><span>06</span></div>
+  <div class="tile-text"><small>感知与定位</small><h2>激光雷达</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="1" class="tile video-tile" href="./depth/" data-text="深度摄像头 RealSense D435i 机头的双目相机把画面里的位置换成距离。彩色画面帮助识别物体，深度图回答它离飞机有多远。 双目图像 视差匹配 深度图 空间目标 ">
+  <div class="tile-graphic"><img src="../assets/film/depth.webp?v=3" alt="" loading="lazy"><span>07</span></div>
+  <div class="tile-text"><small>感知与定位</small><h2>深度摄像头</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="1" class="tile" href="./surround/" data-text="环视摄像头 Surround vision 将侧方和后方也纳入观察范围。这个扩展方案的关键在于，让同一个目标跨过两台摄像头的边界时仍能被定位和追踪。 多路画面 统一时标 视场交接 方位提示 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/surround.svg" alt="" loading="lazy"><span>08</span></div>
+  <div class="tile-text"><small>感知与定位</small><h2>环视摄像头</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="1" class="tile" href="./rtk/" data-text="RTK 高精度定位 Real-time kinematic 室外任务需要把航迹、照片和复查点放进同一套坐标。RTK 利用参考站与机载接收机的卫星观测差分，提供精细的相对位置。 卫星观测 参考改正 位置解算 航迹归档 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/rtk.svg" alt="" loading="lazy"><span>09</span></div>
+  <div class="tile-text"><small>感知与定位</small><h2>RTK 高精度定位</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="1" class="tile" href="./lighthouse/" data-text="灯塔系统 Indoor positioning 室内缺少稳定的卫星定位参考。这里以光学灯塔为例，用场地中固定的基站，为飞行记录和训练评估提供共同坐标。 基站扫光 机载接收 角度约束 场地位姿 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/lighthouse.svg" alt="" loading="lazy"><span>10</span></div>
+  <div class="tile-text"><small>感知与定位</small><h2>灯塔系统</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="2" class="tile video-tile" href="./indoor/" data-text="室内无人机 · 7–8 寸 Indoor airframe 从桨盘占用的空间开始看这架室内研究机。当前 Explorer 展示的是 7 英寸三叶桨配置，8 英寸方案需要单独核对机架。 桨盘尺寸 机臂间距 设备布局 整机检查 7-8寸 HQProp 三叶桨">
+  <div class="tile-graphic"><img src="../assets/film/hero.webp?v=3" alt="" loading="lazy"><span>11</span></div>
+  <div class="tile-text"><small>机体与能源</small><h2>室内无人机 · 7–8 寸</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="2" class="tile" href="./outdoor/" data-text="室外无人机 · 550 机架 Outdoor airframe 以 550 级机架为室外扩展方向，为定位天线、任务载荷和供电系统留出独立的安装区域。当前三维样机仍为 280 mm 轴距的室内版本。 任务载荷 空间分配 重心核算 航迹复查 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/outdoor.svg" alt="" loading="lazy"><span>12</span></div>
+  <div class="tile-text"><small>机体与能源</small><h2>室外无人机 · 550 机架</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="2" class="tile" href="./charging/" data-text="不间断充电平台 Automated charging 让每次任务结束后都有明确的下一步。无人机返站、确认停靠、与电池管理系统交换状态，地面端据此安排下一次出发。 返站确认 停靠检查 充电管理 任务排班 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/charging.svg" alt="" loading="lazy"><span>13</span></div>
+  <div class="tile-text"><small>机体与能源</small><h2>不间断充电平台</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="2" class="tile" href="./bms/" data-text="自研 BMS 智能电池 Battery management 同一组电池的总电压看似正常，单体状态却可能已经分化。BMS 的设计目标是把各单体、电流、温度和历史使用情况放在一起判断。 单体采样 状态估计 保护状态 电池档案 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/bms.svg" alt="" loading="lazy"><span>14</span></div>
+  <div class="tile-text"><small>机体与能源</small><h2>自研 BMS 智能电池</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="3" class="tile" href="./datalink/" data-text="自研图传与数据链系统 Video &amp; telemetry 画面流畅与状态新鲜是两件事。将视频、遥测和任务确认分别记录，即使其中一路出现延迟，操作者也知道哪些信息仍然有效。 采集时标 分类传输 接收确认 同步回放 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/datalink.svg" alt="" loading="lazy"><span>15</span></div>
+  <div class="tile-text"><small>链路与开发</small><h2>自研图传与数据链系统</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="3" class="tile" href="./console/" data-text="自研多平台遥控与上位机 Pilot console 在手持端和桌面端之间保留同一份任务记录。切换屏幕时，当前控制者、任务进度和最后确认的状态都应清楚可见。 设备选择 控制来源 任务确认 记录回放 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/console.svg" alt="" loading="lazy"><span>16</span></div>
+  <div class="tile-text"><small>链路与开发</small><h2>自研多平台遥控与上位机</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="3" class="tile" href="./vision/" data-text="计算机视觉开发 Computer vision 用一次场地巡查贯穿图像采集、目标识别和空间定位。最终结果既要说明看到了什么，也要指出在哪里看到、依据是哪一帧。 原始画面 目标识别 深度关联 证据归档 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/vision.svg" alt="" loading="lazy"><span>17</span></div>
+  <div class="tile-text"><small>链路与开发</small><h2>计算机视觉开发</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="3" class="tile" href="./ros/" data-text="ROS 开发 ROS 2 integration 让不同传感器、算法节点与地面工具通过明确的消息约定协作。用一段可回放的数据，把开发中的问题固定在同一条时间线上。 传感节点 消息话题 坐标变换 录制回放 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/ros.svg" alt="" loading="lazy"><span>18</span></div>
+  <div class="tile-text"><small>链路与开发</small><h2>ROS 开发</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="3" class="tile" href="./ai/" data-text="人工智能开发 AI development 把任务定义、数据、模型和端侧运行记录连成一条可追溯的路径。每次换模型，都要知道它解决了哪些旧问题，又带来了哪些新差异。 问题定义 数据划分 模型评估 端侧对照 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/ai.svg" alt="" loading="lazy"><span>19</span></div>
+  <div class="tile-text"><small>链路与开发</small><h2>人工智能开发</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./rl-flight/" data-text="强化学习飞行 Policy in flight 从机上的一个控制周期看强化学习。策略读取状态和目标，给出动作建议。飞控记录实际执行结果，让下一次观测能解释上一次动作。 状态观测 策略推理 动作约束 运动反馈 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/rl-flight.svg" alt="" loading="lazy"><span>20</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>强化学习飞行</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./rl-training/" data-text="强化学习训练 Policy training 把稳定、平顺与完成任务这些要求变成可以重复比较的训练目标。在仿真中生成多次尝试，使用独立场景评估学到的策略。 环境重置 策略交互 回报更新 独立评估 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/rl-training.svg" alt="" loading="lazy"><span>21</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>强化学习训练</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./simulator/" data-text="自研飞行与教学模拟器 Flight instruction 把一次飞行动作拆成可以暂停、回放和重试的课程。学员观察输入怎样变成机身运动，教师则能指出偏差最早出现的位置。 课程目标 操纵输入 虚拟飞行 分段讲评 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/simulator.svg" alt="" loading="lazy"><span>22</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>自研飞行与教学模拟器</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./virtualization/" data-text="虚拟化仿真 Virtual simulation 用可替换的虚拟设备提供图像、惯性观测和电机响应。开发者可以在相同场景中重复运行软件，单独改变一项条件。 场景配置 虚拟传感器 软件交互 结果对照 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/virtualization.svg" alt="" loading="lazy"><span>23</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>虚拟化仿真</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./twin/" data-text="数字孪生 Digital twin 把具体一架飞机的硬件版本、飞行日志和动力响应关联起来。用相同的输入重放数字模型，查找它与实机记录产生偏差的地方。 机体档案 时间对齐 模型重放 偏差分析 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/twin.svg" alt="" loading="lazy"><span>24</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>数字孪生</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a>
+<a data-category="4" class="tile" href="./rl-base/" data-text="强化学习基座 Learning infrastructure 为不同策略提供同一套任务定义、仿真接口和评估记录。这样换一个模型后，仍可以回答它在哪些条件下真正有进步。 任务版本 并行环境 策略快照 评估报告 ">
+  <div class="tile-graphic"><img src="../assets/diagrams/rl-base.svg" alt="" loading="lazy"><span>25</span></div>
+  <div class="tile-text"><small>学习与仿真</small><h2>强化学习基座</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></div>
+</a></div>
+  <div class="empty" hidden>没有匹配的专题 <button>清除筛选</button></div>
+</main>
+<footer class="wrap"><a href="../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

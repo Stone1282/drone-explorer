@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>激光雷达 · Drone Explorer</title>
+  <meta name="description" content="把四周物体的方向与距离记录成三维点云。雷达装在机身顶部，水平视场覆盖 360°，垂直视场为 59°。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css">
+  <script defer src="../../library.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../" aria-current="location">技术专题</a></nav>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main class="wrap topic" id="top">
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>感知与定位<span>/</span><b>06</b></div>
+  <article>
+    <div class="cover">
+      <div class="copy">
+        <p class="eyebrow">Livox Mid-360</p>
+        <h1>激光雷达</h1>
+        <p class="lead">把四周物体的方向与距离记录成三维点云。雷达装在机身顶部，水平视场覆盖 360°，垂直视场为 59°。</p>
+        <a class="primary" href="../../#lidar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7"/></svg> 查看三维部件 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <figure class="feature"><video src="../../assets/film/radar.mp4?v=3" poster="../../assets/film/radar.webp?v=3" muted playsinline loop preload="metadata" aria-label="激光雷达三维特写"></video><button id="motion" aria-label="暂停特写"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></span><span hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg></span></button></figure>
+    </div>
+    <ol class="process" aria-label="工作流程"><li><b>01</b>测距回波<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>带时标点云<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>运动补偿<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>局部地图</li></ol>
+    <div id="principles" class="body-grid">
+      <div class="prose">
+        <section><h2>用空间点描述周围</h2><p>每个有效回波在雷达坐标系里对应一个点。同一面墙由许多点共同描出，门框、立柱和墙角则为不同视角之间的配准提供几何线索。</p></section>
+<section><h2>把机身运动从点云里分离</h2><p>一帧点云中的点并非同时采集。转弯时若忽略各点对应的位姿，直墙也可能向一边弯曲。融合时要保留采集时间和雷达到机身的安装变换。</p></section>
+<section><h2>在整机上看真实视野</h2><p>上置安装为环视留下空间，但机身、支架和装配误差仍会改变覆盖范围。没有收到有效回波的方向应保留未知标记，不能仅凭空白认定没有障碍。</p></section>
+        <a class="ref" href="https://www.livoxtech.com/cn/mid-360/specs" target="_blank" rel="noopener">Mid-360 规格 · Livox <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      </div>
+      <aside class="example">
+  <div class="eyebrow">情境推演</div>
+  <h2>为什么同一面墙会出现重影？</h2>
+  <div class="choices" role="group" aria-label="切换情境"><button data-case="0" aria-pressed="true">机身静止</button><button data-case="1" aria-pressed="false">机身转动</button></div>
+  <div aria-live="polite">
+  <section class="result">
+
+    <h3>先核对外参</h3><p>静止时多帧仍有固定错位，应检查安装姿态和坐标变换是否一致。</p>
+  </section><section class="result" hidden>
+
+    <h3>先核对时间</h3><p>重影随转动速度变化时，检查传感器时钟和各采样点对应的姿态，再比较补偿前后的墙面。</p>
+  </section>
+  </div>
+</aside>
+    </div>
+  </article>
+  <section class="more"><h2>相关专题</h2><div><a href="../depth/"><small>07</small><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../cerebellum/"><small>04</small><span>“小脑”——感知与控制模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../lighthouse/"><small>10</small><span>灯塔系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../tensor/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../depth/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+</main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

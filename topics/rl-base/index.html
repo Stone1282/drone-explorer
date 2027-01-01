@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>强化学习基座 · Drone Explorer</title>
+  <meta name="description" content="为不同策略提供同一套任务定义、仿真接口和评估记录。这样换一个模型后，仍可以回答它在哪些条件下真正有进步。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css">
+  <script defer src="../../library.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../" aria-current="location">技术专题</a></nav>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main class="wrap topic" id="top">
+  <div class="crumb"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>全部专题</a><span>/</span>学习与仿真<span>/</span><b>25</b></div>
+  <article>
+    <div class="cover">
+      <div class="copy">
+        <p class="eyebrow">Learning infrastructure</p>
+        <h1>强化学习基座</h1>
+        <p class="lead">为不同策略提供同一套任务定义、仿真接口和评估记录。这样换一个模型后，仍可以回答它在哪些条件下真正有进步。</p>
+        <a class="jump" href="#principles">阅读原理 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <figure class="drawing"><img src="../../assets/diagrams/rl-base.svg" alt="强化学习基座原理示意"></figure>
+    </div>
+    <ol class="process" aria-label="工作流程"><li><b>01</b>任务版本<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>02</b>并行环境<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>03</b>策略快照<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></li><li><b>04</b>评估报告</li></ol>
+    <div id="principles" class="body-grid">
+      <div class="prose">
+        <section><h2>任务定义比模型文件更完整</h2><p>一项任务包含观测列表、单位、动作含义、重置方式和结束条件。修改其中一项就要记录新版本，避免拿不同任务的得分直接排名。</p></section>
+<section><h2>让并行实验可以追溯</h2><p>每个环境保存场景编号、随机种子和参数组合。训练过程保留策略快照、归一化参数及对应的代码版本，让失败样本可以单独重新运行。</p></section>
+<section><h2>为候选策略生成对照报告</h2><p>先使用固定评估集与旧版策略对照，再检查新场景中的失败类别。交给飞控端的内容还应包含输入输出约定与推理资源需求。</p></section>
+        <a class="ref" href="https://isaac-sim.github.io/IsaacLab/main/index.html" target="_blank" rel="noopener">训练与评估环境 · Isaac Lab <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      </div>
+      <aside class="example">
+  <div class="eyebrow">情境推演</div>
+  <h2>一个候选策略能否与上版直接比较？</h2>
+  <div class="choices" role="group" aria-label="切换情境"><button data-case="0" aria-pressed="true">任务定义相同</button><button data-case="1" aria-pressed="false">动作定义改变</button></div>
+  <div aria-live="polite">
+  <section class="result">
+
+    <h3>复用固定评估集</h3><p>在相同起点、相同扰动和相同统计口径下列出两版结果，再逐项查看差异。</p>
+  </section><section class="result" hidden>
+
+    <h3>重新建立基线</h3><p>先为新的动作含义定义对照策略与评估条件，避免把接口变化当成模型进步。</p>
+  </section>
+  </div>
+</aside>
+    </div>
+  </article>
+  <section class="more"><h2>相关专题</h2><div><a href="../rl-training/"><small>21</small><span>强化学习训练</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../arm-flight/"><small>01</small><span>自研 ARM 强化学习飞控</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../virtualization/"><small>23</small><span>虚拟化仿真</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+  <nav class="paging" aria-label="连续阅读"><a href="../twin/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg> 上一篇</a><a href="../">全部专题</a><a href="../arm-flight/">下一篇 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+</main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

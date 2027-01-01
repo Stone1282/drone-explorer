@@ -4,7 +4,7 @@
   "private":true,
   "type":"module",
   "scripts":{
-    "build":"esbuild src/main.js --bundle --minify --legal-comments=linked --target=es2020 --outfile=assets/explorer.js",
+    "build":"node scripts/build-topics.mjs && esbuild src/main.js --bundle --minify --legal-comments=linked --target=es2020 --outfile=assets/explorer.js",
     "start":"python -m http.server 8080 --bind 127.0.0.1"
   },
   "dependencies":{"three":"0.180.0"},
