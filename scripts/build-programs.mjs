@@ -7,16 +7,17 @@ import {applications} from './applications.mjs';
 import {illustration} from './plates.mjs';
 import {missions,sensors,references} from './missions.mjs';
 import {scenarios,tileCase,scenarioHeader,trial} from './comparison.mjs';
-import {labs} from './labs.mjs';
+import {workloads} from './ai-workloads.mjs';
+import {aiPanel,reading} from './workload-panel.mjs';
 import {icon} from '../src/icons.js';
 
 const catalogs=[
-  {id:'courses',name:'课程体系',heading:'高校课程体系',english:'Higher education',art:'indoor',unit:'套',data:courses,
-    intro:'10 套体系，50 门课程。在浏览器里重放窄门、泵房与连廊场景，观察机载 AI 如何融合雷达、双目和惯性数据。'},
-  {id:'research',name:'科研方向',heading:'科研方向',english:'Research',art:'foc',sample:'inference-scheduling',unit:'项',data:research,
-    intro:'7 个通用课题涵盖计算、控制、感知与仿真。3 个狭小空间课题研究遮挡补拍、连续定位和近壁推力。'},
-  {id:'applications',name:'行业应用',heading:'行业应用',english:'Industry applications',art:'inventory',unit:'项',data:applications,
-    intro:'10 个行业试点，8 个聚焦狭小空间。看雷达、深度相机与机载 AI 如何把货架、箱梁和暗渠里的观察变成可复查的记录。'}
+  {id:'courses',name:'课程体系',heading:'高校课程体系',english:'AI Education',art:'indoor',sample:'edge-intelligence',unit:'套',data:courses,
+    intro:'10 套体系、50 门课程。从神经网络和视觉大模型实训，到在机载高算力平台上部署、验证具身智能体。'},
+  {id:'research',name:'科研方向',heading:'科研方向',english:'Embodied AI Research',art:'ai-flight',sample:'inference-scheduling',unit:'项',data:research,
+    intro:'飞行器能否听懂任务、记住三维世界、推演下一步？10 个研究方向探索机载高算力平台如何支撑多模态大模型与具身智能。'},
+  {id:'applications',name:'行业应用',heading:'行业应用',english:'AI in the Field',art:'inventory',unit:'项',data:applications,
+    intro:'把多模态大模型带到现场。10 个试点展示机载高算力平台如何同时识别目标、检索空间记忆，并在离开前决定下一张照片拍哪里。'}
 ];
 const tech=new Map(topics.map(t=>[t.id,t]));
 const catalogIds=catalogs.flatMap(s=>s.data.map(t=>t.id));
@@ -33,6 +34,7 @@ const printBtn=`<button class="print-page" type="button"><svg width="18" height=
 const artFolder='assets/diagrams';
 mkdirSync(artFolder,{recursive:true});
 writeFileSync(artFolder+'/assembly.svg',illustration('assembly','机体装配')+'\n');
+for(const k of ['ai-flight','semantics','world','multiview','neural-map','motion-ai'])writeFileSync(artFolder+'/'+k+'.svg',illustration(k,'机载智能研究')+'\n');
 for(const a of applications){
   a.art=a.id;
   writeFileSync(artFolder+'/'+a.id+'.svg',illustration(a.id,esc(a.title))+'\n');
@@ -45,14 +47,13 @@ for(const s of catalogs) {
     if(!profile||!references[profile.ref])throw Error('Missing comparison: '+t.id);
     const general=s.id==='research'&&!profile.tight;
     t.mission={...profile,kind:profile.tight?'狭小空间':general?'通用课题':'拓展场景'};
-    t.originalLead=t.lead;
+    t.workload=workloads[t.id];
+    if(!t.workload||t.workload.inputs.length!==8)throw Error('Missing workload: '+t.id);
     if(!profile.inputs.every(k=>tech.has(sensors[k][1])))throw Error('Unknown sensor reference: '+t.id);
-    if(s.id!=='research')t.lead=profile.lead;
-    if(t.units&&labs[t.id]?.length!==t.units.length)throw Error('Check class exercises: '+t.id);
     if(!t.refs.every(k=>tech.has(k)))throw Error('Unknown topic '+t.id);
     t.category??=tech.get(t.refs[0]).group.name;
     if(t.units){
-      if(t.units.length!==5||t.units.some(u=>u.steps.length!==3||!u.goal||!u.work))throw Error('Incomplete course '+t.id);
+      if(t.units.length!==5||t.units.some(u=>u.steps.length!==3||!u.goal||!u.work||!u.exercise||!u.comparison))throw Error('Incomplete course '+t.id);
     }else if(!courses.some(c=>t.course===c.id))throw Error('Unknown curriculum '+t.id);
   }
 }
@@ -71,16 +72,18 @@ function filters(s){
   <label class="search">${icon('zoom').replace(/M6\.7 10h6\.6M10 6\.7v6\.6/g,'')}<input type="search" aria-label="搜索${s.name}" placeholder="搜索${s.id==='courses'?'课程或专业':s.name}" autocomplete="off"></label>
  </div>`;
 }
+const coverArt={'active-view':'multiview','inference-scheduling':'tensor','policy-latency':'motion-ai','time-alignment':'ai-flight','indoor-fusion':'neural-map','link-scheduling':'semantics','sim-transfer':'world'};
 function tile(s,t,i) {
   const href='./'+t.id+'/';
   const m=t.mission;
-  const match=[m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),...(t.units||[]).map(u=>u.name)].join(' ');
+  const match=['AI 人工智能 机载高算力平台',t.workload.model,t.workload.why,t.paper?.[1],t.workload.first,t.workload.second,t.workload.result,m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),...(t.units||[]).map(u=>u.name)].join(' ');
   const more=t.units?`<ul class="subject-list">${t.units.map((u,j)=>`<li><a href="${href}#course-${j+1}">${u.name}</a></li>`).join('')}</ul>`:`<p>${t.lead}</p>`;
   return `<article class="entry" data-tight="${m.tight}" data-category="${esc(t.category)}" data-search="${esc(match)}">
-    <a class="art-link" href="${href}" aria-label="${t.title}" tabindex="-1">${artwork(t.id==='integration'?'assembly':t.art,'','../',false,i)}</a>
+    <a class="art-link" href="${href}" aria-label="${t.title}" tabindex="-1">${artwork(t.id==='integration'?'assembly':(coverArt[t.id]||t.art),'','../',false,i)}</a>
     <div class="entry-copy">
       <div class="entry-tag"><span>${t.no}</span>${t.operator||t.category}</div>
       <h2><a href="${href}">${t.title}</a></h2>
+      <div class="model-tag">${t.workload.model}</div>
       ${tileCase(m)}
       ${more}
       <div class="case-actions"><a class="entry-action" href="${href}" aria-label="查看${t.title}">${t.units?'查看 5 门课程大纲':s.id==='research'?'查看研究设计':'查看试点方案'} ${forward}</a>
@@ -94,7 +97,9 @@ function indexPage(s){
  return `<main id="top" class="wrap program-index ${s.id}">
    <div class="hero-band">
     <div class="hero-intro"><p class="eyebrow">${s.english}</p><h1>${s.heading}</h1><p class="summary">${s.intro}</p>
-      <a class="sample-link" href="./${sample.id}/#replay">${icon('play')} 体验${sample.mission.place}预演 ${forward}</a></div>
+      <div class="ai-actions"><a class="sample-link" href="./${sample.id}/#compute">${icon('layers')} 推理时延测算</a>
+        <a class="sample-link" href="./${sample.id}/#memory">${icon('grid')} 模型内存测算</a>
+        <a class="sample-link" href="./${sample.id}/#replay">${icon('play')} 体验场景回放</a></div></div>
     ${artwork(s.art,s.heading,'../',true)}
    </div>
    ${filters(s)}
@@ -106,15 +111,15 @@ function indexPage(s){
 }
 function syllabus(t) {
  return `<section class="syllabus" id="syllabus">
-   <p class="teaching">${t.originalLead}</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 ${icon('chev')}</button></div>
+   <p class="teaching">${t.mission.lead}</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 ${icon('chev')}</button></div>
    ${t.units.map((u,i)=>`<details class="outline" id="course-${i+1}"${i===0?' open':''}>
     <summary><span class="ordinal">${num(i)}</span><h3>${u.name}</h3>${icon('chev')}</summary>
     <div class="lesson">
       <h4>学习目标</h4><p>${u.goal}</p>
       <h4>主要内容</h4><ol>${u.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
       <h4>实践成果</h4><p>${u.work}</p>
-      <h4>场景实训</h4><p>${labs[t.id][i][0]} <a class="to-replay" href="#replay">回放场景 ${icon('arrow')}</a></p>
-      <h4>配置对照</h4><p><b>${references[t.mission.ref].short}</b> · ${labs[t.id][i][1]}</p>
+      <h4>场景实训</h4><p>${u.exercise} <a class="to-replay" href="#replay">回放场景 ${icon('arrow')}</a></p>
+      <h4>配置对照</h4><p><b>${references[t.mission.ref].short}</b> · ${u.comparison}</p>
       <a class="lesson-link" href="#course-${i+1}">本门课链接 ${out}</a>
     </div>
    </details>`).join('\n')}
@@ -137,6 +142,7 @@ function sidebar(t){
  return `<aside class="links-panel">
     <section class="deliverable"><h2 class="eyebrow">${t.units?'综合实践':t.measures?'预期研究成果':'交付成果'}</h2><p>${t.project||t.output}</p></section>
     <section class="reading"><h2>相关技术专题</h2>${[...new Set([...t.refs,'tensor','simulator'])].map(topicLink).join('')}</section>
+    ${reading(t.paper)}
     ${course?`<section class="reading"><h2>对应课程体系</h2><a href="${site('courses',course)}">${course.title}${out}</a></section>`:''}
  </aside>`;
 }
@@ -154,13 +160,14 @@ function item(s,t,i){
    <article>
     <div class="hero-band">
       <div class="hero-intro">
-        <p class="eyebrow">${t.subject||t.operator||s.english}</p>
+        <p class="eyebrow">${t.subject||t.operator||t.workload.model}</p>
         <h1>${t.title}</h1><p class="summary">${t.lead}</p>
         ${scenarioHeader(t.mission)}
-        <div class="plan-actions"><a class="primary quick-play" href="#replay">${icon('play')}一键试演</a><a class="jump" href="#outline">${action} ${forward}</a>${printBtn}</div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay">${icon('play')}一键试演</a><a class="jump" href="#compute">算力测算 ${forward}</a><a class="jump" href="#outline">${action} ${forward}</a>${printBtn}</div>
       </div>
-      ${artwork(t.art,t.title,'../../',true)}
+      ${artwork(coverArt[t.id]||t.art,t.title,'../../',true)}
     </div>
+    ${aiPanel(t.workload)}
     ${trial(t.mission)}
     <div class="article-plan" id="outline">${content}${sidebar(t)}</div>
    </article>

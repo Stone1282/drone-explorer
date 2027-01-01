@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>图传与遥测共享链路的调度 · Drone Explorer</title>
-  <meta name="description" content="视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？">
+  <title>多机协同感知与神经语义通信 · Drone Explorer</title>
+  <meta name="description" content="多架无人机观察同一目标时，哪些证据值得占用带宽？研究机上神经网络如何筛选互补视角，让协作端更快获得完整的场景判断。">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,15 +25,91 @@
    <article>
     <div class="hero-band">
       <div class="hero-intro">
-        <p class="eyebrow">Research</p>
-        <h1>图传与遥测共享链路的调度</h1><p class="summary">视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？</p>
+        <p class="eyebrow">多机智能 · 神经语义通信</p>
+        <h1>多机协同感知与神经语义通信</h1><p class="summary">多架无人机观察同一目标时，哪些证据值得占用带宽？研究机上神经网络如何筛选互补视角，让协作端更快获得完整的场景判断。</p>
         <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
-        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#compute">算力测算 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/datalink.svg" loading="eager" alt="图传与遥测共享链路的调度"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/semantics.svg" loading="eager" alt="多机协同感知与神经语义通信"></figure>
     </div>
+    <section class="inference" aria-label="机上推理设计">
+   <div class="architecture">
+     <p class="eyebrow">机载高算力平台</p>
+     <h2>多机智能 · 神经语义通信</h2>
+     <p>带宽越紧张，越需要在数据发出之前决定哪些画面有价值。机上先去重，再传增量特征和关键帧，让链路优先服务协作端尚未看清的目标。</p>
+     <p class="test"><b>验证方法</b> 固定带宽和视角覆盖，比较传全帧和传语义特征时的目标召回率与机上额外能耗。</p>
+   </div>
+   <div class="flow-box">
+     <div class="branch-list">
+       <span><b>A</b>本机目标与置信度估计</span>
+       <span><b>B</b>邻机特征和位置匹配</span>
+     </div>
+     <svg class="merge" viewBox="0 0 84 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+       <path d="M0 25H16Q24 25 28 34L36 47Q41 55 51 55H81M0 85H16Q24 85 28 76L36 63Q41 55 51 55" stroke="#9cafc3" stroke-opacity=".72" stroke-width="1.4"/>
+       <path d="M68 55h12m-6-6 6 6-6 6" stroke="#ff8a53" stroke-width="2"/><circle cx="44" cy="55" r="3.5" fill="#ff834b"/>
+     </svg>
+     <div class="decision"><small>融合输出</small><strong>选择要共享的证据</strong></div>
+   </div>
+   <details id="compute" class="timing">
+     <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>计算时延预算</span><small>地面回传与机上推理对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+     <div class="branch-caption"><span><b>A</b> 本机目标与置信度估计</span><span><b>B</b> 邻机特征和位置匹配</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg> 选择要共享的证据</span></div>
+     <div class="timing-body">
+       <div class="timing-form">
+         <div class="timing-head"><h3>单轮任务参数</h3><button class="revert" type="button">重置参数</button></div>
+         <div class="network" role="group" aria-label="网络条件">
+          <button type="button" data-network="5,120" aria-pressed="false">弱网</button>
+          <button type="button" data-network="30,45" aria-pressed="false">普通链路</button>
+          <button type="button" data-network="200,10" aria-pressed="false">高速链路</button>
+         </div>
+         <div class="timing-inputs">
+           <label>单轮上行数据<span><input type="number" inputmode="numeric" required step="1" data-title="单轮上行数据" min="1" max="100000" value="950" aria-label="单轮上行数据（kB）">kB</span></label><label>有效上行带宽<span><input type="number" inputmode="numeric" required step="1" data-title="有效上行带宽" min="1" max="10000" value="12" aria-label="有效上行带宽（Mbps）">Mbps</span></label><label>结果时限<span><input type="number" inputmode="numeric" required step="1" data-title="结果时限" min="1" max="100000" value="240" aria-label="结果时限（ms）">ms</span></label><label>分支 A<span><input type="number" inputmode="numeric" required step="1" data-title="分支 A" min="1" max="100000" value="92" aria-label="分支 A（ms）">ms</span></label><label>分支 B<span><input type="number" inputmode="numeric" required step="1" data-title="分支 B" min="1" max="100000" value="112" aria-label="分支 B（ms）">ms</span></label><label>融合与输出<span><input type="number" inputmode="numeric" required step="1" data-title="融合与输出" min="0" max="100000" value="49" aria-label="融合与输出（ms）">ms</span></label><label>通信往返<span><input type="number" inputmode="numeric" required step="1" data-title="通信往返" min="0" max="100000" value="65" aria-label="通信往返（ms）">ms</span></label><label>地面处理<span><input type="number" inputmode="numeric" required step="1" data-title="地面处理" min="1" max="100000" value="79" aria-label="地面处理（ms）">ms</span></label>
+         </div>
+       </div>
+       <div class="input-status" role="status" hidden></div>
+       <div class="times">
+         <div class="timing-head"><h3>预计耗时</h3><small>时限 <b data-limit>240</b> ms</small></div>
+         <div class="time-bar" data-pass="false" style="--fill:100.00000000000001%;--mark:30.874785591766724%">
+           <div><b>回传地面处理</b><output>777.3 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="false" style="--fill:32.54716981132076%;--mark:30.874785591766724%">
+           <div><b>机上串行</b><output>253 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="true" style="--fill:20.71183533447684%;--mark:30.874785591766724%">
+           <div><b>机上并行</b><output>161 ms</output><span class="verdict">按时</span></div><i></i>
+         </div>
+         <div class="callout" aria-live="polite"><p>预计上传用时 <b data-upload>633.3</b> ms。</p><p data-summary>机上串行超时，并行后能按时完成。两条分支可重叠的时间决定所需并行能力。 若交给地面处理，上行至少需要 79.2 Mbps。</p></div>
+       </div>
+     </div>
+     <p class="basis"><b>教学估算</b> 预填参数为假设值，可替换成实测数据。地面路径计算上传、通信往返与地面处理之和，上传耗时为 8 × 数据量（kB）÷ 带宽（Mbps）。机上串行累加两条分支和融合耗时，理想并行取较慢分支加融合耗时。单轮模型假设输入就绪、分支独立、回包较小。持续运行还要测量排队、内存带宽与温升。</p>
+   </details>
+   <details id="memory" class="timing memory">
+    <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>模型内存预算</span><small>16 位、8 位与 4 位权重对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="timing-body">
+      <div class="timing-form">
+        <div class="timing-head"><h3>单个模型与运行环境</h3><button type="button" class="revert">重置参数</button></div>
+        <div class="network" role="group" aria-label="参数规模示例">
+          <button type="button" data-size-b="0.5" aria-pressed="false">0.5B</button><button type="button" data-size-b="3" aria-pressed="false">3B</button><button type="button" data-size-b="7" aria-pressed="false">7B</button><button type="button" data-size-b="13" aria-pressed="false">13B</button>
+        </div>
+        <div class="timing-inputs">
+          <label>模型参数量<span><input type="number" inputmode="decimal" data-title="模型参数量" aria-label="模型参数量（B）" step="any" required min="0.001" max="10000" value="1.5">B</span></label><label>可分配内存<span><input type="number" inputmode="decimal" data-title="可分配内存" aria-label="可分配内存（GB）" step="any" required min="0.01" max="10000" value="8">GB</span></label><label>中间激活与缓存<span><input type="number" inputmode="decimal" data-title="中间激活与缓存" aria-label="中间激活与缓存（GB）" step="any" required min="0" max="10000" value="1">GB</span></label><label>地图及其他任务<span><input type="number" inputmode="decimal" data-title="地图及其他任务" aria-label="地图及其他任务（GB）" step="any" required min="0" max="10000" value="1.5">GB</span></label>
+        </div>
+      </div>
+      <div class="input-status" role="status" hidden></div>
+      <div class="times">
+        <div class="timing-head"><h3>预计总占用</h3><small>预算 <b data-limit>8</b> GB</small></div>
+        <div class="time-bar">
+          <div><b>16 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>8 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>4 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div>
+        <div class="callout" aria-live="polite"><p data-summary></p></div>
+      </div>
+    </div>
+    <p class="basis"><b>教学估算</b> 1B 表示十亿个参数，1 GB 按十亿字节计算。权重大小 = 参数量（B）× 位宽 ÷ 8。图中固定激活、缓存与其他任务占用，对比三种权重位宽。实际部署还要计入量化参数和运行时工作区，并复核任务精度。</p>
+  </details>
+ </section>
     <section class="case-lab" id="replay" data-reference="kit">
-  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>共享带宽下的双流传输</h2></div>
+  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>多机协作中的语义传输时效</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="lab-columns">
@@ -45,7 +121,7 @@
       </div>
       <small>教学预演 · 合成数据</small>
     </div>
-    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="共享带宽下的双流传输 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="streams">
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="多机协作中的语义传输时效 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="streams">
     <defs>
       <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
       <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
@@ -68,19 +144,19 @@
     <div class="readout" aria-live="polite">
      <div data-stage="start" hidden><b>起点</b><p>沿同一时间轴回放。点击图例单独查看各组信号，再用关键帧对照。</p></div>
      <div data-stage="event"><b>关键帧</b><p>可用带宽短时下降，视频帧在队列里等待的时间增加。对照地面端显示的画面和遥测各自有多旧。</p></div>
-     <div data-stage="end" hidden><b>预期输出</b><p>给出画面可用率、遥测新鲜度和跨流时间差随带宽变化的对照。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>按共享特征量对照目标召回率与跨机消息时效。</p></div>
      <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留遥测帧龄作为时间参照。切回 Explorer，比较同一时刻的两条视频帧龄曲线。</p></div>
     </div>
    </div>
    <div class="roles">
     <section><h3>传感器如何配合</h3><p>相机和 IMU 分别保留图像与姿态的采样时刻，深度数据用于检查目标标记位置，链路日志记录消息到达和显示时刻。</p></section>
-    <section><h3>机载高算力平台做什么</h3><p>机载平台分别为视频和遥测设置发送队列。用同一输入比较不同带宽分配方式下的画面可读性、消息时效和叠加偏移。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>各机在发送前提取空间特征，标出已有共识与需要额外证据的区域。回放以视频帧龄和遥测帧龄展示共享链路中的排队代价。</p></section>
     <section><h3>用模拟器复盘</h3><p>带宽恢复以后，视频与遥测谁先恢复到原有时效？ 选「关键帧」，开关「视频帧龄」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
    </div>
   </div>
   <div class="comparison">
-    <div><h3>Holybro X500 V2 基础套件</h3><p>基础套件的 SiK 电台可回传遥测。缺少同步视频编码与共享带宽调度模块，无法单靠这一路遥测评估画面和叠加状态的时间差。</p></div>
-    <div><h3>Explorer · 方案目标</h3><p>给出画面可用率、遥测新鲜度和跨流时间差随带宽变化的对照。</p></div>
+    <div><h3>Holybro X500 V2 基础套件</h3><p>标配遥测电台能传输机体状态。基础套件缺少机载目标提取和跨机特征匹配，无法在发出图像前判断邻机是否已有同一证据。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>按共享特征量对照目标召回率与跨机消息时效。</p></div>
   </div>
   <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
    <p>选取搭载 PX4 的 Pixhawk 6C、M10 卫星定位模块和 SiK 遥测电台。对照范围为套件清单内的设备，伴随计算机和环境感知载荷属于扩展配置。</p>
@@ -88,15 +164,16 @@
    <div><a href="https://holybro.com/products/px4-development-kit-x500-v2" target="_blank" rel="noopener">Holybro 套件清单 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/companion_computer/" target="_blank" rel="noopener">PX4 伴随计算机 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/ros/external_position_estimation" target="_blank" rel="noopener">PX4 视觉定位 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener">PX4 仿真 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
   </details>
  </section>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>在网络仿真中比较共用队列、遥测优先队列和按数据时效分配带宽的方案。</p></section><section class="brief"><h2>实验设计</h2><p>固定视频内容、编码参数和遥测消息频率，回放相同的带宽变化记录。记录每帧图像对应的采集时间和叠加状态的采样时间，在同一目标上检查标注偏移。</p></section>
-  <section class="brief"><h2>评价指标</h2><dl><div><dt>遥测新鲜度</dt><dd>地面显示时刻减去最近有效状态的采样时刻。</dd></div><div><dt>画面可用率</dt><dd>能辨认指定标记的帧数占目标可见帧数的比例。</dd></div><div><dt>跨流时间差</dt><dd>统计画面与叠加状态的时间偏差分布。</dd></div></dl></section></div><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>可复用的链路仿真场景、接收端记录和不同调度方式的效果对照。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/console/"><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
-    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/robotics/">ROS 2 与机器人视觉开发<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>在相同带宽预算下比较连续视频、固定间隔关键帧、按空间置信度选择的特征与证据帧。控制各机视角重叠比例和链路延迟。</p></section><section class="brief"><h2>实验设计</h2><p>通过多视角同步记录模拟多机观察。各机独立提取目标、空间位置和置信度，优先共享新区域和有分歧的观测。接收端重建目标关联，再用留出的原图检查漏检和重复计数。</p></section>
+  <section class="brief"><h2>评价指标</h2><dl><div><dt>协同感知增益</dt><dd>相对单机基线统计新增正确识别的独立目标数。</dd></div><div><dt>通信效率</dt><dd>每兆字节传输带来的新增有效证据数，计入特征和原图。</dd></div><div><dt>状态时效</dt><dd>比较画面帧龄、遥测帧龄和跨机事件匹配延迟。</dd></div></dl></section></div><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>多机语义数据包设计、协同目标关联算法和带宽与识别质量之间的评估曲线。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/console/"><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ai/"><span>人工智能开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="reading paper"><h2>研究参考</h2><a href="https://arxiv.org/abs/2209.12836" target="_blank" rel="noopener">Where2comm <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><p>参考按空间置信度选择通信区域的方法，研究多机视角中的信息互补与带宽分配。</p></section>
+    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/robotics/">ROS 2 与多模态机器人视觉<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../battery-forecast/" title="跨电池的任务剩余能量预测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../sim-transfer/" title="数字孪生校正与策略迁移">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../battery-forecast/" title="跨机队电池时序大模型与任务能量预测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../sim-transfer/" title="生成式世界模型与跨机型策略迁移">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

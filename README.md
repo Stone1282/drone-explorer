@@ -58,6 +58,12 @@
 
 高校课程和行业应用各有 8 项面向狭小空间。科研方向包括 7 个通用课题和 3 个[狭小空间课题](https://stone1282.github.io/drone-explorer/research/?space=tight)，点击“只看狭小空间”即可筛选。目录中的“场景对照”直达预设回放。课程大纲含学习目标、主要内容、实践成果、场景实训与配置对照。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
 
+## 机载 AI 与算力需求
+
+10 个研究方向围绕多模态基础模型、视觉语言动作模型、神经场景记忆、物理约束神经网络、跨机队时序学习、语义通信与生成式世界模型展开，每页列有论文与可借鉴的方法。课程按高职专科的模型应用、本科的系统集成和研究生的算法研究分层。行业方案用现场取证和补拍决策说明端侧推理的用途。
+
+每个详情页都说明两条并行计算分支怎样产生一个可验证的结果。点击[时延预算](https://stone1282.github.io/drone-explorer/research/inference-scheduling/#compute)比较回传地面、机上串行与机上并行的单轮耗时，点击[内存预算](https://stone1282.github.io/drone-explorer/research/inference-scheduling/#memory)估算不同位宽下的模型、缓存与其他任务占用。输入为可调的教学示例。实际选型还要结合任务精度、排队时间、散热和持续能耗。
+
 ## 场景与实验对照
 
 [窄门装调](https://stone1282.github.io/drone-explorer/courses/integration/#replay) · [折返走廊定位](https://stone1282.github.io/drone-explorer/research/indoor-fusion/#replay) · [箱梁复查](https://stone1282.github.io/drone-explorer/applications/bridges/#replay)
@@ -66,7 +72,7 @@
 
 对照范围按 [Holybro X500 V2 的 Pixhawk 6C 与 M10 套件](https://holybro.com/products/px4-development-kit-x500-v2)或 [DJI Mini 4K 原厂配置](https://www.dji.com/mini-2-se/specs)界定。比较聚焦标配传感器、机上处理及所需交付物。[PX4 视觉定位](https://docs.px4.io/main/en/ros/external_position_estimation)、[伴随计算机](https://docs.px4.io/main/en/companion_computer/)及定制载荷可扩展能力。Explorer 部分描述方案目标，场地灯塔、测力台与选配传感器按场景单列。
 
-30 个场景的输入、算力用途及任务差异见 `scripts/missions.mjs`，50 个课堂练习见 `scripts/labs.mjs`。预演图形由 `scripts/replay-scene.mjs` 生成，交互由 `replay.js` 实现。
+场景输入与配置对照见 `scripts/missions.mjs`，30 个推理工作负载见 `scripts/ai-workloads.mjs`，50 个课堂练习与各门课程大纲一起维护在 `scripts/curricula.mjs`。预演图形由 `scripts/replay-scene.mjs` 生成，交互由 `replay.js` 实现。
 
 三组内容分别维护在 `scripts/curricula.mjs`、`scripts/research.mjs` 和 `scripts/applications.mjs`。执行 `npm run build` 生成包含三个目录和 30 个详情页的静态网站。
 

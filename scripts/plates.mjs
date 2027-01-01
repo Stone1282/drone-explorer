@@ -51,7 +51,52 @@ const sweep=(x,y,k=1)=>at(x,y,k,g('scale(1 .45)',circle(0,0,60,orange,'none',1.7
 const lot=(x,y)=>g(`matrix(1 .36 -.86 .47 ${x} ${y})`,rect(-115,-95,230,190,3,blue,'#101f2b'));
 const crosshair=(x,y,r)=>at(x,y,r/50,path('M-50 -28V-50H-28M28 -50H50V-28M-50 28V50H-28M28 50H50V28',orange,2.5));
 const tree=(x,y,k)=>at(x,y,k,path('M0 0V-42',metal,3)+path('M-22 -16L0 -74 22 -16 0 -7Z',blue,1.8,'#1a3a46')+path('M0 -74V-7L22 -16Z',metal,.85,'#142a36'));
+// AI research plates, with the same palette as the six technical families.
+function network(x,y,k){
+  const layers=[[0,3],[54,5],[108,4],[162,2]].map(([cx,n])=>Array.from({length:n},(_,i)=>[cx,(i-(n-1)/2)*25]));
+  const edges=layers.slice(1).map((nodes,i)=>nodes.map(([u,v])=>layers[i].map(([a,b])=>path(`M${a} ${b}L${u} ${v}`,metal,.95,'none',.65)).join('')).join('')).join('');
+  return at(x,y,k,edges+path('M0 0L54 -25 108 12.5 162 -12.5',orange,2.6)+layers.flat().map(([x,y])=>circle(x,y,5.8,metal,dark,1.4)+dot(x,y,Math.abs(y)<=25?orange:blue,2.2)).join(''));
+}
+function processor(x,y,k){
+  return at(x,y,k,loop(4,i=>g('rotate('+i*90+')',loop(11,j=>path(`M${-52+10.4*j} -65v-14`,metal,3.5))))+
+   rect(-65,-65,130,130,12,metal,'url(#titanium)')+rect(-55,-55,110,110,8,orange,'#101a25')+
+   network(-44,0,.54)+text(0,43,'AI  CORE',white,11));
+}
 const pictures={
+ 'ai-flight':()=>grid+shadow+g('translate(320 224) scale(1 .51) rotate(45)',loop(4,i=>g('rotate('+i*90+')',loop(6,j=>path(`M${j*11-30} 60v${28+j*8}l${j*8} 24v42`,j===4?orange:blue,1.5,'none',.8)))))+
+   block(320,256,133,21,blue)+block(320,228,125,13,metal)+
+   g('translate(320 206) scale(1 .53) rotate(45)',processor(0,0,1.21))+
+   loop(7,i=>path(`M${284+i*12} 166V${109+Math.abs(3-i)*5}`,i===3?orange:blue,1.3,'none',.8,'3 5'))+
+   drone(320,94,1.19)+
+   path('M66 161H148L232 207M578 151H501L410 201',blue,1.6,'none',.74,'4 4')+
+   at(96,171,.85,rect(-51,-36,102,70,5,metal,'#10263c')+path('M-46 14L-16 -17 2 1 13 -9 45 23',blue,3)+circle(22,-17,6,orange,orange)+text(0,56,'VISION',metal,14))+
+   at(539,157,1,loop(60,i=>circle(Math.cos(i*1.87)*(18+i*.49),Math.sin(i*1.87)*(11+i*.34),1.8,'none',i%5?blue:orange))+text(0,53,'LiDAR',metal,12))+
+   text(320,367,'ONBOARD  INFERENCE',metal,12),
+ 'multiview':()=>grid+block(309,243,50,50)+block(405,199,63,102)+block(472,236,38,30)+
+    path('M105 235Q200 331 379 315L507 279',orange,2.5,'none',1,'6 6')+
+    path('M110 193L329 220 279 266Z',blue,1.4,'url(#cool)',.9)+path('M326 315L440 139 474 180Z',orange,1.2,'url(#hot)',.68)+
+    drone(110,190,.73)+drone(317,306,.67,false,true)+crosshair(430,156,27)+dot(430,156)+network(165,90,.89)+path('M301 82L416 130',orange,1.7,'none',.82,'5 4'),
+ 'motion-ai':()=>grid+path('M72 268Q149 148 234 224T389 202Q475 65 569 154',blue,2,'none',.85,'5 6')+
+   loop(3,i=>gate(222+i*128,247-i*28,.45+i*.09,i===1?orange:blue))+
+   path('M70 287C213 197 268 312 376 222S470 133 571 170',orange,2.8)+
+   drone(370,216,.79)+network(108,104,1.05)+path('M278 92H339L403 136',metal,1.8,'none',.8,'5 6')+dot(403,136),
+ 'neural-map':()=>grid+loop(12,i=>loop(28,j=>{
+    const x=93+i*22,y=165+i*9-j*3.91;
+    return circle(x+Math.sin(j*8)*1.6,y,1.75,'none',j===27?white:blue,0,.67);
+   }))+loop(11,i=>loop(23,j=>circle(354+i*19,256-i*11-j*4.18,1.85,'none',j%7===0?white:metal,0,.83)))+
+   drone(258,262,.99)+sweep(267,281,1.7)+path('M267 253L451 184 494 133Z',orange,1.1,'url(#hot)',.56)+
+   crosshair(468,170,28)+dot(468,170)+network(385,76,.74)+path('M452 96L468 147',blue,2,'none',.9,'5 5'),
+ 'semantics':()=>grid+shadow+drone(143,112,.96)+drone(503,117,.97)+drone(320,300,.95,false,true)+
+   path('M175 126L296 188M474 127L348 188M320 227V267',metal,2.6,'none',.8,'6 7')+
+   loop(3,i=>at(219+i*21,148+i*10,1,rect(-8,-6.5,16,13,2,i===1?orange:metal,'#1c334c')))+
+   loop(3,i=>at(422-i*21,148+i*10,1,rect(-8,-6.5,16,13,2,i!==1?orange:metal,'#1c334c')))+
+   processor(320,195,.52)+dot(320,254,orange,4)+network(266,75,.66),
+ 'world':()=>grid+shadow+drone(127,218,.87)+loop(5,i=>{
+   const y=68+i*65, c=i===1?orange:blue;
+   return path(`M162 218 C270 218 300 ${y} 464 ${y}`,c,i===1?3:1.35,'none',.96,i===1?'':'5 5')+
+     drone(496,y,.43,false,i===1)+text(556,y+5,'0'+(i+1),c,12);
+   })+network(209,74,.75)+path('M289 119V186',metal,1.8,'none',.78,'4 7')+dot(289,186),
+
  assembly:()=>grid+shadow+cubePlane(285,.64)+loop(4,i=>{
    const x=[173,273,373,469][i],y=[153,211,94,154][i];
    return path(`M${x} ${y+11}v105`,metal,1.4,'none',.68,'4 5')+at(x,y+99,.86,g('scale(1 .49)',disc(0,0,41,orange)));

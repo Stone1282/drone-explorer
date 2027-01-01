@@ -98,9 +98,9 @@ function pathways(t) {
 function replayLinks(t) {
  if(!['simulator','tensor','indoor'].includes(t.id))return '';
  const visits={
-  simulator:[['courses/integration','窄门装调实训'],['research/time-alignment','雷达与双目同步实验'],['applications/inventory','货架盘点']],
-  tensor:[['courses/edge-intelligence','仪表识别调度'],['research/inference-scheduling','推理时延实验'],['applications/plant-meters','泵房仪表巡读']],
-  indoor:[['courses/learning-control','连续窄门实训'],['research/indoor-fusion','灯塔遮挡实验'],['applications/bridges','箱梁构件复查']]
+  simulator:[['courses/integration','窄门装调实训'],['research/time-alignment','三维模型时空对齐'],['applications/inventory','货架盘点']],
+  tensor:[['courses/edge-intelligence','仪表识别调度'],['research/inference-scheduling','多模态推理实验'],['applications/plant-meters','泵房仪表巡读']],
+  indoor:[['courses/learning-control','连续窄门实训'],['research/indoor-fusion','神经地图定位实验'],['applications/bridges','箱梁构件复查']]
  };
  return `<section class="more sample-scenes"><h2>在浏览器里预演</h2><p>打开预设场景，点选关键帧，在同一时刻切换基础配置与 Explorer 方案。</p>
    <div>${visits[t.id].map(([target,name])=>`<a href="../../${target}/#replay"><small>${icon('play')}</small><span>${name}</span>${arrowOut}</a>`).join('')}</div>
@@ -131,6 +131,8 @@ function article(t) {
       ${experiment(t)}
     </div>
   </article>
+  ${t.id==='tensor'?`<section class="more sample-scenes"><h2>机载算力怎么选</h2><p>替换示例参数，对照单轮任务时限、权重占用与多任务负载。</p>
+   <div><a href="../../research/inference-scheduling/#compute">比较三种推理路径 ${arrowOut}</a><a href="../../research/inference-scheduling/#memory">估算模型内存 ${arrowOut}</a><a href="../../courses/edge-intelligence/">机载大模型部署课程 ${arrowOut}</a></div></section>`:''}
   ${replayLinks(t)}
   <section class="more"><h2>相关专题</h2><div>${t.links.map(id=>byId[id]).map(v=>`<a href="${slug(v)}"><small>${num(v)}</small><span>${v.title}</span>${arrowOut}</a>`).join('')}</div></section>
   ${pathways(t)}

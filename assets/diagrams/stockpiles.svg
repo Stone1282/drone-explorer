@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 640 400" stroke-linecap="round" stroke-linejoin="round">
-  <title>封闭料棚分仓方量盘测 · 原理示意</title><defs>
+  <title>封闭料棚的在线三维盘测 · 原理示意</title><defs>
   <radialGradient id="sky"><stop stop-color="#21364f" stop-opacity=".59"/><stop offset="1" stop-color="#152234" stop-opacity="0"/></radialGradient>
   <radialGradient id="halo"><stop stop-color="#89b4df" stop-opacity=".22"/><stop offset="1" stop-color="#6081a1" stop-opacity="0"/></radialGradient>
   <linearGradient id="titanium" x2=".42" y2=".95"><stop stop-color="#5b768e"/><stop offset=".52" stop-color="#26394b"/><stop offset="1" stop-color="#142232"/></linearGradient>

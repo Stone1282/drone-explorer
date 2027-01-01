@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>ROS 2 与机器人视觉开发 · Drone Explorer</title>
-  <meta name="description" content="让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。">
+  <title>ROS 2 与多模态机器人视觉 · Drone Explorer</title>
+  <meta name="description" content="把视觉基础模型、深度定位和空间记忆接入 ROS 2。让同一箱体在多路相机和多帧记录中保留同一身份。">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,12 +26,88 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">计算机科学与技术 · 智能科学与技术</p>
-        <h1>ROS 2 与机器人视觉开发</h1><p class="summary">让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。</p>
+        <h1>ROS 2 与多模态机器人视觉</h1><p class="summary">把视觉基础模型、深度定位和空间记忆接入 ROS 2。让同一箱体在多路相机和多帧记录中保留同一身份。</p>
         <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/surround/">环视相机（选配）</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
-        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#compute">算力测算 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="jump" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/ros.svg" loading="eager" alt="ROS 2 与机器人视觉开发"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/ros.svg" loading="eager" alt="ROS 2 与多模态机器人视觉"></figure>
     </div>
+    <section class="inference" aria-label="机上推理设计">
+   <div class="architecture">
+     <p class="eyebrow">机载高算力平台</p>
+     <h2>开放词表识别与特征关联</h2>
+     <p>箱码从前视移到侧视只经历几帧。两路特征和历史身份要在机上及时相遇，才能在下一次观察前决定是否新增记录。</p>
+     <p class="test"><b>验证方法</b> 在固定 ROS 2 数据包上比较单镜头、跨镜头和跨镜头加深度三种方案。</p>
+   </div>
+   <div class="flow-box">
+     <div class="branch-list">
+       <span><b>A</b>多镜头目标编码</span>
+       <span><b>B</b>深度与位姿对齐</span>
+     </div>
+     <svg class="merge" viewBox="0 0 84 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+       <path d="M0 25H16Q24 25 28 34L36 47Q41 55 51 55H81M0 85H16Q24 85 28 76L36 63Q41 55 51 55" stroke="#9cafc3" stroke-opacity=".72" stroke-width="1.4"/>
+       <path d="M68 55h12m-6-6 6 6-6 6" stroke="#ff8a53" stroke-width="2"/><circle cx="44" cy="55" r="3.5" fill="#ff834b"/>
+     </svg>
+     <div class="decision"><small>融合输出</small><strong>合并同一货格的多次观察</strong></div>
+   </div>
+   <details id="compute" class="timing">
+     <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>计算时延预算</span><small>地面回传与机上推理对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+     <div class="branch-caption"><span><b>A</b> 多镜头目标编码</span><span><b>B</b> 深度与位姿对齐</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg> 合并同一货格的多次观察</span></div>
+     <div class="timing-body">
+       <div class="timing-form">
+         <div class="timing-head"><h3>单轮任务参数</h3><button class="revert" type="button">重置参数</button></div>
+         <div class="network" role="group" aria-label="网络条件">
+          <button type="button" data-network="5,120" aria-pressed="false">弱网</button>
+          <button type="button" data-network="30,45" aria-pressed="false">普通链路</button>
+          <button type="button" data-network="200,10" aria-pressed="false">高速链路</button>
+         </div>
+         <div class="timing-inputs">
+           <label>单轮上行数据<span><input type="number" inputmode="numeric" required step="1" data-title="单轮上行数据" min="1" max="100000" value="640" aria-label="单轮上行数据（kB）">kB</span></label><label>有效上行带宽<span><input type="number" inputmode="numeric" required step="1" data-title="有效上行带宽" min="1" max="10000" value="20" aria-label="有效上行带宽（Mbps）">Mbps</span></label><label>结果时限<span><input type="number" inputmode="numeric" required step="1" data-title="结果时限" min="1" max="100000" value="150" aria-label="结果时限（ms）">ms</span></label><label>分支 A<span><input type="number" inputmode="numeric" required step="1" data-title="分支 A" min="1" max="100000" value="62" aria-label="分支 A（ms）">ms</span></label><label>分支 B<span><input type="number" inputmode="numeric" required step="1" data-title="分支 B" min="1" max="100000" value="53" aria-label="分支 B（ms）">ms</span></label><label>融合与输出<span><input type="number" inputmode="numeric" required step="1" data-title="融合与输出" min="0" max="100000" value="38" aria-label="融合与输出（ms）">ms</span></label><label>通信往返<span><input type="number" inputmode="numeric" required step="1" data-title="通信往返" min="0" max="100000" value="50" aria-label="通信往返（ms）">ms</span></label><label>地面处理<span><input type="number" inputmode="numeric" required step="1" data-title="地面处理" min="1" max="100000" value="58" aria-label="地面处理（ms）">ms</span></label>
+         </div>
+       </div>
+       <div class="input-status" role="status" hidden></div>
+       <div class="times">
+         <div class="timing-head"><h3>预计耗时</h3><small>时限 <b data-limit>150</b> ms</small></div>
+         <div class="time-bar" data-pass="false" style="--fill:100%;--mark:41.20879120879121%">
+           <div><b>回传地面处理</b><output>364 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="false" style="--fill:42.032967032967036%;--mark:41.20879120879121%">
+           <div><b>机上串行</b><output>153 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="true" style="--fill:27.47252747252747%;--mark:41.20879120879121%">
+           <div><b>机上并行</b><output>100 ms</output><span class="verdict">按时</span></div><i></i>
+         </div>
+         <div class="callout" aria-live="polite"><p>预计上传用时 <b data-upload>256</b> ms。</p><p data-summary>机上串行超时，并行后能按时完成。两条分支可重叠的时间决定所需并行能力。 若交给地面处理，上行至少需要 122.0 Mbps。</p></div>
+       </div>
+     </div>
+     <p class="basis"><b>教学估算</b> 预填参数为假设值，可替换成实测数据。地面路径计算上传、通信往返与地面处理之和，上传耗时为 8 × 数据量（kB）÷ 带宽（Mbps）。机上串行累加两条分支和融合耗时，理想并行取较慢分支加融合耗时。单轮模型假设输入就绪、分支独立、回包较小。持续运行还要测量排队、内存带宽与温升。</p>
+   </details>
+   <details id="memory" class="timing memory">
+    <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>模型内存预算</span><small>16 位、8 位与 4 位权重对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="timing-body">
+      <div class="timing-form">
+        <div class="timing-head"><h3>单个模型与运行环境</h3><button type="button" class="revert">重置参数</button></div>
+        <div class="network" role="group" aria-label="参数规模示例">
+          <button type="button" data-size-b="0.5" aria-pressed="true">0.5B</button><button type="button" data-size-b="3" aria-pressed="false">3B</button><button type="button" data-size-b="7" aria-pressed="false">7B</button><button type="button" data-size-b="13" aria-pressed="false">13B</button>
+        </div>
+        <div class="timing-inputs">
+          <label>模型参数量<span><input type="number" inputmode="decimal" data-title="模型参数量" aria-label="模型参数量（B）" step="any" required min="0.001" max="10000" value="0.5">B</span></label><label>可分配内存<span><input type="number" inputmode="decimal" data-title="可分配内存" aria-label="可分配内存（GB）" step="any" required min="0.01" max="10000" value="8">GB</span></label><label>中间激活与缓存<span><input type="number" inputmode="decimal" data-title="中间激活与缓存" aria-label="中间激活与缓存（GB）" step="any" required min="0" max="10000" value="0.8">GB</span></label><label>地图及其他任务<span><input type="number" inputmode="decimal" data-title="地图及其他任务" aria-label="地图及其他任务（GB）" step="any" required min="0" max="10000" value="1.5">GB</span></label>
+        </div>
+      </div>
+      <div class="input-status" role="status" hidden></div>
+      <div class="times">
+        <div class="timing-head"><h3>预计总占用</h3><small>预算 <b data-limit>8</b> GB</small></div>
+        <div class="time-bar">
+          <div><b>16 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>8 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>4 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div>
+        <div class="callout" aria-live="polite"><p data-summary></p></div>
+      </div>
+    </div>
+    <p class="basis"><b>教学估算</b> 1B 表示十亿个参数，1 GB 按十亿字节计算。权重大小 = 参数量（B）× 位宽 ÷ 8。图中固定激活、缓存与其他任务占用，对比三种权重位宽。实际部署还要计入量化参数和运行时工作区，并复核任务精度。</p>
+  </details>
+ </section>
     <section class="case-lab" id="replay" data-reference="camera">
   <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>双排货架窄巷</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
@@ -93,70 +169,71 @@
   </details>
  </section>
     <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
-   <p class="teaching">让一帧图像经过 ROS 2 节点、视觉识别和坐标变换，最终在地图上形成可追溯的目标标记。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   <p class="teaching">让同一个箱码从前视画面移动到侧视画面时保持同一编号。学生用 ROS 2 回放跨镜头消息，提交逐格货位地图。</p><div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
    <details class="outline" id="course-1" open>
-    <summary><span class="ordinal">01</span><h3>ROS 2 节点与通信</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">01</span><h3>ROS 2 感知系统</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>按消息频率和任务性质划分节点接口。</p>
-      <h4>主要内容</h4><ol><li>节点与话题</li><li>服务和动作</li><li>服务质量与消息时效</li></ol>
-      <h4>实践成果</h4><p>节点关系图及接口清单</p>
-      <h4>场景实训</h4><p>把前视、侧视、深度和位姿分别发布，定位缺失时间戳的消息。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路成片缺少多传感器原始消息及其时标。</p>
+      <h4>学习目标</h4><p>设计图像与状态的消息接口。</p>
+      <h4>主要内容</h4><ol><li>节点与话题</li><li>服务质量</li><li>多源时间线</li></ol>
+      <h4>实践成果</h4><p>节点拓扑与接口表</p>
+      <h4>场景实训</h4><p>找出缺少时间戳的相机消息。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 成片缺少各传感器的原始消息时标。</p>
       <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
 <details class="outline" id="course-2">
-    <summary><span class="ordinal">02</span><h3>图像处理与数据标注</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">02</span><h3>开放词表目标识别</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>为目标识别建立可重复的数据准备流程。</p>
-      <h4>主要内容</h4><ol><li>图像编码与畸变校正</li><li>标签定义</li><li>按场景划分样本</li></ol>
-      <h4>实践成果</h4><p>带标注规则的小型数据集</p>
-      <h4>场景实训</h4><p>给同一箱体的正面、侧面与遮挡区域加关联标签。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 单镜头记录无法提供同一时刻的侧向参照。</p>
+      <h4>学习目标</h4><p>用文字提示发现新类别。</p>
+      <h4>主要内容</h4><ol><li>图文嵌入</li><li>提示词对照</li><li>难例标注</li></ol>
+      <h4>实践成果</h4><p>文本检索与误检集</p>
+      <h4>场景实训</h4><p>查询不同外观的指定包装。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通相册没有机上的开放词表查询结果。</p>
       <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
 <details class="outline" id="course-3">
-    <summary><span class="ordinal">03</span><h3>视觉检测与多帧关联</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">03</span><h3>跨镜头特征关联</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>评估目标检测与跨帧去重的效果。</p>
-      <h4>主要内容</h4><ol><li>检测框与置信度</li><li>跨帧匹配与环视相机交接</li><li>漏检、误检与重复计数</li></ol>
-      <h4>实践成果</h4><p>带跟踪编号的回放画面</p>
-      <h4>场景实训</h4><p>跨镜头匹配同一个箱码，核对转角前后的目标编号。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 缺少重叠视场就无法验证跨相机交接。</p>
+      <h4>学习目标</h4><p>保持前视到侧视的目标身份。</p>
+      <h4>主要内容</h4><ol><li>外观特征</li><li>深度门控</li><li>轨迹合并</li></ol>
+      <h4>实践成果</h4><p>跨视角跟踪结果</p>
+      <h4>场景实训</h4><p>核对转角前后的箱体身份。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路成片无法直接检验多相机视角交接。</p>
       <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
 <details class="outline" id="course-4">
-    <summary><span class="ordinal">04</span><h3>三维目标定位</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">04</span><h3>三维语义实例地图</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>将二维检测结果转换到场地地图。</p>
-      <h4>主要内容</h4><ol><li>图像和深度对齐</li><li>目标区域深度筛选</li><li>tf2 时刻查询与坐标投影</li></ol>
-      <h4>实践成果</h4><p>目标点图层与位置误差表</p>
-      <h4>场景实训</h4><p>将箱码映射到前后两个货格，检查相机深度与坐标变换。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 普通图像位置无法直接给出货架层内的深度归属。</p>
+      <h4>学习目标</h4><p>将目标放回真实货格。</p>
+      <h4>主要内容</h4><ol><li>深度投影</li><li>tf2 变换</li><li>实例地图更新</li></ol>
+      <h4>实践成果</h4><p>可点击的货位图层</p>
+      <h4>场景实训</h4><p>把重叠的箱码投到前后两排。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 图像坐标缺少货架层内深度。</p>
       <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
 <details class="outline" id="course-5">
-    <summary><span class="ordinal">05</span><h3>机器人数据回放</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <summary><span class="ordinal">05</span><h3>边缘部署与回放评估</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="lesson">
-      <h4>学习目标</h4><p>通过重复输入重现算法版本间的差异。</p>
-      <h4>主要内容</h4><ol><li>rosbag2 录制配置</li><li>仿真时钟与回放</li><li>输出比对与回归测试</li></ol>
-      <h4>实践成果</h4><p>一键回放与对照脚本</p>
-      <h4>场景实训</h4><p>用相同的多话题记录对比两版去重算法。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
-      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路航拍文件无法复现深度、侧视和机体时钟的联合输入。</p>
+      <h4>学习目标</h4><p>评估模型更换和带宽变化的影响。</p>
+      <h4>主要内容</h4><ol><li>rosbag2</li><li>模型版本</li><li>端侧推理与证据传输</li></ol>
+      <h4>实践成果</h4><p>多版本回归测试集</p>
+      <h4>场景实训</h4><p>在相同输入上比较两版模型的重计数。 <a class="to-replay" href="#replay">回放场景 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p>
+      <h4>配置对照</h4><p><b>Mini 4K</b> · 单路成片无法复现并行感知节点的输入时序。</p>
       <a class="lesson-link" href="#course-5">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
    </details>
  </section><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>完成一套货架窄巷的 ROS 2 回放程序，在同一地图上关联前视与侧视箱码、货位深度和原始图像。</p></section>
+    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>制作货架窄巷的 ROS 2 回放程序，实现跨相机目标关联、自然语言查询和逐格证据导出。</p></section>
     <section class="reading"><h2>相关技术专题</h2><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/surround/"><span>环视摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+
 
  </aside></div>
    </article>
-   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/link-scheduling/"><small>科研方向</small><span>图传与遥测共享链路的调度</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/plant-meters/"><small>行业应用</small><span>管廊夹道仪表巡读</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/seedlings/"><small>行业应用</small><span>温室苗床窄行出苗调查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
-   <nav class="paging" aria-label="连续阅读"><a href="../perception/" title="多传感器融合与自主定位"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../edge-intelligence/" title="机载张量计算与模型部署">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/link-scheduling/"><small>科研方向</small><span>多机协同感知与神经语义通信</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/plant-meters/"><small>行业应用</small><span>工业仪表多模态巡读助手</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/seedlings/"><small>行业应用</small><span>温室幼苗表型与跨期追踪</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+   <nav class="paging" aria-label="连续阅读"><a href="../perception/" title="空间智能与神经三维地图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../edge-intelligence/" title="机载多模态大模型与高效推理">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

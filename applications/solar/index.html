@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>光伏组件外观巡检 · Drone Explorer</title>
-  <meta name="description" content="相邻两排组件外观相似，斜拍时一处污渍可能在多张图中重复出现。用阵列平面和同步位姿建立组件级证据索引。">
+  <title>光伏阵列的开放词表巡检 · Drone Explorer</title>
+  <meta name="description" content="运维人员临时提出“复查靠近通道、有条状遮挡的组件”。视觉语言模型检索符合描述的影像，机上把重复发现合并到同一组件。">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,12 +26,88 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">新能源运维</p>
-        <h1>光伏组件外观巡检</h1><p class="summary">相邻两排组件外观相似，斜拍时一处污渍可能在多张图中重复出现。用阵列平面和同步位姿建立组件级证据索引。</p>
+        <h1>光伏阵列的开放词表巡检</h1><p class="summary">运维人员临时提出“复查靠近通道、有条状遮挡的组件”。视觉语言模型检索符合描述的影像，机上把重复发现合并到同一组件。</p>
         <div class="equipment"><a href="../../topics/rtk/">RTK（选配）</a><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/vision/">细节相机（选配）</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
-        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#compute">算力测算 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="jump" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/solar.svg" loading="eager" alt="光伏组件外观巡检"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/solar.svg" loading="eager" alt="光伏阵列的开放词表巡检"></figure>
     </div>
+    <section class="inference" aria-label="机上推理设计">
+   <div class="architecture">
+     <p class="eyebrow">机载高算力平台</p>
+     <h2>开放词表模型 · 组件检索</h2>
+     <p>新的查询可以复用机载图像特征。地面指令只需传来文字条件，机上同步检索、定位与去重，在飞出阵列前列出建议复查的组件。</p>
+     <p class="test"><b>验证方法</b> 采用留出描述做盲测，比较新类别召回率、传输量和查询响应时间。</p>
+   </div>
+   <div class="flow-box">
+     <div class="branch-list">
+       <span><b>A</b>文字条件与图像特征匹配</span>
+       <span><b>B</b>组件平面与地理坐标对齐</span>
+     </div>
+     <svg class="merge" viewBox="0 0 84 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+       <path d="M0 25H16Q24 25 28 34L36 47Q41 55 51 55H81M0 85H16Q24 85 28 76L36 63Q41 55 51 55" stroke="#9cafc3" stroke-opacity=".72" stroke-width="1.4"/>
+       <path d="M68 55h12m-6-6 6 6-6 6" stroke="#ff8a53" stroke-width="2"/><circle cx="44" cy="55" r="3.5" fill="#ff834b"/>
+     </svg>
+     <div class="decision"><small>融合输出</small><strong>生成按组件编号整理的候选项</strong></div>
+   </div>
+   <details id="compute" class="timing">
+     <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>计算时延预算</span><small>地面回传与机上推理对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+     <div class="branch-caption"><span><b>A</b> 文字条件与图像特征匹配</span><span><b>B</b> 组件平面与地理坐标对齐</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg> 生成按组件编号整理的候选项</span></div>
+     <div class="timing-body">
+       <div class="timing-form">
+         <div class="timing-head"><h3>单轮任务参数</h3><button class="revert" type="button">重置参数</button></div>
+         <div class="network" role="group" aria-label="网络条件">
+          <button type="button" data-network="5,120" aria-pressed="false">弱网</button>
+          <button type="button" data-network="30,45" aria-pressed="false">普通链路</button>
+          <button type="button" data-network="200,10" aria-pressed="false">高速链路</button>
+         </div>
+         <div class="timing-inputs">
+           <label>单轮上行数据<span><input type="number" inputmode="numeric" required step="1" data-title="单轮上行数据" min="1" max="100000" value="1200" aria-label="单轮上行数据（kB）">kB</span></label><label>有效上行带宽<span><input type="number" inputmode="numeric" required step="1" data-title="有效上行带宽" min="1" max="10000" value="25" aria-label="有效上行带宽（Mbps）">Mbps</span></label><label>结果时限<span><input type="number" inputmode="numeric" required step="1" data-title="结果时限" min="1" max="100000" value="320" aria-label="结果时限（ms）">ms</span></label><label>分支 A<span><input type="number" inputmode="numeric" required step="1" data-title="分支 A" min="1" max="100000" value="164" aria-label="分支 A（ms）">ms</span></label><label>分支 B<span><input type="number" inputmode="numeric" required step="1" data-title="分支 B" min="1" max="100000" value="117" aria-label="分支 B（ms）">ms</span></label><label>融合与输出<span><input type="number" inputmode="numeric" required step="1" data-title="融合与输出" min="0" max="100000" value="82" aria-label="融合与输出（ms）">ms</span></label><label>通信往返<span><input type="number" inputmode="numeric" required step="1" data-title="通信往返" min="0" max="100000" value="70" aria-label="通信往返（ms）">ms</span></label><label>地面处理<span><input type="number" inputmode="numeric" required step="1" data-title="地面处理" min="1" max="100000" value="104" aria-label="地面处理（ms）">ms</span></label>
+         </div>
+       </div>
+       <div class="input-status" role="status" hidden></div>
+       <div class="times">
+         <div class="timing-head"><h3>预计耗时</h3><small>时限 <b data-limit>320</b> ms</small></div>
+         <div class="time-bar" data-pass="false" style="--fill:100%;--mark:57.34767025089606%">
+           <div><b>回传地面处理</b><output>558 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="false" style="--fill:65.05376344086021%;--mark:57.34767025089606%">
+           <div><b>机上串行</b><output>363 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="true" style="--fill:44.086021505376344%;--mark:57.34767025089606%">
+           <div><b>机上并行</b><output>246 ms</output><span class="verdict">按时</span></div><i></i>
+         </div>
+         <div class="callout" aria-live="polite"><p>预计上传用时 <b data-upload>384</b> ms。</p><p data-summary>机上串行超时，并行后能按时完成。两条分支可重叠的时间决定所需并行能力。 若交给地面处理，上行至少需要 65.8 Mbps。</p></div>
+       </div>
+     </div>
+     <p class="basis"><b>教学估算</b> 预填参数为假设值，可替换成实测数据。地面路径计算上传、通信往返与地面处理之和，上传耗时为 8 × 数据量（kB）÷ 带宽（Mbps）。机上串行累加两条分支和融合耗时，理想并行取较慢分支加融合耗时。单轮模型假设输入就绪、分支独立、回包较小。持续运行还要测量排队、内存带宽与温升。</p>
+   </details>
+   <details id="memory" class="timing memory">
+    <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>模型内存预算</span><small>16 位、8 位与 4 位权重对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="timing-body">
+      <div class="timing-form">
+        <div class="timing-head"><h3>单个模型与运行环境</h3><button type="button" class="revert">重置参数</button></div>
+        <div class="network" role="group" aria-label="参数规模示例">
+          <button type="button" data-size-b="0.5" aria-pressed="false">0.5B</button><button type="button" data-size-b="3" aria-pressed="false">3B</button><button type="button" data-size-b="7" aria-pressed="true">7B</button><button type="button" data-size-b="13" aria-pressed="false">13B</button>
+        </div>
+        <div class="timing-inputs">
+          <label>模型参数量<span><input type="number" inputmode="decimal" data-title="模型参数量" aria-label="模型参数量（B）" step="any" required min="0.001" max="10000" value="7">B</span></label><label>可分配内存<span><input type="number" inputmode="decimal" data-title="可分配内存" aria-label="可分配内存（GB）" step="any" required min="0.01" max="10000" value="8">GB</span></label><label>中间激活与缓存<span><input type="number" inputmode="decimal" data-title="中间激活与缓存" aria-label="中间激活与缓存（GB）" step="any" required min="0" max="10000" value="1.5">GB</span></label><label>地图及其他任务<span><input type="number" inputmode="decimal" data-title="地图及其他任务" aria-label="地图及其他任务（GB）" step="any" required min="0" max="10000" value="1.5">GB</span></label>
+        </div>
+      </div>
+      <div class="input-status" role="status" hidden></div>
+      <div class="times">
+        <div class="timing-head"><h3>预计总占用</h3><small>预算 <b data-limit>8</b> GB</small></div>
+        <div class="time-bar">
+          <div><b>16 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>8 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>4 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div>
+        <div class="callout" aria-live="polite"><p data-summary></p></div>
+      </div>
+    </div>
+    <p class="basis"><b>教学估算</b> 1B 表示十亿个参数，1 GB 按十亿字节计算。权重大小 = 参数量（B）× 位宽 ÷ 8。图中固定激活、缓存与其他任务占用，对比三种权重位宽。实际部署还要计入量化参数和运行时工作区，并复核任务精度。</p>
+  </details>
+ </section>
     <section class="case-lab" id="replay" data-reference="camera">
   <div class="lab-head"><div><p class="eyebrow">拓展场景 · 任务对照</p><h2>开阔光伏阵列</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
@@ -92,16 +168,17 @@
    <div><a href="https://www.dji.com/mini-2-se/specs" target="_blank" rel="noopener">DJI Mini 4K 官方规格 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
   </details>
  </section>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>导入阵列布置图、组件编号与外观异常样例。标注照片时间、定位质量与组件平面方向。</p></section><section class="brief"><h2>作业流程</h2>
-   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>匹配阵列平面</h3><p>以阵列边界和支架为参照，把每排组件映射到实际行列。</p></div></li><li><span class="ordinal">02</span><div><h3>合并疑似异常</h3><p>将污渍、遮挡等可见候选项投到组件表面，跨视角去重并保留较清晰的照片。</p></div></li><li><span class="ordinal">03</span><div><h3>复核与派单</h3><p>把现场复查写回台账，按编号并排展示清洁前后的同一块组件。</p></div></li></ol></section>
-   <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>组件覆盖率</li><li>抽检确认率</li><li>单个工单查找用时</li></ul></section></div><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>组件级外观异常地图、原图索引与清洁复查清单。</p></section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>准备阵列布置和组件编号、RTK 位置记录、可见光样例与判读规则。预留一批新措辞和新视角评估检索质量。</p></section><section class="brief"><h2>作业流程</h2>
+   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>理解临时查询</h3><p>从描述中提取外观特征与区域条件，在机上用图文特征检索候选组件。</p></div></li><li><span class="ordinal">02</span><div><h3>匹配组件编号</h3><p>把候选区域投到雷达估计的组件平面，与排号、列号及当前位姿对应，归并多张斜视照片。</p></div></li><li><span class="ordinal">03</span><div><h3>生成复核队列</h3><p>筛出清晰候选图和反光待查区，附上触发查询的原始描述，交给运维人员核对。</p></div></li></ol></section>
+   <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>新描述检索召回率</li><li>重复上报比例</li><li>每百块组件复核时间</li></ul></section></div><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>按文字查询生成的组件级照片清单、空间索引和现场补拍记录。</p></section>
     <section class="reading"><h2>相关技术专题</h2><a href="../../topics/outdoor/"><span>室外无人机 · 550 机架</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rtk/"><span>RTK 高精度定位</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/brain/"><span>“大脑”——规划与决策模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
-    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/inspection/">智能巡检与地面站应用<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+
+    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/inspection/">多模态大模型与智能巡检<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../seedlings/" title="温室苗床窄行出苗调查"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../forest/" title="林地风倒木调查">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../seedlings/" title="温室幼苗表型与跨期追踪"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../forest/" title="林冠变化的多模态生态监测">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

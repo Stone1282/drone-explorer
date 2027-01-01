@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>数字孪生校正与策略迁移 · Drone Explorer</title>
-  <meta name="description" content="相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？">
+  <title>生成式世界模型与跨机型策略迁移 · Drone Explorer</title>
+  <meta name="description" content="让飞行器在学到的世界模型里预演尚未执行的动作。面对新机型和新任务，哪些预测足以支持决策，哪些仍会积累误差？">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
   <script defer src="../../navigation.js"></script>
   <script defer src="../../library.js?v=4"></script>
-  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
+  <link rel="stylesheet" href="../../programs.css?v=2"><link rel="stylesheet" href="../../missions.css"><link rel="stylesheet" href="../../intelligence.css"><script type="module" src="../../timing.js"></script><script defer src="../../programs.js?v=2"></script><script defer src="../../replay.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,15 +25,91 @@
    <article>
     <div class="hero-band">
       <div class="hero-intro">
-        <p class="eyebrow">Research</p>
-        <h1>数字孪生校正与策略迁移</h1><p class="summary">相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？</p>
-        <div class="equipment"><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/bms/">电流与电压采样</a><a href="../../topics/foc/">台架测力（实验参考）</a></div>
-        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+        <p class="eyebrow">世界模型 · 跨机型迁移</p>
+        <h1>生成式世界模型与跨机型策略迁移</h1><p class="summary">让飞行器在学到的世界模型里预演尚未执行的动作。面对新机型和新任务，哪些预测足以支持决策，哪些仍会积累误差？</p>
+        <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/bms/">电流与电压采样</a><a href="../../topics/foc/">台架测力（实验参考）</a></div>
+        <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#compute">算力测算 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/twin.svg" loading="eager" alt="数字孪生校正与策略迁移"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/world.svg" loading="eager" alt="生成式世界模型与跨机型策略迁移"></figure>
     </div>
+    <section class="inference" aria-label="机上推理设计">
+   <div class="architecture">
+     <p class="eyebrow">机载高算力平台</p>
+     <h2>世界模型 · 跨机型迁移</h2>
+     <p>模型训练可以用地面算力。机上需要在观测过期前，从当前隐状态并行展开几条短期预测，再用实测反馈淘汰偏差大的分支。</p>
+     <p class="test"><b>验证方法</b> 设定相同的决策时限，比较候选数量、预测步长、迁移误差与单位推演能耗。</p>
+   </div>
+   <div class="flow-box">
+     <div class="branch-list">
+       <span><b>A</b>环境状态压缩</span>
+       <span><b>B</b>动力学隐变量估计</span>
+     </div>
+     <svg class="merge" viewBox="0 0 84 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+       <path d="M0 25H16Q24 25 28 34L36 47Q41 55 51 55H81M0 85H16Q24 85 28 76L36 63Q41 55 51 55" stroke="#9cafc3" stroke-opacity=".72" stroke-width="1.4"/>
+       <path d="M68 55h12m-6-6 6 6-6 6" stroke="#ff8a53" stroke-width="2"/><circle cx="44" cy="55" r="3.5" fill="#ff834b"/>
+     </svg>
+     <div class="decision"><small>融合输出</small><strong>推演候选动作的后果</strong></div>
+   </div>
+   <details id="compute" class="timing">
+     <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>计算时延预算</span><small>地面回传与机上推理对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+     <div class="branch-caption"><span><b>A</b> 环境状态压缩</span><span><b>B</b> 动力学隐变量估计</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg> 推演候选动作的后果</span></div>
+     <div class="timing-body">
+       <div class="timing-form">
+         <div class="timing-head"><h3>单轮任务参数</h3><button class="revert" type="button">重置参数</button></div>
+         <div class="network" role="group" aria-label="网络条件">
+          <button type="button" data-network="5,120" aria-pressed="false">弱网</button>
+          <button type="button" data-network="30,45" aria-pressed="false">普通链路</button>
+          <button type="button" data-network="200,10" aria-pressed="false">高速链路</button>
+         </div>
+         <div class="timing-inputs">
+           <label>单轮上行数据<span><input type="number" inputmode="numeric" required step="1" data-title="单轮上行数据" min="1" max="100000" value="1800" aria-label="单轮上行数据（kB）">kB</span></label><label>有效上行带宽<span><input type="number" inputmode="numeric" required step="1" data-title="有效上行带宽" min="1" max="10000" value="30" aria-label="有效上行带宽（Mbps）">Mbps</span></label><label>结果时限<span><input type="number" inputmode="numeric" required step="1" data-title="结果时限" min="1" max="100000" value="200" aria-label="结果时限（ms）">ms</span></label><label>分支 A<span><input type="number" inputmode="numeric" required step="1" data-title="分支 A" min="1" max="100000" value="97" aria-label="分支 A（ms）">ms</span></label><label>分支 B<span><input type="number" inputmode="numeric" required step="1" data-title="分支 B" min="1" max="100000" value="86" aria-label="分支 B（ms）">ms</span></label><label>融合与输出<span><input type="number" inputmode="numeric" required step="1" data-title="融合与输出" min="0" max="100000" value="57" aria-label="融合与输出（ms）">ms</span></label><label>通信往返<span><input type="number" inputmode="numeric" required step="1" data-title="通信往返" min="0" max="100000" value="60" aria-label="通信往返（ms）">ms</span></label><label>地面处理<span><input type="number" inputmode="numeric" required step="1" data-title="地面处理" min="1" max="100000" value="83" aria-label="地面处理（ms）">ms</span></label>
+         </div>
+       </div>
+       <div class="input-status" role="status" hidden></div>
+       <div class="times">
+         <div class="timing-head"><h3>预计耗时</h3><small>时限 <b data-limit>200</b> ms</small></div>
+         <div class="time-bar" data-pass="false" style="--fill:100%;--mark:32.102728731942214%">
+           <div><b>回传地面处理</b><output>623 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="false" style="--fill:38.523274478330656%;--mark:32.102728731942214%">
+           <div><b>机上串行</b><output>240 ms</output><span class="verdict">超时</span></div><i></i>
+         </div><div class="time-bar" data-pass="true" style="--fill:24.719101123595507%;--mark:32.102728731942214%">
+           <div><b>机上并行</b><output>154 ms</output><span class="verdict">按时</span></div><i></i>
+         </div>
+         <div class="callout" aria-live="polite"><p>预计上传用时 <b data-upload>480</b> ms。</p><p data-summary>机上串行超时，并行后能按时完成。两条分支可重叠的时间决定所需并行能力。 若交给地面处理，上行至少需要 252.7 Mbps。</p></div>
+       </div>
+     </div>
+     <p class="basis"><b>教学估算</b> 预填参数为假设值，可替换成实测数据。地面路径计算上传、通信往返与地面处理之和，上传耗时为 8 × 数据量（kB）÷ 带宽（Mbps）。机上串行累加两条分支和融合耗时，理想并行取较慢分支加融合耗时。单轮模型假设输入就绪、分支独立、回包较小。持续运行还要测量排队、内存带宽与温升。</p>
+   </details>
+   <details id="memory" class="timing memory">
+    <summary><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>模型内存预算</span><small>16 位、8 位与 4 位权重对照</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="timing-body">
+      <div class="timing-form">
+        <div class="timing-head"><h3>单个模型与运行环境</h3><button type="button" class="revert">重置参数</button></div>
+        <div class="network" role="group" aria-label="参数规模示例">
+          <button type="button" data-size-b="0.5" aria-pressed="false">0.5B</button><button type="button" data-size-b="3" aria-pressed="false">3B</button><button type="button" data-size-b="7" aria-pressed="false">7B</button><button type="button" data-size-b="13" aria-pressed="false">13B</button>
+        </div>
+        <div class="timing-inputs">
+          <label>模型参数量<span><input type="number" inputmode="decimal" data-title="模型参数量" aria-label="模型参数量（B）" step="any" required min="0.001" max="10000" value="1">B</span></label><label>可分配内存<span><input type="number" inputmode="decimal" data-title="可分配内存" aria-label="可分配内存（GB）" step="any" required min="0.01" max="10000" value="8">GB</span></label><label>中间激活与缓存<span><input type="number" inputmode="decimal" data-title="中间激活与缓存" aria-label="中间激活与缓存（GB）" step="any" required min="0" max="10000" value="1.4">GB</span></label><label>地图及其他任务<span><input type="number" inputmode="decimal" data-title="地图及其他任务" aria-label="地图及其他任务（GB）" step="any" required min="0" max="10000" value="1.5">GB</span></label>
+        </div>
+      </div>
+      <div class="input-status" role="status" hidden></div>
+      <div class="times">
+        <div class="timing-head"><h3>预计总占用</h3><small>预算 <b data-limit>8</b> GB</small></div>
+        <div class="time-bar">
+          <div><b>16 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>8 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div><div class="time-bar">
+          <div><b>4 位权重</b><output></output><span class="verdict"></span></div><i></i>
+        </div>
+        <div class="callout" aria-live="polite"><p data-summary></p></div>
+      </div>
+    </div>
+    <p class="basis"><b>教学估算</b> 1B 表示十亿个参数，1 GB 按十亿字节计算。权重大小 = 参数量（B）× 位宽 ÷ 8。图中固定激活、缓存与其他任务占用，对比三种权重位宽。实际部署还要计入量化参数和运行时工作区，并复核任务精度。</p>
+  </details>
+ </section>
     <section class="case-lab" id="replay" data-reference="kit">
-  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>动力模型校正与跨环境评估</h2></div>
+  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>世界模型的短时预测与构型迁移</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="lab-columns">
@@ -45,7 +121,7 @@
       </div>
       <small>教学预演 · 合成数据</small>
     </div>
-    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="动力模型校正与跨环境评估 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="transfer">
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="世界模型的短时预测与构型迁移 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="transfer">
     <defs>
       <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
       <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
@@ -68,19 +144,19 @@
     <div class="readout" aria-live="polite">
      <div data-stage="start" hidden><b>起点</b><p>沿同一时间轴回放。点击图例单独查看各组信号，再用关键帧对照。</p></div>
      <div data-stage="event"><b>关键帧</b><p>参考角速度随指令变化，查看标称模型和校正模型各自的响应滞后与峰值差异。</p></div>
-     <div data-stage="end" hidden><b>预期输出</b><p>汇总独立记录上的模型残差、跨环境任务差距和多随机种子结果。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>对照校正前后预测误差和留出构型的策略表现。</p></div>
      <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留参考角速度作为时间参照。切回 Explorer，比较同一时刻的两条模型预测曲线。</p></div>
     </div>
    </div>
    <div class="roles">
-    <section><h3>传感器如何配合</h3><p>IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。</p></section>
-    <section><h3>机载高算力平台做什么</h3><p>机载平台保存控制请求、动作回执和状态序列。离线仿真固定训练预算和任务集，分别比较标称模型、宽范围随机化与辨识后随机化。</p></section>
+    <section><h3>传感器如何配合</h3><p>相机保留场景观测，IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>同步记录动作、观测和后续状态，离线学习动作条件下的状态演化。机上压缩模型用最新观测更新预测起点。</p></section>
     <section><h3>用模拟器复盘</h3><p>校正后，响应起点和峰值哪一项更接近参考记录？ 选「关键帧」，开关「模型预测」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
    </div>
   </div>
   <div class="comparison">
-    <div><h3>Holybro X500 V2 基础套件</h3><p>PX4 支持软件在环仿真。基础套件仅靠惯性与卫星定位记录，无法还原独立测力曲线，也无法从这些记录中直接获得三组训练环境的策略对照。</p></div>
-    <div><h3>Explorer · 方案目标</h3><p>汇总独立记录上的模型残差、跨环境任务差距和多随机种子结果。</p></div>
+    <div><h3>Holybro X500 V2 基础套件</h3><p>PX4 支持软件在环仿真。基础套件缺少多模态场景编码和生成式预测模块，无法独立从同一时刻推演多个备选动作的未来观测。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>对照校正前后预测误差和留出构型的策略表现。</p></div>
   </div>
   <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
    <p>选取搭载 PX4 的 Pixhawk 6C、M10 卫星定位模块和 SiK 遥测电台。对照范围为套件清单内的设备，伴随计算机和环境感知载荷属于扩展配置。</p>
@@ -88,15 +164,16 @@
    <div><a href="https://holybro.com/products/px4-development-kit-x500-v2" target="_blank" rel="noopener">Holybro 套件清单 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/companion_computer/" target="_blank" rel="noopener">PX4 伴随计算机 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/ros/external_position_estimation" target="_blank" rel="noopener">PX4 视觉定位 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener">PX4 仿真 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
   </details>
  </section>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>对比标称参数、宽范围随机化和基于辨识结果的随机化三种训练环境。各组采用相同任务、策略结构和训练步数。</p></section><section class="brief"><h2>实验设计</h2><p>用一批记录辨识推力延迟、质量与测量噪声，另留一批记录核对模型预测。对候选策略开展同种子仿真对照，再用留出的台架数据或实机评估记录分别核对执行响应和任务表现。</p></section>
-  <section class="brief"><h2>评价指标</h2><dl><div><dt>模型残差</dt><dd>比较留出数据上的角速度和推力预测误差。</dd></div><div><dt>跨环境差距</dt><dd>对照相同任务在仿真与独立评估中的跟踪误差。</dd></div><div><dt>结果稳定性</dt><dd>报告不同训练种子的分布和极端失败场景。</dd></div></dl></section></div><aside class="links-panel">
-    <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>一个版本化数字孪生模型、参数消融实验与策略迁移评估报告。</p></section>
-    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/twin/"><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rl-base/"><span>强化学习基座</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/virtualization/"><span>虚拟化仿真</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
-    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/digital-twin/">数字孪生与虚拟仿真实验<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>统一训练预算、策略结构和评估场景，对照传统物理仿真、参数随机化仿真与加入生成式世界模型的混合训练。</p></section><section class="brief"><h2>实验设计</h2><p>从多机型记录学习动作条件下的未来观测和状态分布。离线生成多条候选轨迹开展策略训练，机上保留紧凑模型做短时推演。按机型留出独立记录，先评估预测误差，再对照策略在仿真与独立试验中的表现。</p></section>
+  <section class="brief"><h2>评价指标</h2><dl><div><dt>长时预测偏差</dt><dd>对照角速度、位姿和视觉特征误差随预测步长的增长。</dd></div><div><dt>跨机型迁移差距</dt><dd>比较同一任务在训练构型和留出构型上的完成率与跟踪误差。</dd></div><div><dt>推演预算</dt><dd>在给定的决策时限内，统计机上可比较的候选轨迹数和实际能耗。</dd></div></dl></section></div><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>一套跨机型世界模型、生成式训练场景与机上短时推演原型，附迁移误差和模型适用范围。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/twin/"><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rl-base/"><span>强化学习基座</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/virtualization/"><span>虚拟化仿真</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rl-training/"><span>强化学习训练</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="reading paper"><h2>研究参考</h2><a href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener">Dreamer <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><p>参考在学习得到的潜在世界模型中训练行为策略的方法，设计飞行任务的跨机型对照实验。</p></section>
+    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/digital-twin/">生成式世界模型与数字孪生<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../link-scheduling/" title="图传与遥测共享链路的调度"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../active-view/" title="货架窄巷的遮挡与补拍视点规划">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../link-scheduling/" title="多机协同感知与神经语义通信"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../active-view/" title="能主动求证的具身多模态大模型">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>
