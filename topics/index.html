@@ -8,12 +8,16 @@
   <meta name="description" content="从规划与决策、ARM 强化学习飞控到直接式定推力环控制，探索 25 个无人机技术专题。">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../library.css?v=4">
+  <link rel="stylesheet" href="../navigation.css">
+  <script defer src="../navigation.js"></script>
   <script defer src="../library.js?v=4"></script>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
-  <nav aria-label="主要导航"><a href="../">产品概览</a><a href="../#exploded">3D 拆解</a><a href="../#catalog">部件图鉴</a><a href="./" aria-current="page">技术专题</a></nav>
+  <nav id="site-nav" aria-label="主要导航"><a href="../">产品概览</a><a href="../#exploded">3D 拆解</a><a href="../#catalog">部件图鉴</a><a href="../topics/" aria-current="page">技术专题</a><a href="../courses/">课程体系</a><a href="../research/">科研方向</a><a href="../applications/">行业应用</a></nav>
+  <div class="mobile-choices"><a href="../topics/">技术专题</a><button type="button" aria-expanded="false" aria-controls="site-nav" aria-label="网站导航"><span></span></button></div>
   <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
 </div></header>
 <main class="wrap directory" id="top">

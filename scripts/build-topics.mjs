@@ -2,10 +2,13 @@ import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {topics,groups} from './library.mjs';
 import {illustration} from './plates.mjs';
 import {icon} from '../src/icons.js';
+import {shell,esc} from './page.mjs';
+import {courses} from './curricula.mjs';
+import {research} from './research.mjs';
+import {applications} from './applications.mjs';
 
 const root='topics', drawings='assets/diagrams';
 const n=v=>String(v).padStart(2,'0');
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num=t=>n(topics.indexOf(t)+1);
 const byId=Object.fromEntries(topics.map(t=>[t.id,t]));
 const picture=t=>t.media?'assets/film/'+t.media+'.webp?v=3':drawings+'/'+t.id+'.svg';
@@ -22,30 +25,6 @@ for(const t of topics) {
   if(t.media){
     if(!existsSync('assets/film/'+t.media+'.webp'))throw Error(t.media);
   }else write(drawings+'/'+t.id+'.svg',illustration(t.id,esc(t.title)));
-}
-function shell(content,t=null){
- const home=t?'../../':'../',index=t?'../':'./';
- return `<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#050506">
-  <title>${esc(t?t.title:'技术专题')} · Drone Explorer</title>
-  <meta name="description" content="${esc(t?t.intro:'从规划与决策、ARM 强化学习飞控到直接式定推力环控制，探索 25 个无人机技术专题。')}">
-  <link rel="icon" href="${home}assets/mark.svg">
-  <link rel="stylesheet" href="${home}library.css?v=4">
-  <script defer src="${home}library.js?v=4"></script>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="${home}"><img src="${home}assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
-  <nav aria-label="主要导航"><a href="${home}">产品概览</a><a href="${home}#exploded">3D 拆解</a><a href="${home}#catalog">部件图鉴</a><a href="${index}" aria-current="${t?'location':'page'}">技术专题</a></nav>
-  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener">${icon('github')}</a>
-</div></header>
-${content}
-<footer class="wrap"><a href="${home}">Drone Explorer</a><a href="#top">回到顶部 ${arrow}</a></footer>
-</body></html>`;
 }
 function card(t) {
  const label=esc(t.title)
@@ -106,6 +85,16 @@ function experiment(t) {
   </div>
 </aside>`;
 }
+function pathways(t) {
+ const related=[['课程体系','courses',courses],['科研方向','research',research],['行业应用','applications',applications]];
+ const links=related.map(([label,folder,entries])=>{
+   const matches=entries.filter(v=>v.refs.includes(t.id));
+   const entry=matches.sort((a,b)=>a.refs.indexOf(t.id)-b.refs.indexOf(t.id))[0];
+   if(!entry)return '';
+   return `<a href="../../${folder}/${entry.id}/"><small>${label}</small><span>${entry.title}</span>${arrowOut}</a>`;
+ });
+ return `<nav class="path-links" aria-label="课程、课题与应用">${links.join('')}</nav>`;
+}
 function article(t) {
  const next=topics[(topics.indexOf(t)+1)%total];
  const prev=topics[(topics.indexOf(t)+total-1)%total];
@@ -132,6 +121,7 @@ function article(t) {
     </div>
   </article>
   <section class="more"><h2>相关专题</h2><div>${t.links.map(id=>byId[id]).map(v=>`<a href="${slug(v)}"><small>${num(v)}</small><span>${v.title}</span>${arrowOut}</a>`).join('')}</div></section>
+  ${pathways(t)}
   <nav class="paging" aria-label="连续阅读"><a href="${slug(prev)}">${icon('left')} 上一篇</a><a href="../">全部专题</a><a href="${slug(next)}">下一篇 ${icon('right')}</a></nav>
 </main>`;
 }

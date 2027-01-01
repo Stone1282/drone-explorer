@@ -44,7 +44,75 @@ function gate(x,y,k,c){
 function cubePlane(y,k,c=blue){
   return at(320,y,k,path('M0 -82L194 0 0 82-194 0Z',c,1.5,'#12202e',.88)+path('M-194 0V9L0 91 194 9V0',c,1.2)+path('M-134 -24L50 54M135 -24L-50 54',c,.8,'none',.43));
 }
+// Application plates use the same projection and aircraft symbol as the technical library.
+const beam=(x,y,a,b,r)=>path(`M${x} ${y}L${a-r} ${b-19}L${a+r} ${b+19}Z`,orange,1,'url(#hot)',.43)+
+ path(`M${x} ${y}L${a} ${b}`,orange,1.5,'none',.9,'4 7')+dot(a,b,orange,4.4);
+const sweep=(x,y,k=1)=>at(x,y,k,g('scale(1 .45)',circle(0,0,60,orange,'none',1.7)+circle(0,0,74,orange,'none',1,.55)));
+const lot=(x,y)=>g(`matrix(1 .36 -.86 .47 ${x} ${y})`,rect(-115,-95,230,190,3,blue,'#101f2b'));
+const crosshair=(x,y,r)=>at(x,y,r/50,path('M-50 -28V-50H-28M28 -50H50V-28M-50 28V50H-28M28 50H50V28',orange,2.5));
+const tree=(x,y,k)=>at(x,y,k,path('M0 0V-42',metal,3)+path('M-22 -16L0 -74 22 -16 0 -7Z',blue,1.8,'#1a3a46')+path('M0 -74V-7L22 -16Z',metal,.85,'#142a36'));
 const pictures={
+ assembly:()=>grid+shadow+cubePlane(285,.64)+loop(4,i=>{
+   const x=[173,273,373,469][i],y=[153,211,94,154][i];
+   return path(`M${x} ${y+11}v105`,metal,1.4,'none',.68,'4 5')+at(x,y+99,.86,g('scale(1 .49)',disc(0,0,41,orange)));
+ })+drone(320,139,1.63)+block(320,251,38,26,orange)+path('M320 149V217',orange,2,'none',.8,'5 5'),
+ inventory:()=>grid+g('matrix(1 .31 0 1 98 51)',
+   rect(0,0,287,222,4,metal,'#0b151f')+loop(4,i=>path(`M0 ${55*i+2}h287`,metal,2))+
+   loop(5,i=>path(`M${i*71+1} 0v222`,metal,2))+loop(16,i=>{
+     const x=(i%4)*71+10,y=Math.floor(i/4)*55+9;
+     return i===8?'':rect(x,y,53,41,2,i===7?orange:blue,i===7?'#71341d':'url(#titanium)')+
+       path(`M${x+26} ${y}v13m-8 -12v12h16V${y}`,metal,1)+rect(x+6,y+22,18,9,1,white,'#acc4d5');
+   }))+beam(480,133,347,216,21)+drone(489,113,.93)+crosshair(347,212,41),
+ 'plant-meters':()=>grid+loop(3,i=>{
+   const x=123+108*i;
+   return path(`M${x} 94V297Q${x} 319 ${x+24} 319h60`,'#344854',22)+path(`M${x-5} 94V297Q${x-5} 316 ${x+24} 316h60`,metal,2)+
+    at(x,178,1,circle(0,0,49,i===2?orange:metal,'#142432',2)+circle(0,0,42,blue,'#0b111b')+loop(21,k=>g('rotate('+(-128+k*12.8)+')',path('M0 -36v'+(k%5?4:9),white,1.6)))+
+    g('rotate('+[-64,15,59][i]+')',path('M0 6V-27',orange,3))+dot(0,0)+text(0,26,'0'+(i+1),metal,12));
+ })+beam(483,116,340,177,27)+drone(493,105,.89)+crosshair(339,178,61),
+ solar:()=>grid+loop(4,r=>loop(5,i=>{
+   const x=103+i*67+r*29,y=159-i*20+r*47; const hot=i===2&&r===2;
+   return at(x,y,1,g('matrix(1 -.3 .51 1 0 0)',rect(-27,-16,56,34,1,hot?orange:metal,hot?'#843b22':'#1e3b58')+
+   path('M-14 -16v34M0 -16v34M14 -16v34M-26 1h54',hot?orange:blue,1)));
+ }))+beam(445,84,295,213,30)+drone(456,80,.91)+sweep(295,213,.86),
+ bridges:()=>grid+path('M68 293L530 123 578 149 113 321Z',blue,1,'#132c43',.83)+
+   loop(2,i=>at(173+266*i,180+94*i,1,block(0,76,37,109)+block(0,-26,46,16)))+
+   path('M61 105L165 62 581 205 487 249Z',metal,1.7,'url(#titanium)')+
+   path('M61 105V132L487 276 581 232V205L487 249Z',metal,1.5,'#112233')+
+   path('M109 84L537 226',white,2,'none',.7,'18 12')+path('M68 111L485 254',blue,2)+
+   beam(306,283,265,188,31)+drone(298,281,.83)+crosshair(264,188,24),
+ roofs:()=>grid+block(309,257,179,65)+g('matrix(1 .5 -1 .5 309 192)',rect(-81,-81,162,162,2,white,'#263644')+
+   rect(-74,-74,148,148,1,blue,'none')+path('M-70 -61H52V66H-70Z',metal,2,'none',.8,'6 6')+
+   path('M38 38Q96 51 63 67T31 52Z',blue,1,'#1e5577'))+
+   block(214,169,36,36)+block(288,170,28,26)+beam(457,85,309,247,21)+drone(468,77,.92)+sweep(309,247,.61),
+ stockpiles:()=>grid+lot(305,250)+loop(2,i=>{
+   const x=234+158*i,y=250+38*i;
+   return loop(13,j=>{
+     const a=110-j*7;
+     return at(x,y-j*(i?7:10),1,path(`M${-a} 0Q${-a*.87} ${-a*.43} 0 ${-a*.46}T${a} 0Q${a*.94} ${a*.38} 0 ${a*.42}T${-a} 0Z`,j===6?orange:metal,1,'#1c3046',.88));
+   });
+ })+beam(418,69,224,141,21)+drone(430,78,.96)+path('M105 264V125M95 125H115M95 264H115',orange,1.5,'none',.9,'5 5'),
+ heritage:()=>grid+block(308,294,121,26)+loop(3,i=>{
+   const x=308,y=264-i*67,w=143-i*25;
+   return at(x,y,1,block(0,0,w*.48,59)+path(`M${-w} -76Q-55 -68 0 -120Q60 -68 ${w} -76L0 -25Z`,metal,2,'url(#titanium)')+
+     loop(11,k=>path(`M0 -119L${(k-5)*w/5} ${-25-Math.abs(k-5)*10}`,blue,.77,'none',.64))+
+     path(`M${-w} -76L0 -25 ${w} -76`,i===1?orange:metal,2));
+ })+path('M309 12V53',orange,2)+beam(116,155,257,224,26)+drone(130,154,.71)+crosshair(256,222,32),
+ seedlings:()=>grid+g('matrix(1 .38 -1 .48 317 222)',rect(-143,-107,286,214,4,blue,'#102227')+
+    loop(8,j=>path(`M-141 ${-92+j*26}H141`,blue,1,'none',.45)+loop(12,i=>{
+      const skip=j===3&&i>5&&i<9;
+      return at(-128+23*i,-92+26*j,1,skip?circle(0,0,7,orange,'none',2):
+        path('M0 0Q-15 1 -10 -8Q0 -7 0 0Q13 1 10 8Q0 7 0 0','#88c7ac',.6,'#508f87'));
+    })))+drone(393,72,.82)+beam(388,95,374,232,34)+sweep(374,232,.82),
+ forest:()=>grid+loop(5,j=>loop(6,i=>{
+    const x=111+i*63+j*25,y=207+j*33-i*8;
+    if(j===2&&(i===2||i===3))return at(x,y,.95,g('rotate(108)',tree(0,0,.86)));
+    return tree(x,y,.72+((i*17+j*7)%11)/18);
+  }))+drone(232,71,.81)+beam(238,87,351,247,34)+sweep(351,247,1.05),
+ waterfront:()=>grid+path('M84 289C147 123 354 303 425 108Q451 56 528 60L554 126C428 145 581 327 222 316Q201 313 160 357Z',blue,2,'#112d49')+
+   loop(4,i=>path(`M${100+i*14} ${297+i*10}C185 158 403 340 448 ${122+i*16}Q480 ${57+i*19} 532 ${73+i*13}`,blue,.65,'none',.72,'5 7'))+
+   path('M125 204Q183 166 288 188T417 94',orange,2,'none',.96,'9 6')+
+   loop(13,i=>dot(338+Math.cos(i*4)*i*3,254+Math.sin(i)*12,orange,2.3))+
+   beam(202,102,345,250,44)+drone(198,92,.91)+sweep(345,250,1.23),
  brain:()=>grid+block(324,138,49,67)+block(216,196,35,62)+block(388,210,61,69)+block(275,293,34,34)+route+drone(115,152,.68)+path('M115 169V220',blue,1,'none',1,'3 5'),
  cerebellum:()=>grid+iso(circle(0,0,151,blue,'none',1,.65)+circle(0,0,104,blue,'none',1,.5))+
    path('M168 262L420 108',metal,1.4,'none',.7,'6 7')+block(334,192,41,96)+path('M165 267C333 323 434 231 443 108',orange,3.5)+dot(443,108)+drone(174,236,.98)+

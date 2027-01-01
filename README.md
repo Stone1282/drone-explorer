@@ -48,6 +48,18 @@
 
 修改 scripts/library.mjs 中的正文、scripts/plates.mjs 中的插图或 scripts/build-topics.mjs 中的模板，再运行 npm run build，即可生成目录和全部文章。文章正文与链接均为静态 HTML。
 
+## 高校课程、科研方向与行业应用
+
+| 栏目 | 内容 | 使用方式 |
+| --- | --- | --- |
+| [高校课程体系](https://stone1282.github.io/drone-explorer/courses/) | 高职专科 3 套、本科 4 套、研究生 3 套 | 按专业和课程名检索，点击任意一门课直达大纲。每套有 5 门课和一项综合实践。 |
+| [科研方向](https://stone1282.github.io/drone-explorer/research/) | 对应六类架构的 10 个研究选题 | 对照研究问题、实验方案、评价指标和预期成果。 |
+| [行业应用](https://stone1282.github.io/drone-explorer/applications/) | 10 个行业试点构想 | 按现场任务查看数据需求、作业流程、交付物和评价方式。 |
+
+课程大纲含学习目标、主要内容和实践成果。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
+
+三组内容分别维护在 `scripts/curricula.mjs`、`scripts/research.mjs` 和 `scripts/applications.mjs`。执行 `npm run build` 生成包含三个目录和 30 个详情页的静态网站。
+
 ## 本地预览
 
 仓库已包含浏览器资源。进入项目目录后运行以下命令，访问 [本地页面](http://127.0.0.1:8080/)。

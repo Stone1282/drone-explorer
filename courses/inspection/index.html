@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>智能巡检与地面站应用 · Drone Explorer</title>
+  <meta name="description" content="围绕一次园区巡查，从任务描述、地面站操作到证据整理，练习把飞行记录转化为可以复核的工单。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../navigation.css">
+  <script defer src="../../navigation.js"></script>
+  <script defer src="../../library.js?v=4"></script>
+  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav id="site-nav" aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../../topics/">技术专题</a><a href="../../courses/" aria-current="location">课程体系</a><a href="../../research/">科研方向</a><a href="../../applications/">行业应用</a></nav>
+  <div class="mobile-choices"><a href="../../courses/">课程体系</a><button type="button" aria-expanded="false" aria-controls="site-nav" aria-label="网站导航"><span></span></button></div>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main id="top" class="wrap program">
+   <nav class="crumb" aria-label="当前位置"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>课程体系</a><span>/</span><a href="../?type=%E9%AB%98%E8%81%8C%E4%B8%93%E7%A7%91">高职专科</a><span>/</span><b>03</b></nav>
+   <article>
+    <div class="hero-band">
+      <div class="hero-intro">
+        <p class="eyebrow">无人机测绘技术 · 智能控制技术</p>
+        <h1>智能巡检与地面站应用</h1><p class="summary">围绕一次园区巡查，从任务描述、地面站操作到证据整理，练习把飞行记录转化为可以复核的工单。</p>
+        <div class="plan-actions"><a class="primary" href="#outline">查看课程大纲 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+      </div>
+      <figure class="visual vector"><img src="../../assets/diagrams/console.svg" loading="eager" alt="智能巡检与地面站应用"></figure>
+    </div>
+    <div class="article-plan" id="outline"><section class="syllabus" id="syllabus">
+   <div class="outline-header"><h2>课程目录与大纲</h2><button id="expand" type="button">全部展开 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   <details class="outline" id="course-1" open>
+    <summary><span class="ordinal">01</span><h3>巡检需求与点位设计</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="lesson">
+      <h4>学习目标</h4><p>将现场需求拆分成有明确交付条件的观察点。</p>
+      <h4>主要内容</h4><ol><li>巡查对象与异常分类</li><li>观察方向和取证条件</li><li>点位编号与复查规则</li></ol>
+      <h4>实践成果</h4><p>园区观察点清单</p>
+      <a class="lesson-link" href="#course-1">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+   </details>
+<details class="outline" id="course-2">
+    <summary><span class="ordinal">02</span><h3>地面站任务编排</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="lesson">
+      <h4>学习目标</h4><p>将观察点编成可回放的模拟任务。</p>
+      <h4>主要内容</h4><ol><li>地图图层与任务边界</li><li>航点顺序与停留动作</li><li>任务版本和确认记录</li></ol>
+      <h4>实践成果</h4><p>任务文件及界面操作记录</p>
+      <a class="lesson-link" href="#course-2">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+   </details>
+<details class="outline" id="course-3">
+    <summary><span class="ordinal">03</span><h3>图传与遥测判读</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="lesson">
+      <h4>学习目标</h4><p>区分图像延迟、状态延迟与任务确认延迟。</p>
+      <h4>主要内容</h4><ol><li>画面时间与状态时间</li><li>链路质量变化</li><li>指令回执与状态切换</li></ol>
+      <h4>实践成果</h4><p>三条时间线的异常标注</p>
+      <a class="lesson-link" href="#course-3">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+   </details>
+<details class="outline" id="course-4">
+    <summary><span class="ordinal">04</span><h3>图像取证与缺陷复核</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="lesson">
+      <h4>学习目标</h4><p>依据图像可读性和目标位置筛选有效证据。</p>
+      <h4>主要内容</h4><ol><li>成像清晰度</li><li>同一目标跨帧去重</li><li>异常截图与原始帧关联</li></ol>
+      <h4>实践成果</h4><p>含点位和时间的证据索引</p>
+      <a class="lesson-link" href="#course-4">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+   </details>
+<details class="outline" id="course-5">
+    <summary><span class="ordinal">05</span><h3>巡检报告与工单流转</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="lesson">
+      <h4>学习目标</h4><p>把一次观察转化为后续处理和复查任务。</p>
+      <h4>主要内容</h4><ol><li>记录状态与优先级</li><li>补查安排</li><li>跨架次对照与归档</li></ol>
+      <h4>实践成果</h4><p>可回查原图的巡检工单</p>
+      <a class="lesson-link" href="#course-5">本门课链接 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+   </details>
+ </section><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">综合实践</h2><p>按统一点位表完成一次模拟巡检，生成包含正常项、异常项、待补查项和对应原图的巡检报告。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/brain/"><span>“大脑”——规划与决策模型</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/console/"><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+
+ </aside></div>
+   </article>
+   <section class="more"><h2>相关课题与应用</h2><div><a href="../../research/active-view/"><small>科研方向</small><span>遮挡条件下的巡检视点规划</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/inventory/"><small>行业应用</small><span>高位货架盘点</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/solar/"><small>行业应用</small><span>光伏组件外观巡检</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/roofs/"><small>行业应用</small><span>园区屋面与排水设施巡查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../applications/waterfront/"><small>行业应用</small><span>河道岸线与漂浮物巡查</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div></section>
+   <nav class="paging" aria-label="连续阅读"><a href="../survey/" title="无人机航测与三维建模"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一套</a><a href="../">全部课程体系</a><a href="../flight-control/" title="嵌入式系统与飞行控制">下一套 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+ </main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>

@@ -6,13 +6,15 @@
   <meta name="theme-color" content="#000000">
   <link rel="preload" as="image" href="assets/film/hero.webp?v=3" fetchpriority="high">
   <title>Drone Explorer · AI 四旋翼无人机</title>
-  <meta name="description" content="以七组镜头探索 AI 四旋翼无人机。旋转三维模型，拆解机体，近距离查看深度相机、激光雷达、AI 计算核心和飞控组件。">
+  <meta name="description" content="查看 AI 四旋翼无人机的产品特写和三维拆解，探索 25 个技术专题、10 套高校课程体系、10 个科研方向和 10 个行业应用场景。">
   <meta property="og:title" content="Drone Explorer · AI 四旋翼无人机">
   <meta property="og:description" content="从七段产品特写进入三维拆解，逐层查看包括 AI 计算核心在内的 12 组部件。">
   <meta property="og:image" content="https://stone1282.github.io/drone-explorer/assets/film/hero.webp?v=3">
   <link rel="icon" href="assets/mark.svg?v=3">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="cinema.css?v=3">
+  <link rel="stylesheet" href="navigation.css">
+  <script src="navigation.js" defer></script>
   <script src="assets/explorer.js?v=4" defer></script>
 </head>
 <body>
@@ -20,12 +22,19 @@
     <div id="cinema" data-shot="hero">
       <header class="film-nav">
         <a href="#overview" class="brand"><img src="assets/mark.svg?v=3" width="36" height="36" alt="">Drone Explorer</a>
-        <nav aria-label="主要导航">
+        <nav id="site-nav" aria-label="主要导航">
           <a href="#overview" aria-current="page">产品概览</a>
           <a href="#exploded">3D 拆解</a>
           <a href="#catalog">部件图鉴</a>
           <a href="topics/" class="topics-home">技术专题</a>
+          <a href="courses/">课程体系</a>
+          <a href="research/">科研方向</a>
+          <a href="applications/">行业应用</a>
         </nav>
+        <div class="mobile-choices">
+          <a href="#exploded">3D 拆解</a><a href="topics/">技术专题</a>
+          <button type="button" aria-expanded="false" aria-controls="site-nav" aria-label="网站导航"><span></span></button>
+        </div>
         <div class="actions">
           <button id="film-help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
           <span class="divider"></span>

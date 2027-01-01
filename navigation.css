@@ -1,0 +1,41 @@
+/* Shared navigation on the cinematic home, library and programme pages. */
+.mobile-choices{display:none}
+#site-nav{gap:clamp(19px,2.15vw,40px);left:51%;flex-shrink:0}
+@media(min-width:1021px){
+  .top #site-nav,.film-nav #site-nav{position:absolute;left:51%;right:auto;top:0;transform:translateX(-50%);height:100%;align-items:stretch}
+  .top #site-nav a,.film-nav #site-nav a{display:flex;font-size:14px}
+}
+@media(min-width:1021px) and (max-width:1220px){
+  #site-nav{gap:1.64vw}
+  .film-nav .actions button span{display:none}
+}
+@media(max-width:1020px){
+  .top{position:relative;z-index:5}
+  .top .github,.film-nav .actions{display:none}
+  .mobile-choices{display:flex;align-items:center;gap:clamp(13px,4vw,24px);font-size:13px;color:#d9dce1;white-space:nowrap}
+  .mobile-choices button{position:relative;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffff29;background:#131518;border-radius:50%}
+  .mobile-choices button span,.mobile-choices button span::after{position:relative;display:block;content:"";width:16px;height:1.5px;background:#f7f8fa;top:-3px}
+  .mobile-choices button span::after{position:absolute;top:6px;left:0}
+  .mobile-choices button[aria-expanded=true] span{top:0;transform:rotate(45deg)}
+  .mobile-choices button[aria-expanded=true] span::after{top:0;transform:rotate(-90deg)}
+  #site-nav{display:none;position:absolute;top:calc(100% - 2px);right:0;left:auto;transform:none;z-index:9;gap:0;width:min(300px,90vw);height:auto;max-height:calc(100svh - 77px);overflow-y:auto;overscroll-behavior:contain;background:#111315;border:1px solid #34373b;padding:7px;border-radius:14px;box-shadow:0 22px 65px #000a}
+  #site-nav[data-open]{display:grid}
+  #site-nav a,#site-nav a[aria-current]{display:flex;align-items:center;padding:0 16px;min-height:45px;color:#d1d6dd;font-size:14px;border-radius:9px}
+  #site-nav a[aria-current]{color:#ff8751;background:#ffffff09}
+  #site-nav a:hover{background:#ffffff12;color:white}
+  #site-nav a:after{display:none}
+}
+@media(max-width:370px){
+  .mobile-choices{font-size:12px;gap:11px}
+  .mobile-choices button{width:32px;height:32px}
+  .film-nav .mobile-choices a:first-child{display:none}
+}
+@media print{.mobile-choices,.top .github,#site-nav{display:none!important}}
+
+/* Links from the original technical features to teaching and field work. */
+.path-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:15px 24px;padding:24px 0 30px;border-block:1px solid var(--line);margin-bottom:18px}
+.path-links a{display:flex;gap:14px;align-items:center;line-height:1.65;font-size:15px}
+.path-links small{flex:none;color:#ff8858;letter-spacing:.07em}
+.path-links svg{width:17px;margin-left:auto;color:var(--soft)}
+.path-links a:hover{color:#ffa880}
+@media(max-width:740px){.path-links{grid-template-columns:1fr}.path-links a{font-size:14px}}

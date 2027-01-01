@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <title>厂房仪表巡读 · Drone Explorer</title>
+  <meta name="description" content="面对分布在多处平台和管线上的仪表，按固定观察角度采集表盘，把读数、表号和原始图像整理成可追溯的设备记录。">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../library.css?v=4">
+  <link rel="stylesheet" href="../../navigation.css">
+  <script defer src="../../navigation.js"></script>
+  <script defer src="../../library.js?v=4"></script>
+  <link rel="stylesheet" href="../../programs.css"><script defer src="../../programs.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="35" height="35">Drone Explorer</a>
+  <nav id="site-nav" aria-label="主要导航"><a href="../../">产品概览</a><a href="../../#exploded">3D 拆解</a><a href="../../#catalog">部件图鉴</a><a href="../../topics/">技术专题</a><a href="../../courses/">课程体系</a><a href="../../research/">科研方向</a><a href="../../applications/" aria-current="location">行业应用</a></nav>
+  <div class="mobile-choices"><a href="../../applications/">行业应用</a><button type="button" aria-expanded="false" aria-controls="site-nav" aria-label="网站导航"><span></span></button></div>
+  <a class="github" aria-label="GitHub 仓库" href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.9.6 12.2c0 5 3.3 9.3 7.9 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.2 1.2-3.1-.2-.3-.6-1.5.1-3 0 0 .9-.3 3.1 1.2a11.3 11.3 0 0 1 5.5 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.5.3 2.7.1 3 .8.9 1.2 1.9 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.9 18.3.7 12 .7Z"/></svg></a>
+</div></header>
+<main id="top" class="wrap program">
+   <nav class="crumb" aria-label="当前位置"><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>行业应用</a><span>/</span><a href="../?type=%E5%AE%A4%E5%86%85%E4%BD%9C%E4%B8%9A">室内作业</a><span>/</span><b>02</b></nav>
+   <article>
+    <div class="hero-band">
+      <div class="hero-intro">
+        <p class="eyebrow">制造业设备管理</p>
+        <h1>厂房仪表巡读</h1><p class="summary">面对分布在多处平台和管线上的仪表，按固定观察角度采集表盘，把读数、表号和原始图像整理成可追溯的设备记录。</p>
+        <div class="plan-actions"><a class="primary" href="#outline">查看作业流程 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
+      </div>
+      <figure class="visual vector"><img src="../../assets/diagrams/plant-meters.svg" loading="eager" alt="厂房仪表巡读"></figure>
+    </div>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>现场准备</h2><p>仪表台账、标准表盘样图、读数单位与观察方向。按字高和反光情况选择成像设备，深度信息用于辅助视距一致性检查。</p></section><section class="brief"><h2>作业流程</h2>
+   <ol class="workflow"><li><span class="ordinal">01</span><div><h3>匹配设备编号</h3><p>用设备位置和铭牌共同确定表号，按仪表类型加载对应的刻度或数字区域。</p></div></li><li><span class="ordinal">02</span><div><h3>选择清晰画面</h3><p>比较相邻帧的清晰度、反光和视角，保留读数依据以及对应时刻。</p></div></li><li><span class="ordinal">03</span><div><h3>人工复核变化</h3><p>将候选值与历史记录并列，对读数突变或反光遮挡的样本安排复查。</p></div></li></ol></section>
+   <section class="brief"><h2>试点评价指标</h2><ul class="indicators"><li>表号匹配率</li><li>复核读数偏差</li><li>补拍次数</li></ul></section></div><aside class="links-panel">
+    <section class="deliverable"><h2 class="eyebrow">交付成果</h2><p>按设备编号整理的读数时间线、表盘照片和待复核记录。</p></section>
+    <section class="reading"><h2>相关技术专题</h2><a href="../../topics/depth/"><span>深度摄像头</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/vision/"><span>计算机视觉开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+    <section class="reading"><h2>对应课程体系</h2><a href="../../courses/robotics/">ROS 2 与机器人视觉开发<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
+ </aside></div>
+   </article>
+
+   <nav class="paging" aria-label="连续阅读"><a href="../inventory/" title="高位货架盘点"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部行业应用</a><a href="../solar/" title="光伏组件外观巡检">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+ </main>
+<footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+</body></html>
