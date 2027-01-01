@@ -15,7 +15,7 @@ with sync_playwright() as driver:
         args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     page=browser.new_page(viewport={'width':1440,'height':900},device_scale_factor=1.25,
         reduced_motion='reduce')
-    page.goto(args.url)
+    page.goto(args.url.rstrip('#')+'#exploded')
     page.wait_for_selector('#labels button')
     page.wait_for_timeout(650)
     page.add_style_tag(content='.tools,#axis,#views,.playback{display:none!important}')
@@ -31,7 +31,7 @@ with sync_playwright() as driver:
             [...document.querySelectorAll('#labels button')].map(e=>e.dataset.part)),750));
         }''')
         page.set_viewport_size({'width':860,'height':720})
-        page.add_style_tag(content='#inspector,.bar{display:none!important} #workspace{height:100vh} #stage{width:100%!important;height:100%!important}')
+        page.add_style_tag(content='#overview,#inspector,.bar{display:none!important} #workspace{height:100vh} #stage{width:100%!important;height:100%!important}')
         dest=Path('assets/parts')
         dest.mkdir(exist_ok=True,parents=True)
         for key in ids:

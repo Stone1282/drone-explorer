@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 84" fill-rule="evenodd">
+  <title>EXPLORER</title>
+  <defs>
+    <linearGradient id="metal" x1="0%" y1="2%" x2="3%" y2="100%">
+      <stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#eff2f5"/>
+      <stop offset=".85" stop-color="#bfc3cb"/><stop offset="1" stop-color="#a4a9b0"/>
+    </linearGradient>
+    <path id="e" d="M0 8h67v13H0zm0 27h61v13H16v15h51v13H0z"/>
+    <path id="r" d="M0 8h51q20 0 20 17v9q0 14-15 16L75 76H55L37 51H16v25H0zm16 13v17h33q6 0 6-6v-5q0-6-6-6z"/>
+  </defs>
+  <g fill="url(#metal)" transform="translate(12) skewX(-8)">
+    <use href="#e"/>
+    <path d="M72 8h21l19 22 19-22h20l-29 33 30 35h-21l-20-23-20 23H71l30-35z"/>
+    <path d="M157 8h50q21 0 21 18v10q0 18-21 18h-34v22h-16zm16 13v20h32q7 0 7-6v-8q0-6-7-6z"/>
+    <path d="M236 8h16v55h47v13h-63z"/>
+    <path d="M303 28q0-20 22-20h34q22 0 22 20v28q0 20-22 20h-34q-22 0-22-20zm16 1v26q0 8 9 8h28q9 0 9-8V29q0-8-9-8h-28q-9 0-9 8z"/>
+    <use href="#r" x="392"/>
+    <use href="#e" x="474"/>
+    <use href="#r" x="552"/>
+  </g>
+</svg>

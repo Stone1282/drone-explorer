@@ -1,7 +1,7 @@
 // Anchor points and exploded offsets are in millimetres in the aligned frame.
 export const parts=[
   {
-    id:'lidar', name:'激光雷达', model:'Livox Mid-360', category:'环境感知',
+    id:'lidar', name:'激光雷达', model:'Livox Mid-360', category:'感知与计算',
     side:'left', point:[-13,92,17],
     description:'扫描机身四周，把物体的方向和距离记录成三维点云。上层安装位为雷达留出环视空间，点云可用于定位、建图和避障。',
     facts:[['水平视场','360°'],['垂直视场','59°'],['安装位置','机身顶部']],
@@ -14,18 +14,18 @@ export const parts=[
     facts:[['板厚','3 mm'],['支柱','4 根 × 40 mm'],['主要连接件','雷达、相机支架']]
   },
   {
-    id:'camera', name:'深度相机', model:'RealSense D435i', category:'环境感知',
+    id:'camera', name:'深度相机', model:'RealSense D435i', category:'感知与计算',
     side:'left', point:[-25,37,97],
     description:'左右红外相机从不同位置观察同一目标，通过视差估计距离。彩色画面和惯性数据可帮助机载设备识别前方目标、判断自身运动。',
     facts:[['采集内容','深度、彩色图像'],['惯性测量','内置 IMU'],['安装位置','机头前方']],
     link:'https://www.realsenseai.com/depth-camera-d435i/'
   },
   {
-    id:'payload', name:'机载设备位', model:'预留安装空间', category:'机体结构',
+    id:'payload', name:'AI 计算核心', model:'机载智能计算', category:'感知与计算',
     side:'right', point:[42,21,28],
-    description:'主机架与上层安装板之间的预留空间，可用于布置机载计算或其他任务设备。装配文件给出了外形包络，未指定内部设备的型号。',
-    facts:[['占位宽度','100.4 mm'],['占位长度','105.68 mm'],['占位高度','10 mm']],
-    note:'模型保留原占位外形，表面细节为示意。'
+    description:'AI 计算核心位于主机架与上层安装板之间，设计用于处理深度相机图像和激光雷达点云，为目标识别、环境建图和定位提供算力。飞行控制器负责姿态控制与电机指令。',
+    facts:[['安装位置','机架中层'],['输入数据','图像、深度、点云'],['安装空间','100.4 × 105.68 × 10 mm']],
+    note:'尺寸取自装配模型的预留空间。散热片和铭牌为示意，具体芯片与算力规格待定。'
   },
   {
     id:'frame', name:'一体式机架', model:'5 mm 主承力板', category:'机体结构',

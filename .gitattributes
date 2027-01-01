@@ -6,5 +6,6 @@
 *.bin binary
 *.png binary
 *.webp binary
+*.mp4 binary
 assets/explorer.js linguist-generated=true -diff
 assets/explorer.js.LEGAL.txt linguist-generated=true

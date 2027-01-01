@@ -46,7 +46,7 @@ function rotor(spin) {
   return g;
 }
 
-export function createAircraft(scene,geos) {
+export function createAircraft(scene,geos,{markCore=true}={}) {
   const all=[];
   function unit(key,delta,at=[0,0,0]) {
     const g=group(scene,...at);
@@ -86,10 +86,16 @@ export function createAircraft(scene,geos) {
   batch(optics);
   const payload=unit('payload',[16,39,-9]);
   entries(payload,[[90,M.alloy]]);
-  // Draw a neutral cover over the unnamed payload envelope.
+  // The heat spreader and marking show the module's role, not a specific processor.
   box(payload,M.charcoal,0,20.53,0,94,.28,99,.14);
   for(let i=-9;i<=9;i++)box(payload,M.alloy,i*4.6,20.95,0,1.26,.87,88,.2);
   for(const a of signs)for(const b of signs)screw(payload,a*44.3,20.63,b*46.5,2.4);
+  if(markCore){
+    box(payload,M.black,-4,21.97,-5,56,1.2,22,.56);
+    box(payload,M.orange,-28,22.59,-5,1.2,.18,14,.07);
+    ink(payload,'AI CORE',-1,22.62,-7.7,38,9.6,'#d1d9e1');
+    ink(payload,'ONBOARD   COMPUTE',-1,22.63,-.76,38,3.4,'#9ca7b8');
+  }
   batch(payload);
   const frame=unit('frame',[0,0,0]);
   entries(frame,[[1,M.carbon]]);

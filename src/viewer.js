@@ -43,13 +43,13 @@ export class Viewer {
     const pmrem=new T.PMREMGenerator(this.gl);
     const room=new RoomEnvironment();
     this.scene.environment=pmrem.fromScene(room,.035).texture;
-    this.scene.environmentIntensity=.68;
+    this.scene.environmentIntensity=.78;
     this.gl.shadowMap.enabled=true;
     this.gl.shadowMap.type=T.PCFSoftShadowMap;
     this.gl.shadowMap.autoUpdate=false;
     room.dispose();pmrem.dispose();
     this.scene.add(new T.HemisphereLight(0xffffff,0xbac2d1,.75));
-    for (const [x,y,z,u,c] of [[-360,600,400,2.12,0xfff9f2],[260,220,-450,1.75,0xe6edff],[330,90,200,.45,0xffffff]]) {
+    for (const [x,y,z,u,c] of [[-360,600,400,2.12,0xfff9f2],[260,220,-450,1.75,0xe6edff],[330,90,200,.48,0xffffff],[380,160,-200,1.32,0xadcfff]]) {
       const light=new T.DirectionalLight(c,u);light.position.set(x,y,z);this.scene.add(light);
       if(x<0){
         light.castShadow=true;
@@ -364,7 +364,7 @@ export class Viewer {
     };
     this.el.oncontextmenu=e=>e.preventDefault();
     this.el.onpointerdown=e=>{
-      if(!this.units)return;
+      if(!this.units||!byId('teardown').classList.contains('in-view'))return;
       this.actions.stopOrbit();
       this.el.setPointerCapture(e.pointerId);
       active.set(e.pointerId,[e.clientX,e.clientY]);
@@ -407,6 +407,7 @@ export class Viewer {
     this.el.onpointerup=this.el.onpointercancel=release;
     this.el.onpointerleave=()=>{this.hoverEvent=null;this.select(null)};
     this.el.addEventListener('wheel',e=>{
+      if(!byId('teardown').classList.contains('in-view'))return;
       e.preventDefault();
       this.changeZoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?20:1),-160,160)*.0014));
     },{passive:false});

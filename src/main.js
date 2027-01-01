@@ -1,11 +1,12 @@
 import {Viewer} from './viewer.js';
+import {setupCinema} from './cinema.js';
 import {parts, findPart} from './parts.js';
 import {icon, setupIcons} from './icons.js';
 const $=id=>document.getElementById(id);
 const $$=s=>[...document.querySelectorAll(s)];
 const press=(btn,value)=>btn.setAttribute('aria-pressed',String(value));
 const attr=(btn,title)=>{btn.setAttribute('aria-label',title);btn.title=title};
-let viewer,ready=false,fallback=false,focused=null,category='全部',view='exploded',progress=100;
+let cinema,starting=false,viewer,ready=false,fallback=false,focused=null,category='全部',view='exploded',progress=100;
 let animation=0, direction=-1,returnTo='exploded',fromList=false;
 setupIcons();
 
@@ -16,8 +17,18 @@ $('guide').onclick=e=>{if(e.target===$('guide')) {
   const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close();
 }};
 function navigate(id){
-  if(location.hash==='#'+id)route();
-  else location.hash=id;
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  visit();
+}
+function visit(first=false) {
+  const home=!location.hash||location.hash==='#overview';
+  if(home){
+    stopPlay();stopOrbit();cinema.showOverview();
+    if(view!=='exploded'&& (ready||fallback))route(true);
+    return;
+  }
+  cinema.showViewer();
+  route(first);
 }
 function stopOrbit(){
   if(viewer)viewer.auto=false;
@@ -105,8 +116,11 @@ $('fullscreen').onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen();
   else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
   else document.body.classList.toggle('immersive');
+  cinema.showViewer();
 };
-document.addEventListener('fullscreenchange',()=>{
+document.addEventListener('fullscreenchange',event=>{
+  if(event.target!==document.documentElement)return;
+  if(!document.fullscreenElement)cinema.showViewer();
   const btn=$('fullscreen');btn.innerHTML=icon(document.fullscreenElement?'exit':'full');
   btn.dataset.tip=document.fullscreenElement?'退出全屏':'全屏';btn.setAttribute('aria-label',btn.dataset.tip);
 });
@@ -123,7 +137,7 @@ function renderCatalog() {
   document.querySelector('.filters').innerHTML=filters.map(v=>'<button aria-pressed="'+(v===category)+'">'+v+'</button>').join('');
   $$('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;renderCatalog()});
   document.querySelector('.cards').innerHTML=list.map(p=>
-    '<button class="card" data-id="'+p.id+'"><span class="card-id">'+p.number+'</span><img src="assets/parts/'+p.id+'.webp" alt=""><div class="row"><div><h3>'+p.name+'</h3><small>'+p.model+'</small></div>'+icon('arrow')+'</div></button>'
+    '<button class="card" data-id="'+p.id+'"><span class="card-id">'+p.number+'</span><img src="assets/parts/'+p.id+'.webp?v=2" alt=""><div class="row"><div><h3>'+p.name+'</h3><small>'+p.model+'</small></div>'+icon('arrow')+'</div></button>'
   ).join('');
   $$('.card').forEach(b=>b.onclick=()=>navigate(b.dataset.id));
 }
@@ -177,13 +191,14 @@ function route(first=false){
       else transition(mode==='exploded'?100:0);
     }
   }else if(fallback){
-    $('still').src=part?'assets/parts/'+part.id+'.webp':(mode==='assembled'?'assets/assembled.png':'assets/exploded.png');
+    $('still').src=(part?'assets/parts/'+part.id+'.webp':(mode==='assembled'?'assets/assembled.png':'assets/exploded.png'))+'?v=2';
   }
   restore=false;
 }
-window.addEventListener('hashchange',()=>route());
+history.scrollRestoration='manual';
+window.addEventListener('hashchange',()=>visit());
 document.addEventListener('keydown',e=>{
-  if($('guide').open||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(!$('teardown').classList.contains('in-view')||$('reel').open||$('guide').open||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Escape') {
     if(!$('views-list').hidden)toggleViews(false);
     else if(focused||view==='catalog')back();
@@ -202,6 +217,8 @@ function showStill() {
   $('loader').hidden=true;route(true);
 }
 async function init() {
+  if(starting)return;
+  starting=true;
   try {
     viewer=new Viewer({angle:changeAngle,open:navigate,stopOrbit});
     await viewer.load();
@@ -210,4 +227,9 @@ async function init() {
     viewer.gl.domElement.addEventListener('webglcontextlost',showStill,{once:true});
   } catch(err){console.error(err);showStill()}
 }
-init();
+cinema=setupCinema({
+  open:navigate,
+  onApproach:init,
+  stopViewer:()=>{stopPlay();stopOrbit()}
+});
+if(location.hash&&location.hash!=='#overview')visit(true);
