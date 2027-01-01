@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>地下转角的图传与遥测调度 · Drone Explorer</title>
-  <meta name="description" content="地下通道转弯时，视频和遥测可能指向两个不同的时刻。研究带宽分配如何影响目标框与实际阀门的对应关系。">
+  <title>图传与遥测共享链路的调度 · Drone Explorer</title>
+  <meta name="description" content="视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
@@ -26,14 +26,14 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">Research</p>
-        <h1>地下转角的图传与遥测调度</h1><p class="summary">地下通道转弯时，视频和遥测可能指向两个不同的时刻。研究带宽分配如何影响目标框与实际阀门的对应关系。</p>
-        <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/lidar/">Mid-360 激光雷达</a></div>
+        <h1>图传与遥测共享链路的调度</h1><p class="summary">视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？</p>
+        <div class="equipment"><a href="../../topics/depth/">彩色图像</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a></div>
         <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/datalink.svg" loading="eager" alt="地下转角的图传与遥测调度"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/datalink.svg" loading="eager" alt="图传与遥测共享链路的调度"></figure>
     </div>
     <section class="case-lab" id="replay" data-reference="kit">
-  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>地下转角的图传延迟</h2></div>
+  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>共享带宽下的双流传输</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="lab-columns">
@@ -45,24 +45,20 @@
       </div>
       <small>教学预演 · 合成数据</small>
     </div>
-    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="地下转角的图传延迟 · 合成数据回放" data-x="412" data-y="149" data-layout="bend">
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="共享带宽下的双流传输 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="streams">
     <defs>
       <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
       <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="640" height="300" fill="url(#field-grid)"/>
-    <g class="scene-geometry"><rect class="surface" x="18" y="14" width="251" height="153" rx="3"/><rect class="surface" x="399" y="132" width="225" height="156" rx="3"/><rect class="surface" x="18" y="285" width="603" height="9" rx="3"/><rect class="surface" x="18" y="5" width="602" height="9" rx="3"/><rect class="surface" x="236" y="138" width="24" height="27" rx="3"/><rect class="detail" x="240" y="143" width="16" height="17" rx="3"/><rect class="surface" x="399" y="131" width="24" height="27" rx="3"/><rect class="detail" x="403" y="136" width="16" height="17" rx="3"/><circle class="detail" cx="121" cy="229" r="29"/><circle class="detail" cx="534" cy="67" r="29"/></g>
-    <path d="M54 232 H267 Q334 232 334 175 V128 Q334 69 391 69 H588" class="reference-path"/>
-    <path d="M54 232 H267 Q334 232 334 175 V128 Q334 69 391 69 H588" class="played-path" pathLength="100"/>
-    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
-    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
-    <path class="rays"/><path class="hits"/>
-    <path class="match"/><g class="selection" transform="translate(412 149)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
-    <g class="cursor"><g class="symbol">
-    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
-    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+    <g class="scene-geometry"><path class="detail" d="M44 52H596"/><path class="detail" d="M44 112H596"/><path class="detail" d="M44 172H596"/><path class="detail" d="M44 232H596"/><g class="instrument"><text x="44" y="34">视频帧龄</text><circle cx="328" cy="29" r="4" fill="#89dbfa"/><text x="340" y="34">共用队列</text><circle cx="463" cy="29" r="4" fill="#ff9763"/><text x="475" y="34">时效调度</text><path d="M44.0 130.8 47.5 130.8 50.9 130.8 54.4 130.8 57.8 130.8 61.3 130.8 64.7 130.8 68.2 130.8 71.6 130.8 75.0 130.8 78.5 130.8 82.0 130.8 85.4 130.8 88.8 130.8 92.3 130.8 95.8 130.8 99.2 130.8 102.7 130.8 106.1 130.8 109.5 130.8 113.0 130.8 116.5 130.8 119.9 130.8 123.3 130.8 126.8 130.7 130.3 130.7 133.7 130.7 137.2 130.7 140.6 130.7 144.1 130.6 147.5 130.6 150.9 130.6 154.4 130.5 157.8 130.5 161.3 130.4 164.8 130.3 168.2 130.2 171.7 130.1 175.1 130.0 178.6 129.9 182.0 129.7 185.4 129.5 188.9 129.3 192.3 129.0 195.8 128.7 199.3 128.4 202.7 128.0 206.2 127.6 209.6 127.1 213.1 126.5 216.5 125.9 219.9 125.2 223.4 124.5 226.8 123.6 230.3 122.7 233.8 121.7 237.2 120.6 240.7 119.4 244.1 118.1 247.6 116.7 251.0 115.1 254.4 113.5 257.9 111.8 261.4 110.0 264.8 108.0 268.3 106.0 271.7 103.8 275.1 101.6 278.6 99.3 282.1 96.9 285.5 94.5 288.9 92.0 292.4 89.5 295.9 86.9 299.3 84.3 302.8 81.8 306.2 79.2 309.6 76.8 313.1 74.3 316.6 72.0 320.0 69.7 323.4 67.6 326.9 65.6 330.4 63.7 333.8 62.1 337.3 60.6 340.7 59.3 344.1 58.2 347.6 57.3 351.1 56.7 354.5 56.3 357.9 56.1 361.4 56.2 364.9 56.5 368.3 57.0 371.8 57.8 375.2 58.8 378.6 60.0 382.1 61.4 385.6 63.1 389.0 64.8 392.4 66.8 395.9 68.9 399.4 71.1 402.8 73.4 406.3 75.8 409.7 78.2 413.1 80.8 416.6 83.3 420.1 85.9 423.5 88.4 426.9 91.0 430.4 93.5 433.9 96.0 437.3 98.4 440.8 100.7 444.2 103.0 447.6 105.1 451.1 107.2 454.6 109.2 458.0 111.1 461.4 112.8 464.9 114.5 468.4 116.1 471.8 117.5 475.3 118.9 478.7 120.1 482.1 121.3 485.6 122.3 489.1 123.3 492.5 124.1 495.9 124.9 499.4 125.6 502.9 126.3 506.3 126.9 509.8 127.4 513.2 127.8 516.6 128.2 520.1 128.6 523.5 128.9 527.0 129.2 530.5 129.4 533.9 129.6 537.4 129.8 540.8 129.9 544.3 130.1 547.7 130.2 551.1 130.3 554.6 130.4 558.0 130.4 561.5 130.5 565.0 130.6 568.4 130.6 571.9 130.6 575.3 130.7 578.8 130.7 582.2 130.7 585.6 130.7 589.1 130.7 592.5 130.8 596.0 130.8 " stroke="#89dbfa" fill="none" stroke-width="2.5"/><path d="M44.0 130.8 47.5 130.8 50.9 130.8 54.4 130.8 57.8 130.8 61.3 130.8 64.7 130.8 68.2 130.8 71.6 130.8 75.0 130.8 78.5 130.8 82.0 130.8 85.4 130.8 88.8 130.8 92.3 130.8 95.8 130.8 99.2 130.8 102.7 130.8 106.1 130.8 109.5 130.8 113.0 130.8 116.5 130.8 119.9 130.8 123.3 130.8 126.8 130.8 130.3 130.8 133.7 130.8 137.2 130.8 140.6 130.8 144.1 130.8 147.5 130.8 150.9 130.7 154.4 130.7 157.8 130.7 161.3 130.7 164.8 130.6 168.2 130.6 171.7 130.6 175.1 130.5 178.6 130.4 182.0 130.3 185.4 130.2 188.9 130.1 192.3 129.9 195.8 129.8 199.3 129.5 202.7 129.3 206.2 129.0 209.6 128.6 213.1 128.2 216.5 127.8 219.9 127.2 223.4 126.6 226.8 125.9 230.3 125.2 233.8 124.3 237.2 123.4 240.7 122.3 244.1 121.2 247.6 119.9 251.0 118.6 254.4 117.1 257.9 115.6 261.4 114.0 264.8 112.3 268.3 110.5 271.7 108.6 275.1 106.7 278.6 104.8 282.1 102.9 285.5 100.9 288.9 99.0 292.4 97.1 295.9 95.3 299.3 93.5 302.8 91.9 306.2 90.4 309.6 89.0 313.1 87.9 316.6 86.8 320.0 86.0 323.4 85.4 326.9 85.1 330.4 84.9 333.8 85.0 337.3 85.3 340.7 85.8 344.1 86.5 347.6 87.4 351.1 88.5 354.5 89.8 357.9 91.3 361.4 92.9 364.9 94.6 368.3 96.4 371.8 98.2 375.2 100.1 378.6 102.1 382.1 104.0 385.6 106.0 389.0 107.9 392.4 109.8 395.9 111.6 399.4 113.3 402.8 115.0 406.3 116.5 409.7 118.0 413.1 119.4 416.6 120.7 420.1 121.9 423.5 123.0 426.9 123.9 430.4 124.8 433.9 125.6 437.3 126.4 440.8 127.0 444.2 127.5 447.6 128.0 451.1 128.5 454.6 128.8 458.0 129.2 461.4 129.4 464.9 129.7 468.4 129.9 471.8 130.0 475.3 130.2 478.7 130.3 482.1 130.4 485.6 130.5 489.1 130.5 492.5 130.6 495.9 130.6 499.4 130.7 502.9 130.7 506.3 130.7 509.8 130.7 513.2 130.8 516.6 130.8 520.1 130.8 523.5 130.8 527.0 130.8 530.5 130.8 533.9 130.8 537.4 130.8 540.8 130.8 544.3 130.8 547.7 130.8 551.1 130.8 554.6 130.8 558.0 130.8 561.5 130.8 565.0 130.8 568.4 130.8 571.9 130.8 575.3 130.8 578.8 130.8 582.2 130.8 585.6 130.8 589.1 130.8 592.5 130.8 596.0 130.8 " stroke="#ff9763" fill="none" stroke-width="2.5"/></g>
+    <text x="44" y="172">遥测帧龄</text><path class="current-trace" d="M44.0 238.7 47.5 237.8 50.9 237.0 54.4 236.5 57.8 236.4 61.3 236.7 64.7 237.4 68.2 238.3 71.6 239.2 75.0 240.1 78.5 240.7 82.0 241.0 85.4 240.9 88.8 240.5 92.3 239.7 95.8 238.7 99.2 237.8 102.7 237.0 106.1 236.5 109.5 236.4 113.0 236.7 116.5 237.4 119.9 238.2 123.3 239.2 126.8 240.1 130.3 240.7 133.7 241.0 137.2 240.9 140.6 240.4 144.1 239.6 147.5 238.7 150.9 237.7 154.4 236.9 157.8 236.4 161.3 236.2 164.8 236.5 168.2 237.0 171.7 237.9 175.1 238.7 178.6 239.5 182.0 240.0 185.4 240.2 188.9 239.9 192.3 239.3 195.8 238.3 199.3 237.1 202.7 235.9 206.2 234.8 209.6 234.0 213.1 233.5 216.5 233.3 219.9 233.5 223.4 233.8 226.8 234.2 230.3 234.5 233.8 234.4 237.2 234.0 240.7 233.1 244.1 231.8 247.6 230.2 251.0 228.3 254.4 226.5 257.9 224.7 261.4 223.2 264.8 222.1 268.3 221.4 271.7 221.0 275.1 220.9 278.6 220.9 282.1 220.9 285.5 220.6 288.9 220.1 292.4 219.3 295.9 218.1 299.3 216.8 302.8 215.3 306.2 214.0 309.6 212.9 313.1 212.2 316.6 212.0 320.0 212.3 323.4 213.1 326.9 214.3 330.4 215.6 333.8 216.9 337.3 218.1 340.7 219.1 344.1 219.7 347.6 220.1 351.1 220.1 354.5 220.1 357.9 220.1 361.4 220.3 364.9 220.8 368.3 221.7 371.8 223.0 375.2 224.6 378.6 226.5 382.1 228.4 385.6 230.2 389.0 231.7 392.4 232.9 395.9 233.6 399.4 233.9 402.8 233.8 406.3 233.5 409.7 233.2 413.1 233.0 416.6 233.0 420.1 233.3 423.5 234.0 426.9 235.0 430.4 236.2 433.9 237.4 437.3 238.6 440.8 239.5 444.2 240.0 447.6 240.0 451.1 239.7 454.6 239.1 458.0 238.3 461.4 237.4 464.9 236.7 468.4 236.3 471.8 236.2 475.3 236.5 478.7 237.2 482.1 238.1 485.6 239.1 489.1 240.0 492.5 240.7 495.9 241.0 499.4 240.9 502.9 240.5 506.3 239.7 509.8 238.8 513.2 237.8 516.6 237.0 520.1 236.5 523.5 236.4 527.0 236.7 530.5 237.3 533.9 238.2 537.4 239.2 540.8 240.1 544.3 240.7 547.7 241.0 551.1 240.9 554.6 240.5 558.0 239.7 561.5 238.8 565.0 237.8 568.4 237.1 571.9 236.6 575.3 236.4 578.8 236.7 582.2 237.3 585.6 238.2 589.1 239.2 592.5 240.1 596.0 240.7 "/></g>
+    <path d="M44 263H596" class="reference-path"/>
+    <path d="M44 263H596" class="played-path" pathLength="100"/>
+
+    <g class="cursor"><path class="needle" d="M0 -218V6"/></g>
   </svg>
-    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>位姿记录</span></div>
+    <div class="legend"><span>采样进度</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">视频帧龄</button><span class="stock-key" hidden>遥测帧龄</span></div>
     <div class="runbar">
       <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
       <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
@@ -70,21 +66,21 @@
       <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
     </div>
     <div class="readout" aria-live="polite">
-     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
-     <div data-stage="event"><b>关键帧</b><p>视频比姿态晚到，屏幕上的目标位置与新一帧姿态错开。</p></div>
-     <div data-stage="end" hidden><b>预期输出</b><p>给出画面时间差与标记位移的逐帧对照。</p></div>
-     <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留航迹与位置示意。图中的场地轮廓来自预设场景，切回 Explorer 查看机上观测层。</p></div>
+     <div data-stage="start" hidden><b>起点</b><p>沿同一时间轴回放。点击图例单独查看各组信号，再用关键帧对照。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>可用带宽短时下降，视频帧在队列里等待的时间增加。对照地面端显示的画面和遥测各自有多旧。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>给出画面可用率、遥测新鲜度和跨流时间差随带宽变化的对照。</p></div>
+     <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留遥测帧龄作为时间参照。切回 Explorer，比较同一时刻的两条视频帧龄曲线。</p></div>
     </div>
    </div>
    <div class="roles">
-    <section><h3>传感器如何配合</h3><p>彩色画面和双目深度确定阀门位置，雷达与 IMU 提供相机运动，链路日志记录发送和接收时间。</p></section>
-    <section><h3>机载高算力平台做什么</h3><p>机载平台在编码前完成目标关联，分别缓存带位置的事件与视频。回放时对照端侧事件时间和地面显示时间。</p></section>
-    <section><h3>用模拟器复盘</h3><p>拖动到转角前后，同一阀门相对机头的方向改变了多少？ 选「关键帧」，开关「测距采样」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
+    <section><h3>传感器如何配合</h3><p>相机和 IMU 分别保留图像与姿态的采样时刻，深度数据用于检查目标标记位置，链路日志记录消息到达和显示时刻。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台分别为视频和遥测设置发送队列。用同一输入比较不同带宽分配方式下的画面可读性、消息时效和叠加偏移。</p></section>
+    <section><h3>用模拟器复盘</h3><p>带宽恢复以后，视频与遥测谁先恢复到原有时效？ 选「关键帧」，开关「视频帧龄」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
    </div>
   </div>
   <div class="comparison">
-    <div><h3>Holybro X500 V2 基础套件</h3><p>SiK 遥测链路能回传状态。基础套件缺少带深度的图像流及端侧检测结果，无法直接测量链路延迟导致的三维目标标记漂移。</p></div>
-    <div><h3>Explorer · 方案目标</h3><p>给出画面时间差与标记位移的逐帧对照。</p></div>
+    <div><h3>Holybro X500 V2 基础套件</h3><p>基础套件的 SiK 电台可回传遥测。缺少同步视频编码与共享带宽调度模块，无法单靠这一路遥测评估画面和叠加状态的时间差。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>给出画面可用率、遥测新鲜度和跨流时间差随带宽变化的对照。</p></div>
   </div>
   <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
    <p>选取搭载 PX4 的 Pixhawk 6C、M10 卫星定位模块和 SiK 遥测电台。对照范围为套件清单内的设备，伴随计算机和环境感知载荷属于扩展配置。</p>
@@ -92,7 +88,7 @@
    <div><a href="https://holybro.com/products/px4-development-kit-x500-v2" target="_blank" rel="noopener">Holybro 套件清单 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/companion_computer/" target="_blank" rel="noopener">PX4 伴随计算机 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/ros/external_position_estimation" target="_blank" rel="noopener">PX4 视觉定位 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener">PX4 仿真 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
   </details>
  </section>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>在网络仿真中比较共用队列、遥测优先队列和按数据时效分配带宽的方案。</p></section><section class="brief"><h2>实验设计</h2><p>固定视频内容、编码参数和遥测消息频率，回放同一段地下转角的带宽变化记录。记录每帧图像对应的采集时间和叠加状态的采样时间，在同一目标上检查标注偏移。</p></section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>在网络仿真中比较共用队列、遥测优先队列和按数据时效分配带宽的方案。</p></section><section class="brief"><h2>实验设计</h2><p>固定视频内容、编码参数和遥测消息频率，回放相同的带宽变化记录。记录每帧图像对应的采集时间和叠加状态的采样时间，在同一目标上检查标注偏移。</p></section>
   <section class="brief"><h2>评价指标</h2><dl><div><dt>遥测新鲜度</dt><dd>地面显示时刻减去最近有效状态的采样时刻。</dd></div><div><dt>画面可用率</dt><dd>能辨认指定标记的帧数占目标可见帧数的比例。</dd></div><div><dt>跨流时间差</dt><dd>统计画面与叠加状态的时间偏差分布。</dd></div></dl></section></div><aside class="links-panel">
     <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>可复用的链路仿真场景、接收端记录和不同调度方式的效果对照。</p></section>
     <section class="reading"><h2>相关技术专题</h2><a href="../../topics/datalink/"><span>自研图传与数据链系统</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/console/"><span>自研多平台遥控与上位机</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/ros/"><span>ROS 开发</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
@@ -100,7 +96,7 @@
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../battery-forecast/" title="跨电池的任务剩余能量预测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../sim-transfer/" title="低梁通道的数字孪生与策略迁移">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../battery-forecast/" title="跨电池的任务剩余能量预测"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../sim-transfer/" title="数字孪生校正与策略迁移">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

@@ -13,8 +13,8 @@ import {icon} from '../src/icons.js';
 const catalogs=[
   {id:'courses',name:'课程体系',heading:'高校课程体系',english:'Higher education',art:'indoor',unit:'套',data:courses,
     intro:'10 套体系，50 门课程。在浏览器里重放窄门、泵房与连廊场景，观察机载 AI 如何融合雷达、双目和惯性数据。'},
-  {id:'research',name:'科研方向',heading:'科研方向',english:'Research',art:'foc',unit:'项',data:research,
-    intro:'10 个课题，8 个聚焦狭小空间。用同步回放区分传感偏差、机载推理时延和控制误差，设计可重复的对照实验。'},
+  {id:'research',name:'科研方向',heading:'科研方向',english:'Research',art:'foc',sample:'inference-scheduling',unit:'项',data:research,
+    intro:'7 个通用课题涵盖计算、控制、感知与仿真。3 个狭小空间课题研究遮挡补拍、连续定位和近壁推力。'},
   {id:'applications',name:'行业应用',heading:'行业应用',english:'Industry applications',art:'inventory',unit:'项',data:applications,
     intro:'10 个行业试点，8 个聚焦狭小空间。看雷达、深度相机与机载 AI 如何把货架、箱梁和暗渠里的观察变成可复查的记录。'}
 ];
@@ -39,15 +39,15 @@ for(const a of applications){
 }
 for(const s of catalogs) {
   if(s.data.length!==10||new Set(s.data.map(t=>t.id)).size!==10)throw Error('Check '+s.id);
-  if(s.data.filter(t=>missions[t.id]?.tight).length<8)throw Error('Check confined space coverage: '+s.id);
   for(const [i,t] of s.data.entries()){
     t.no=num(i);
     const profile=missions[t.id];
     if(!profile||!references[profile.ref])throw Error('Missing comparison: '+t.id);
-    t.mission=profile;
+    const general=s.id==='research'&&!profile.tight;
+    t.mission={...profile,kind:profile.tight?'狭小空间':general?'通用课题':'拓展场景'};
     t.originalLead=t.lead;
     if(!profile.inputs.every(k=>tech.has(sensors[k][1])))throw Error('Unknown sensor reference: '+t.id);
-    t.lead=profile.lead;
+    if(s.id!=='research')t.lead=profile.lead;
     if(t.units&&labs[t.id]?.length!==t.units.length)throw Error('Check class exercises: '+t.id);
     if(!t.refs.every(k=>tech.has(k)))throw Error('Unknown topic '+t.id);
     t.category??=tech.get(t.refs[0]).group.name;
@@ -74,7 +74,7 @@ function filters(s){
 function tile(s,t,i) {
   const href='./'+t.id+'/';
   const m=t.mission;
-  const match=[m.tight?'狭小空间':'拓展场景',m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),...(t.units||[]).map(u=>u.name)].join(' ');
+  const match=[m.kind,m.place,m.sense,m.edge,m.gap,references[m.ref].label,...m.inputs.map(k=>sensors[k][0]),references[m.ref].short,'模拟器 机载高算力',t.title,t.category,t.subject,t.operator,t.lead,...t.refs.map(k=>tech.get(k).title),...(t.units||[]).map(u=>u.name)].join(' ');
   const more=t.units?`<ul class="subject-list">${t.units.map((u,j)=>`<li><a href="${href}#course-${j+1}">${u.name}</a></li>`).join('')}</ul>`:`<p>${t.lead}</p>`;
   return `<article class="entry" data-tight="${m.tight}" data-category="${esc(t.category)}" data-search="${esc(match)}">
     <a class="art-link" href="${href}" aria-label="${t.title}" tabindex="-1">${artwork(t.id==='integration'?'assembly':t.art,'','../',false,i)}</a>
@@ -90,10 +90,11 @@ function tile(s,t,i) {
   </article>`;
 }
 function indexPage(s){
+ const sample=s.sample?s.data.find(t=>t.id===s.sample):s.data[0];
  return `<main id="top" class="wrap program-index ${s.id}">
    <div class="hero-band">
     <div class="hero-intro"><p class="eyebrow">${s.english}</p><h1>${s.heading}</h1><p class="summary">${s.intro}</p>
-      <a class="sample-link" href="./${s.data[0].id}/#replay">${icon('play')} 体验${s.data[0].mission.place}预演 ${forward}</a></div>
+      <a class="sample-link" href="./${sample.id}/#replay">${icon('play')} 体验${sample.mission.place}预演 ${forward}</a></div>
     ${artwork(s.art,s.heading,'../',true)}
    </div>
    ${filters(s)}

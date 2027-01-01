@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
   <title>科研方向 · Drone Explorer</title>
-  <meta name="description" content="10 个课题，8 个聚焦狭小空间。用同步回放区分传感偏差、机载推理时延和控制误差，设计可重复的对照实验。">
+  <meta name="description" content="7 个通用课题涵盖计算、控制、感知与仿真。3 个狭小空间课题研究遮挡补拍、连续定位和近壁推力。">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../library.css?v=5">
   <link rel="stylesheet" href="../navigation.css">
@@ -22,8 +22,8 @@
 </div></header>
 <main id="top" class="wrap program-index research">
    <div class="hero-band">
-    <div class="hero-intro"><p class="eyebrow">Research</p><h1>科研方向</h1><p class="summary">10 个课题，8 个聚焦狭小空间。用同步回放区分传感偏差、机载推理时延和控制误差，设计可重复的对照实验。</p>
-      <a class="sample-link" href="./active-view/#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 体验窄巷货架的遮挡货格预演 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+    <div class="hero-intro"><p class="eyebrow">Research</p><h1>科研方向</h1><p class="summary">7 个通用课题涵盖计算、控制、感知与仿真。3 个狭小空间课题研究遮挡补拍、连续定位和近壁推力。</p>
+      <a class="sample-link" href="./inference-scheduling/#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 体验图像与点云并发调度预演 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
     <figure class="visual photo"><img src="../assets/film/thrust.webp" loading="eager" alt="科研方向"><video data-tour muted loop playsinline preload="none" poster="../assets/film/thrust.webp" data-source="../assets/film/thrust.mp4" aria-label="科研方向"></video><button class="motion-control" type="button" aria-label="播放特写"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg></span><span hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></span></button></figure>
    </div>
    <div class="catalog-tools">
@@ -33,127 +33,127 @@
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索科研方向" placeholder="搜索科研方向" autocomplete="off"></label>
  </div>
    <div class="space-picker">
-   <button type="button" aria-pressed="false" id="narrow-only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg> 只看狭小空间 <b>8</b></button>
+   <button type="button" aria-pressed="false" id="narrow-only"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg> 只看狭小空间 <b>3</b></button>
    <span>打开案例，切换两套配置，拖动进度条复盘同一段任务。</span>
  </div>
    <div class="quantity"><output aria-live="polite" data-unit="项">共 10 项</output><i></i></div>
-   <div class="entries"><article class="entry" data-tight="true" data-category="自主飞行智能模型" data-search="狭小空间 窄巷货架的遮挡货格 激光点云给出货架深度，双目标出前后遮挡，彩色与侧向画面判断标签是否可读。 机上维护已观察货格和未知区域，给候选视角计算新增可读面积，再结合路径长度排序。 单目航拍可以拍摄现有视角。缺少前向深度和实时货架占据图，原厂配置无法直接预测移到相邻位置后会露出哪些后排标签。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 彩色图像 D435i 双目深度 环视相机（选配） Mini 4K 模拟器 机载高算力 货架窄巷的遮挡与补拍视点规划 自主飞行智能模型   箱体挡住后排标签时，哪一个补拍位置能以更短的移动距离获取新证据？比较固定路线与机上实时选点。 “大脑”——规划与决策模型 “小脑”——感知与控制模型 深度摄像头">
+   <div class="entries"><article class="entry" data-tight="true" data-category="自主飞行智能模型" data-search="狭小空间 窄巷货架的遮挡货格 激光点云给出货架深度，双目标出前后遮挡，彩色与侧向画面判断标签是否可读。 机上维护已观察货格和未知区域，给候选视角计算新增可读面积，再结合路径长度排序。 单目航拍可以拍摄现有视角。缺少前向深度和实时货架占据图，原厂配置无法直接预测移到相邻位置后会露出哪些后排标签。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 彩色图像 D435i 双目深度 环视相机（选配） Mini 4K 模拟器 机载高算力 货架窄巷的遮挡与补拍视点规划 自主飞行智能模型   货架间距变窄时，补拍位置的选择会受到怎样的限制？在相同航程内，比较三种选点策略能多读出多少后排标签。 “大脑”——规划与决策模型 “小脑”——感知与控制模型 深度摄像头">
     <a class="art-link" href="./active-view/" aria-label="货架窄巷的遮挡与补拍视点规划" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/brain.svg" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>01</span>自主飞行智能模型</div>
       <h2><a href="./active-view/">货架窄巷的遮挡与补拍视点规划</a></h2>
       <div class="tile-case"><span>狭小空间</span> 窄巷货架的遮挡货格</div><div class="sensor-hint">Mid-360 · 彩色图像 · D435i</div>
-      <p>箱体挡住后排标签时，哪一个补拍位置能以更短的移动距离获取新证据？比较固定路线与机上实时选点。</p>
+      <p>货架间距变窄时，补拍位置的选择会受到怎样的限制？在相同航程内，比较三种选点策略能多读出多少后排标签。</p>
       <div class="case-actions"><a class="entry-action" href="./active-view/" aria-label="查看货架窄巷的遮挡与补拍视点规划">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         <a class="case-replay" href="./active-view/#replay" aria-label="窄巷货架的遮挡货格场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="机载计算与飞控" data-search="狭小空间 电缆通道的密集接头区 雷达与 IMU 支撑位置估计，彩色图像和双目深度提供接头区域与距离，供电记录用于估计能耗。 同时运行推理、点云更新和时标关联，分别记录队列等待与执行耗时，比较单位能耗能交付多少及时结果。 基础套件的飞控日志可分析飞控负载。缺少接头图像、点云流和并行推理计算单元，无法直接研究这两类任务对同一机载算力的竞争。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 电流与电压采样 PX4 + GPS 模拟器 机载高算力 电缆通道多任务推理的时延与能耗 机载计算与飞控   穿过电缆通道的密集接头区，视觉检测突增会让几何定位等待多久？用真实负载类型设计端侧调度实验。 自研高性能张量计算平台 人工智能开发 计算机视觉开发">
-    <a class="art-link" href="./inference-scheduling/" aria-label="电缆通道多任务推理的时延与能耗" tabindex="-1"><figure class="visual photo"><img src="../assets/film/compute.webp" loading="eager" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="通用课题 图像与点云并发调度 相机提供带采集时标的彩色和深度帧，雷达输出点云。电源采样记录相应时段的电压与电流，用于估算系统能耗。 机载平台并行处理目标识别和点云配准，记录每项任务从入队到结果交付的时间。固定数据序列后，可以单独改变调度策略。 基础套件能记录整机供电和飞控状态。缺少伴随计算机、图像与点云任务队列，无法直接分析两类推理任务的资源竞争。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 彩色图像 电流与电压采样 PX4 + GPS 模拟器 机载高算力 机载多任务推理的时延与能耗 机载计算与飞控   图像识别和点云处理共享一块计算平台时，哪一种调度策略能让决策模块持续获得更新鲜的结果？ 自研高性能张量计算平台 人工智能开发 计算机视觉开发">
+    <a class="art-link" href="./inference-scheduling/" aria-label="机载多任务推理的时延与能耗" tabindex="-1"><figure class="visual photo"><img src="../assets/film/compute.webp" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>02</span>机载计算与飞控</div>
-      <h2><a href="./inference-scheduling/">电缆通道多任务推理的时延与能耗</a></h2>
-      <div class="tile-case"><span>狭小空间</span> 电缆通道的密集接头区</div><div class="sensor-hint">Mid-360 · D435i · 彩色图像</div>
-      <p>穿过电缆通道的密集接头区，视觉检测突增会让几何定位等待多久？用真实负载类型设计端侧调度实验。</p>
-      <div class="case-actions"><a class="entry-action" href="./inference-scheduling/" aria-label="查看电缆通道多任务推理的时延与能耗">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="case-replay" href="./inference-scheduling/#replay" aria-label="电缆通道的密集接头区场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      <h2><a href="./inference-scheduling/">机载多任务推理的时延与能耗</a></h2>
+      <div class="tile-case"><span>通用课题</span> 图像与点云并发调度</div><div class="sensor-hint">Mid-360 · D435i · 彩色图像</div>
+      <p>图像识别和点云处理共享一块计算平台时，哪一种调度策略能让决策模块持续获得更新鲜的结果？</p>
+      <div class="case-actions"><a class="entry-action" href="./inference-scheduling/" aria-label="查看机载多任务推理的时延与能耗">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./inference-scheduling/#replay" aria-label="图像与点云并发调度场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="机载计算与飞控" data-search="狭小空间 门洞侧向偏移试验 雷达提供两侧几何，双目锁定门沿，IMU 记录机体动态，场地灯塔提供独立位置参考。 机载平台将视觉观测与策略指令按时标配对，回放时单独改变数值精度或延迟，定位误差来源。 基础飞控可记录执行周期和姿态偏差。缺少空间参照与门框深度，单凭卫星轨迹无法还原每次策略修正时两侧的剩余距离。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 惯性测量单元 光学灯塔（场地配套） PX4 + GPS 模拟器 机载高算力 窄门前的 ARM 策略推理与姿态响应 机载计算与飞控   ARM 端同样晚一个周期给出动作，在窄门前与空旷处会产生多大差异？将推理时间与机身到门框的横向余量一起评估。 自研 ARM 强化学习飞控 强化学习飞行 强化学习训练">
-    <a class="art-link" href="./policy-latency/" aria-label="窄门前的 ARM 策略推理与姿态响应" tabindex="-1"><figure class="visual photo"><img src="../assets/film/flight.webp" loading="eager" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="机载计算与飞控" data-search="通用课题 ARM 推理时序与姿态响应 IMU 记录机体角速度和姿态变化。深度帧可作为带时标的外部观测，供电采样用于对照不同运行负载。 让参考实现和 ARM 端策略处理同一份输入。记录推理开始、结束和动作生效时刻，分别改变数值精度与输出时序。 基础飞控可记录姿态和控制指令。套件默认配置缺少同一学习策略在开发机与 ARM 端的配对推理记录，无法从姿态曲线单独分辨量化误差与调度延迟。 Holybro X500 V2 基础套件 惯性测量单元 电流与电压采样 D435i 双目深度 PX4 + GPS 模拟器 机载高算力 ARM 端策略推理对姿态控制的影响 机载计算与飞控   强化学习策略部署到 ARM 端后，数值精度变化与执行时间抖动分别会给姿态跟踪带来多大影响？ 自研 ARM 强化学习飞控 强化学习飞行 强化学习训练">
+    <a class="art-link" href="./policy-latency/" aria-label="ARM 端策略推理对姿态控制的影响" tabindex="-1"><figure class="visual photo"><img src="../assets/film/flight.webp" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>03</span>机载计算与飞控</div>
-      <h2><a href="./policy-latency/">窄门前的 ARM 策略推理与姿态响应</a></h2>
-      <div class="tile-case"><span>狭小空间</span> 门洞侧向偏移试验</div><div class="sensor-hint">D435i · Mid-360 · IMU</div>
-      <p>ARM 端同样晚一个周期给出动作，在窄门前与空旷处会产生多大差异？将推理时间与机身到门框的横向余量一起评估。</p>
-      <div class="case-actions"><a class="entry-action" href="./policy-latency/" aria-label="查看窄门前的 ARM 策略推理与姿态响应">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="case-replay" href="./policy-latency/#replay" aria-label="门洞侧向偏移试验场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      <h2><a href="./policy-latency/">ARM 端策略推理对姿态控制的影响</a></h2>
+      <div class="tile-case"><span>通用课题</span> ARM 推理时序与姿态响应</div><div class="sensor-hint">IMU · 电流与电压采样 · D435i</div>
+      <p>强化学习策略部署到 ARM 端后，数值精度变化与执行时间抖动分别会给姿态跟踪带来多大影响？</p>
+      <div class="case-actions"><a class="entry-action" href="./policy-latency/" aria-label="查看ARM 端策略推理对姿态控制的影响">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./policy-latency/#replay" aria-label="ARM 推理时序与姿态响应场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="环境感知与定位" data-search="狭小空间 隧道弯段的双边缘配准 雷达采集立柱平面，彩色与深度图提供对应边缘，IMU 给出转弯角速度。 机上将点云投到对应时刻的图像平面，分别估计静态偏角和随角速度变化的时差，保存边缘残差。 原厂影像能看出门沿在移动，但缺少同步激光点云和前向深度帧，无法计算相机与雷达之间的重投影残差。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 Mini 4K 模拟器 机载高算力 隧道转弯时的雷达与双目同步 环境感知与定位   穿过狭窄弯道时，门沿在照片与点云里出现两次。怎样区分相机安装偏角和时钟偏移各自造成的误差？ 激光雷达 深度摄像头 ROS 开发">
-    <a class="art-link" href="./time-alignment/" aria-label="隧道转弯时的雷达与双目同步" tabindex="-1"><figure class="visual photo"><img src="../assets/film/radar.webp" loading="eager" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="环境感知与定位" data-search="通用课题 多传感器时间标定 雷达采集标定板轮廓，双目相机记录对应的图像边缘，IMU 提供角速度。先用静止片段估计安装角度偏差。 机载平台按采样时刻将雷达点投回图像平面，扫描候选时间偏移，在留出片段上比较校正前后的边缘残差。 单目视频可以追踪图像边缘。原厂配置缺少同步的雷达点云和双目深度，无法从视频单独求出跨传感器的时间偏移。 DJI Mini 4K 原厂航拍配置 Mid-360 激光雷达 D435i 双目深度 彩色图像 惯性测量单元 Mini 4K 模拟器 机载高算力 雷达与双目相机的时间同步 环境感知与定位   转弯过程中，图像边缘与点云轮廓之间的错位有多少来自时钟偏移，又有多少来自安装角度偏差？ 激光雷达 深度摄像头 ROS 开发">
+    <a class="art-link" href="./time-alignment/" aria-label="雷达与双目相机的时间同步" tabindex="-1"><figure class="visual photo"><img src="../assets/film/radar.webp" loading="eager" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>04</span>环境感知与定位</div>
-      <h2><a href="./time-alignment/">隧道转弯时的雷达与双目同步</a></h2>
-      <div class="tile-case"><span>狭小空间</span> 隧道弯段的双边缘配准</div><div class="sensor-hint">Mid-360 · D435i · 彩色图像</div>
-      <p>穿过狭窄弯道时，门沿在照片与点云里出现两次。怎样区分相机安装偏角和时钟偏移各自造成的误差？</p>
-      <div class="case-actions"><a class="entry-action" href="./time-alignment/" aria-label="查看隧道转弯时的雷达与双目同步">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="case-replay" href="./time-alignment/#replay" aria-label="隧道弯段的双边缘配准场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      <h2><a href="./time-alignment/">雷达与双目相机的时间同步</a></h2>
+      <div class="tile-case"><span>通用课题</span> 多传感器时间标定</div><div class="sensor-hint">Mid-360 · D435i · 彩色图像</div>
+      <p>转弯过程中，图像边缘与点云轮廓之间的错位有多少来自时钟偏移，又有多少来自安装角度偏差？</p>
+      <div class="case-actions"><a class="entry-action" href="./time-alignment/" aria-label="查看雷达与双目相机的时间同步">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./time-alignment/#replay" aria-label="多传感器时间标定场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="狭小空间 遮挡灯塔的折返走廊 光学灯塔提供室内参照，雷达与双目持续观察墙角，IMU 连接相邻帧。实验评价使用另外留出的参考轨迹。 机载平台检查可见基站和各观测残差，重算融合权重，同时保存灯塔恢复前后的轨迹。 卫星定位与惯性数据不能提供被遮挡的灯塔观测或两侧墙距，因此基础套件无法独立完成多源权重切换的配对实验。 Holybro X500 V2 基础套件 光学灯塔（场地配套） 惯性测量单元 Mid-360 激光雷达 D435i 双目深度 PX4 + GPS 模拟器 机载高算力 折返走廊的灯塔遮挡与连续定位 动力与配套系统   转入折返走廊后，部分灯塔信号被墙体遮住。比较固定权重和动态融合，研究位姿在观测恢复时如何衔接。 灯塔系统 深度摄像头 “小脑”——感知与控制模型">
+<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="狭小空间 遮挡灯塔的折返走廊 光学灯塔提供室内参照，雷达与双目持续观察墙角，IMU 连接相邻帧。实验评价使用另外留出的参考轨迹。 机载平台检查可见基站和各观测残差，重算融合权重，同时保存灯塔恢复前后的轨迹。 卫星定位与惯性数据不能提供被遮挡的灯塔观测或两侧墙距，因此基础套件无法独立完成多源权重切换的配对实验。 Holybro X500 V2 基础套件 光学灯塔（场地配套） 惯性测量单元 Mid-360 激光雷达 D435i 双目深度 PX4 + GPS 模拟器 机载高算力 折返走廊的灯塔遮挡与连续定位 动力与配套系统   无人机绕过折返走廊的内墙时，灯塔会短时被遮挡。按观测质量调整融合权重，能否减少转角漂移和信号恢复时的位置跳变？ 灯塔系统 深度摄像头 “小脑”——感知与控制模型">
     <a class="art-link" href="./indoor-fusion/" aria-label="折返走廊的灯塔遮挡与连续定位" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/lighthouse.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>05</span>动力与配套系统</div>
       <h2><a href="./indoor-fusion/">折返走廊的灯塔遮挡与连续定位</a></h2>
       <div class="tile-case"><span>狭小空间</span> 遮挡灯塔的折返走廊</div><div class="sensor-hint">光学灯塔 · IMU · Mid-360</div>
-      <p>转入折返走廊后，部分灯塔信号被墙体遮住。比较固定权重和动态融合，研究位姿在观测恢复时如何衔接。</p>
+      <p>无人机绕过折返走廊的内墙时，灯塔会短时被遮挡。按观测质量调整融合权重，能否减少转角漂移和信号恢复时的位置跳变？</p>
       <div class="case-actions"><a class="entry-action" href="./indoor-fusion/" aria-label="查看折返走廊的灯塔遮挡与连续定位">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         <a class="case-replay" href="./indoor-fusion/#replay" aria-label="遮挡灯塔的折返走廊场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="拓展场景 室外载荷对照航段 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 机上把功率、估计推力和轨迹按任务段归档，对照不同载荷位置下的通道差值，标出负担最重的通道。 标配电源模块提供整机供电信息。总功率和 GPS 不能分解出四台电机各自的能量消耗，因而无法直接归因到某一旋翼。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 载荷布局与四旋翼能效 无人机整机平台   同一条室外轨迹，镜头前移后哪一组旋翼先吃紧？对齐负载、电能和位姿，把重心变化与机动强度分开分析。 室外无人机 · 550 机架 室内无人机 · 7–8 寸 自研 BMS 智能电池">
+<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="通用课题 室外载荷对照航段 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 机上把功率、估计推力和轨迹按任务段归档，对照不同载荷位置下的通道差值，标出负担最重的通道。 标配电源模块提供整机供电信息。总功率和 GPS 不能分解出四台电机各自的能量消耗，因而无法直接归因到某一旋翼。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 载荷布局与四旋翼能效 无人机整机平台   相同质量的任务载荷位于不同位置时，重心偏移怎样改变四个动力通道的负担和任务能耗？ 室外无人机 · 550 机架 室内无人机 · 7–8 寸 自研 BMS 智能电池">
     <a class="art-link" href="./payload-balance/" aria-label="载荷布局与四旋翼能效" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/outdoor.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>06</span>无人机整机平台</div>
       <h2><a href="./payload-balance/">载荷布局与四旋翼能效</a></h2>
-      <div class="tile-case"><span>拓展场景</span> 室外载荷对照航段</div><div class="sensor-hint">RTK · IMU · 电流与电压采样</div>
-      <p>同一条室外轨迹，镜头前移后哪一组旋翼先吃紧？对齐负载、电能和位姿，把重心变化与机动强度分开分析。</p>
+      <div class="tile-case"><span>通用课题</span> 室外载荷对照航段</div><div class="sensor-hint">RTK · IMU · 电流与电压采样</div>
+      <p>相同质量的任务载荷位于不同位置时，重心偏移怎样改变四个动力通道的负担和任务能耗？</p>
       <div class="case-actions"><a class="entry-action" href="./payload-balance/" aria-label="查看载荷布局与四旋翼能效">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         <a class="case-replay" href="./payload-balance/#replay" aria-label="室外载荷对照航段场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="狭小空间 近壁推力与旋翼负载试验 雷达和双目记录近壁几何，IMU 记录振动，独立测力台与电源采样记录参考推力和电流。 机载计算平台按墙距给响应片段分组，核对目标与参考测力值。四合一 FOC 电调负责电流内环，平台负责跨通道分析。 常规电调指令与 GPS 日志缺少墙距和实测推力，无法直接量出同一转速在不同近壁工况下的推力残差，也无法复现所提推力外环。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 台架测力（实验参考） 电流与电压采样 惯性测量单元 PX4 + GPS 模拟器 机载高算力 近壁工况下的直接式定推力环控制 动力与配套系统   巷道内两侧墙距不同，旋翼负载响应如何变化？用近壁台架与模拟走廊记录，对比转速控制和直接式定推力环控制。 自研四合一 FOC 电调 自研 ARM 强化学习飞控 数字孪生">
+<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="狭小空间 近壁推力与旋翼负载试验 雷达和双目记录近壁几何，IMU 记录振动，独立测力台与电源采样记录参考推力和电流。 机载计算平台按墙距给响应片段分组，核对目标与参考测力值。四合一 FOC 电调负责电流内环，平台负责跨通道分析。 常规电调指令与 GPS 日志缺少墙距和实测推力，无法直接量出同一转速在不同近壁工况下的推力残差，也无法复现所提推力外环。 Holybro X500 V2 基础套件 D435i 双目深度 Mid-360 激光雷达 台架测力（实验参考） 电流与电压采样 惯性测量单元 PX4 + GPS 模拟器 机载高算力 近壁工况下的直接式定推力环控制 动力与配套系统   当旋翼靠近侧墙时，相同转速下的推力如何变化？用独立测力数据比较转速闭环与直接式定推力环在不同墙距下的跟踪误差。 自研四合一 FOC 电调 自研 ARM 强化学习飞控 数字孪生">
     <a class="art-link" href="./thrust-feedback/" aria-label="近壁工况下的直接式定推力环控制" tabindex="-1"><figure class="visual photo"><img src="../assets/film/thrust.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>07</span>动力与配套系统</div>
       <h2><a href="./thrust-feedback/">近壁工况下的直接式定推力环控制</a></h2>
       <div class="tile-case"><span>狭小空间</span> 近壁推力与旋翼负载试验</div><div class="sensor-hint">D435i · Mid-360 · 台架测力</div>
-      <p>巷道内两侧墙距不同，旋翼负载响应如何变化？用近壁台架与模拟走廊记录，对比转速控制和直接式定推力环控制。</p>
+      <p>当旋翼靠近侧墙时，相同转速下的推力如何变化？用独立测力数据比较转速闭环与直接式定推力环在不同墙距下的跟踪误差。</p>
       <div class="case-actions"><a class="entry-action" href="./thrust-feedback/" aria-label="查看近壁工况下的直接式定推力环控制">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         <a class="case-replay" href="./thrust-feedback/#replay" aria-label="近壁推力与旋翼负载试验场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="拓展场景 露天多架次能量评估 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 机上将单体温升与负载事件对齐，按电池身份更新可用能量区间，保留每个预测所依据的航段。 只看电池总电压、总电流与 GPS，无法判断哪一节电芯在同一段负载下先出现压降，也无法给出包含单体温度的预测。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨电池的任务剩余能量预测 动力与配套系统   当几组电池显示相近的剩余电量时，哪一组更适合下一段重复巡查？研究单体状态、温度与飞行阶段对可用能量估计的影响。 自研 BMS 智能电池 不间断充电平台 室外无人机 · 550 机架">
+<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="通用课题 露天多架次能量评估 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 机上将单体温升与负载事件对齐，按电池身份更新可用能量区间，保留每个预测所依据的航段。 只看电池总电压、总电流与 GPS，无法判断哪一节电芯在同一段负载下先出现压降，也无法给出包含单体温度的预测。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨电池的任务剩余能量预测 动力与配套系统   把电芯一致性、负载历史和温度加入模型后，能否改善对新电池组剩余可用能量的预测？ 自研 BMS 智能电池 不间断充电平台 室外无人机 · 550 机架">
     <a class="art-link" href="./battery-forecast/" aria-label="跨电池的任务剩余能量预测" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/bms.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>08</span>动力与配套系统</div>
       <h2><a href="./battery-forecast/">跨电池的任务剩余能量预测</a></h2>
-      <div class="tile-case"><span>拓展场景</span> 露天多架次能量评估</div><div class="sensor-hint">电流与电压采样 · 单体电压与温度 · IMU</div>
-      <p>当几组电池显示相近的剩余电量时，哪一组更适合下一段重复巡查？研究单体状态、温度与飞行阶段对可用能量估计的影响。</p>
+      <div class="tile-case"><span>通用课题</span> 露天多架次能量评估</div><div class="sensor-hint">电流与电压采样 · 单体电压与温度 · IMU</div>
+      <p>把电芯一致性、负载历史和温度加入模型后，能否改善对新电池组剩余可用能量的预测？</p>
       <div class="case-actions"><a class="entry-action" href="./battery-forecast/" aria-label="查看跨电池的任务剩余能量预测">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         <a class="case-replay" href="./battery-forecast/#replay" aria-label="露天多架次能量评估场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="动力与配套系统" data-search="狭小空间 地下转角的图传延迟 彩色画面和双目深度确定阀门位置，雷达与 IMU 提供相机运动，链路日志记录发送和接收时间。 机载平台在编码前完成目标关联，分别缓存带位置的事件与视频。回放时对照端侧事件时间和地面显示时间。 SiK 遥测链路能回传状态。基础套件缺少带深度的图像流及端侧检测结果，无法直接测量链路延迟导致的三维目标标记漂移。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 Mid-360 激光雷达 PX4 + GPS 模拟器 机载高算力 地下转角的图传与遥测调度 动力与配套系统   地下通道转弯时，视频和遥测可能指向两个不同的时刻。研究带宽分配如何影响目标框与实际阀门的对应关系。 自研图传与数据链系统 自研多平台遥控与上位机 ROS 开发">
-    <a class="art-link" href="./link-scheduling/" aria-label="地下转角的图传与遥测调度" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/datalink.svg" loading="lazy" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="通用课题 共享带宽下的双流传输 相机和 IMU 分别保留图像与姿态的采样时刻，深度数据用于检查目标标记位置，链路日志记录消息到达和显示时刻。 机载平台分别为视频和遥测设置发送队列。用同一输入比较不同带宽分配方式下的画面可读性、消息时效和叠加偏移。 基础套件的 SiK 电台可回传遥测。缺少同步视频编码与共享带宽调度模块，无法单靠这一路遥测评估画面和叠加状态的时间差。 Holybro X500 V2 基础套件 彩色图像 D435i 双目深度 惯性测量单元 PX4 + GPS 模拟器 机载高算力 图传与遥测共享链路的调度 动力与配套系统   视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？ 自研图传与数据链系统 自研多平台遥控与上位机 ROS 开发">
+    <a class="art-link" href="./link-scheduling/" aria-label="图传与遥测共享链路的调度" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/datalink.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>09</span>动力与配套系统</div>
-      <h2><a href="./link-scheduling/">地下转角的图传与遥测调度</a></h2>
-      <div class="tile-case"><span>狭小空间</span> 地下转角的图传延迟</div><div class="sensor-hint">彩色图像 · D435i · IMU</div>
-      <p>地下通道转弯时，视频和遥测可能指向两个不同的时刻。研究带宽分配如何影响目标框与实际阀门的对应关系。</p>
-      <div class="case-actions"><a class="entry-action" href="./link-scheduling/" aria-label="查看地下转角的图传与遥测调度">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="case-replay" href="./link-scheduling/#replay" aria-label="地下转角的图传延迟场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      <h2><a href="./link-scheduling/">图传与遥测共享链路的调度</a></h2>
+      <div class="tile-case"><span>通用课题</span> 共享带宽下的双流传输</div><div class="sensor-hint">彩色图像 · D435i · IMU</div>
+      <p>视频和遥测同时争用带宽时，如何在保留关键画面细节的同时，让地面端及时呈现机体状态？</p>
+      <div class="case-actions"><a class="entry-action" href="./link-scheduling/" aria-label="查看图传与遥测共享链路的调度">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./link-scheduling/#replay" aria-label="共享带宽下的双流传输场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article>
-<article class="entry" data-tight="true" data-category="仿真与开发平台" data-search="狭小空间 梁柱密集区的仿真迁移 雷达与双目记录梁底和立柱，IMU 给出俯仰变化，电源采样帮助区分驱动负载。 机载平台把梁柱几何、观测时间和动作序列分开保存。仿真中一次只替换一项输入，用相同起点定位首个分歧。 PX4 支持软件在环仿真。基础套件没有实景梁柱点云与深度记录，无法从飞控日志单独重建现场可见范围，再分离几何与动力误差。 Holybro X500 V2 基础套件 Mid-360 激光雷达 D435i 双目深度 惯性测量单元 电流与电压采样 PX4 + GPS 模拟器 机载高算力 低梁通道的数字孪生与策略迁移 仿真与开发平台   在一排低梁之间，怎样区分虚拟场景尺寸偏差和动力模型偏差？把实景截面与执行记录放回同一仿真任务。 数字孪生 强化学习基座 虚拟化仿真">
-    <a class="art-link" href="./sim-transfer/" aria-label="低梁通道的数字孪生与策略迁移" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/twin.svg" loading="lazy" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="仿真与开发平台" data-search="通用课题 动力模型校正与跨环境评估 IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。 机载平台保存控制请求、动作回执和状态序列。离线仿真固定训练预算和任务集，分别比较标称模型、宽范围随机化与辨识后随机化。 PX4 支持软件在环仿真。基础套件仅靠惯性与卫星定位记录，无法还原独立测力曲线，也无法从这些记录中直接获得三组训练环境的策略对照。 Holybro X500 V2 基础套件 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 数字孪生校正与策略迁移 仿真与开发平台   相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？ 数字孪生 强化学习基座 虚拟化仿真">
+    <a class="art-link" href="./sim-transfer/" aria-label="数字孪生校正与策略迁移" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/twin.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>10</span>仿真与开发平台</div>
-      <h2><a href="./sim-transfer/">低梁通道的数字孪生与策略迁移</a></h2>
-      <div class="tile-case"><span>狭小空间</span> 梁柱密集区的仿真迁移</div><div class="sensor-hint">Mid-360 · D435i · IMU</div>
-      <p>在一排低梁之间，怎样区分虚拟场景尺寸偏差和动力模型偏差？把实景截面与执行记录放回同一仿真任务。</p>
-      <div class="case-actions"><a class="entry-action" href="./sim-transfer/" aria-label="查看低梁通道的数字孪生与策略迁移">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="case-replay" href="./sim-transfer/#replay" aria-label="梁柱密集区的仿真迁移场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
+      <h2><a href="./sim-transfer/">数字孪生校正与策略迁移</a></h2>
+      <div class="tile-case"><span>通用课题</span> 动力模型校正与跨环境评估</div><div class="sensor-hint">IMU · 电流与电压采样 · 台架测力</div>
+      <p>相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？</p>
+      <div class="case-actions"><a class="entry-action" href="./sim-transfer/" aria-label="查看数字孪生校正与策略迁移">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="case-replay" href="./sim-transfer/#replay" aria-label="动力模型校正与跨环境评估场景对照"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg> 场景对照</a>
       </div>
     </div>
   </article></div>

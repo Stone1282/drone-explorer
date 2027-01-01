@@ -56,9 +56,9 @@
 | [科研方向](https://stone1282.github.io/drone-explorer/research/) | 对应六类架构的 10 个研究选题 | 对照研究问题、实验方案、评价指标和预期成果。 |
 | [行业应用](https://stone1282.github.io/drone-explorer/applications/) | 10 个行业试点构想 | 按现场任务查看数据需求、作业流程、交付物和评价方式。 |
 
-每组 10 项中各有 8 项面向狭小空间，点击“只看狭小空间”即可筛选。目录中的“场景对照”直达预设回放。课程大纲含学习目标、主要内容、实践成果、场景实训与配置对照。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
+高校课程和行业应用各有 8 项面向狭小空间。科研方向包括 7 个通用课题和 3 个[狭小空间课题](https://stone1282.github.io/drone-explorer/research/?space=tight)，点击“只看狭小空间”即可筛选。目录中的“场景对照”直达预设回放。课程大纲含学习目标、主要内容、实践成果、场景实训与配置对照。每个详情页都支持打印或保存为 PDF，打印课程体系时会自动展开所有大纲。专题页和新栏目的详情页可相互跳转。
 
-## 狭小空间任务对照
+## 场景与实验对照
 
 [窄门装调](https://stone1282.github.io/drone-explorer/courses/integration/#replay) · [折返走廊定位](https://stone1282.github.io/drone-explorer/research/indoor-fusion/#replay) · [箱梁复查](https://stone1282.github.io/drone-explorer/applications/bridges/#replay)
 

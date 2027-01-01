@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050506">
-  <title>低梁通道的数字孪生与策略迁移 · Drone Explorer</title>
-  <meta name="description" content="在一排低梁之间，怎样区分虚拟场景尺寸偏差和动力模型偏差？把实景截面与执行记录放回同一仿真任务。">
+  <title>数字孪生校正与策略迁移 · Drone Explorer</title>
+  <meta name="description" content="相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？">
   <link rel="icon" href="../../assets/mark.svg">
   <link rel="stylesheet" href="../../library.css?v=5">
   <link rel="stylesheet" href="../../navigation.css">
@@ -26,14 +26,14 @@
     <div class="hero-band">
       <div class="hero-intro">
         <p class="eyebrow">Research</p>
-        <h1>低梁通道的数字孪生与策略迁移</h1><p class="summary">在一排低梁之间，怎样区分虚拟场景尺寸偏差和动力模型偏差？把实景截面与执行记录放回同一仿真任务。</p>
-        <div class="equipment"><a href="../../topics/lidar/">Mid-360 激光雷达</a><a href="../../topics/depth/">D435i 双目深度</a><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/bms/">电流与电压采样</a></div>
+        <h1>数字孪生校正与策略迁移</h1><p class="summary">相同训练预算下，依据飞行记录校正仿真参数，能否缩小强化学习策略在虚拟模型与真实记录之间的表现差距？</p>
+        <div class="equipment"><a href="../../topics/arm-flight/">惯性测量单元</a><a href="../../topics/bms/">电流与电压采样</a><a href="../../topics/foc/">台架测力（实验参考）</a></div>
         <div class="plan-actions"><a class="primary quick-play" href="#replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg>一键试演</a><a class="jump" href="#outline">查看研究设计 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button class="print-page" type="button"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 8V3h12v5M5 18H2V8h20v10h-3M6 14h12v7H6zM17 11h2"/></svg>打印 / 保存 PDF</button></div>
       </div>
-      <figure class="visual vector"><img src="../../assets/diagrams/twin.svg" loading="eager" alt="低梁通道的数字孪生与策略迁移"></figure>
+      <figure class="visual vector"><img src="../../assets/diagrams/twin.svg" loading="eager" alt="数字孪生校正与策略迁移"></figure>
     </div>
     <section class="case-lab" id="replay" data-reference="kit">
-  <div class="lab-head"><div><p class="eyebrow">狭小空间 · 任务对照</p><h2>梁柱密集区的仿真迁移</h2></div>
+  <div class="lab-head"><div><p class="eyebrow">通用课题 · 任务对照</p><h2>动力模型校正与跨环境评估</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="lab-columns">
@@ -45,24 +45,20 @@
       </div>
       <small>教学预演 · 合成数据</small>
     </div>
-    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="梁柱密集区的仿真迁移 · 合成数据回放" data-x="324" data-y="127" data-layout="beam">
+    <svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="动力模型校正与跨环境评估 · 合成数据回放" data-x="0" data-y="0" data-layout="bench" data-series="transfer">
     <defs>
       <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
       <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="640" height="300" fill="url(#field-grid)"/>
-    <g class="scene-geometry"><rect class="surface" x="20" y="264" width="602" height="21" rx="3"/><rect class="surface" x="20" y="16" width="602" height="24" rx="3"/><rect class="surface" x="119" y="39" width="49" height="40" rx="3"/><rect class="surface" x="295" y="39" width="49" height="86" rx="3"/><rect class="surface" x="489" y="39" width="49" height="57" rx="3"/><rect class="slot" x="310" y="125" width="33" height="9" rx="3"/><rect class="surface" x="390" y="220" width="54" height="46" rx="3"/></g>
-    <path d="M50 131C184 131 224 191 308 191S433 135 590 152" class="reference-path"/>
-    <path d="M50 131C184 131 224 191 308 191S433 135 590 152" class="played-path" pathLength="100"/>
-    <g class="optic"><path d="M0 0L102 -60V60Z"/></g>
-    <g class="scan"><circle r="136" fill="url(#range)"/><circle r="108" fill="none" stroke="#88c8ea" opacity=".35" stroke-dasharray="3 7"/></g>
-    <path class="rays"/><path class="hits"/>
-    <path class="match"/><g class="selection" transform="translate(324 127)"><circle r="16"/><circle r="23"/><path d="M-30 0h15m30 0h15M0 -30v15m0 30v15"/></g>
-    <g class="cursor"><g class="symbol">
-    <g transform="rotate(0)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(90)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(180)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g><g transform="rotate(270)"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>
-    <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g></g>
+    <g class="scene-geometry"><path class="detail" d="M44 52H596"/><path class="detail" d="M44 112H596"/><path class="detail" d="M44 172H596"/><path class="detail" d="M44 232H596"/><g class="instrument"><text x="44" y="34">模型预测</text><circle cx="328" cy="29" r="4" fill="#89dbfa"/><text x="340" y="34">标称模型</text><circle cx="463" cy="29" r="4" fill="#ff9763"/><text x="475" y="34">校正模型</text><path d="M44.0 96.6 47.5 96.6 50.9 96.6 54.4 96.6 57.8 96.6 61.3 96.6 64.7 96.6 68.2 96.6 71.6 96.6 75.0 96.6 78.5 96.6 82.0 96.6 85.4 96.6 88.8 96.6 92.3 96.6 95.8 96.6 99.2 96.6 102.7 96.6 106.1 96.6 109.5 96.6 113.0 96.6 116.5 96.6 119.9 96.6 123.3 96.5 126.8 96.5 130.3 96.5 133.7 96.5 137.2 96.4 140.6 96.4 144.1 96.3 147.5 96.2 150.9 96.1 154.4 95.9 157.8 95.7 161.3 95.5 164.8 95.2 168.2 94.9 171.7 94.5 175.1 94.0 178.6 93.5 182.0 92.9 185.4 92.1 188.9 91.3 192.3 90.4 195.8 89.4 199.3 88.2 202.7 87.0 206.2 85.6 209.6 84.2 213.1 82.7 216.5 81.1 219.9 79.5 223.4 77.9 226.8 76.2 230.3 74.6 233.8 73.1 237.2 71.6 240.7 70.3 244.1 69.1 247.6 68.0 251.0 67.2 254.4 66.6 257.9 66.2 261.4 66.0 264.8 66.1 268.3 66.4 271.7 66.9 275.1 67.7 278.6 68.7 282.1 69.8 285.5 71.2 288.9 72.6 292.4 74.2 295.9 75.8 299.3 77.5 302.8 79.3 306.2 81.1 309.6 82.8 313.1 84.6 316.6 86.3 320.0 88.0 323.4 89.7 326.9 91.4 330.4 93.0 333.8 94.6 337.3 96.2 340.7 97.7 344.1 99.3 347.6 100.9 351.1 102.4 354.5 104.0 357.9 105.6 361.4 107.1 364.9 108.6 368.3 110.1 371.8 111.5 375.2 112.8 378.6 114.0 382.1 115.1 385.6 116.1 389.0 116.8 392.4 117.4 395.9 117.8 399.4 118.0 402.8 117.9 406.3 117.7 409.7 117.2 413.1 116.6 416.6 115.7 420.1 114.8 423.5 113.7 426.9 112.5 430.4 111.3 433.9 110.0 437.3 108.7 440.8 107.4 444.2 106.1 447.6 104.9 451.1 103.7 454.6 102.6 458.0 101.5 461.4 100.4 464.9 99.4 468.4 98.4 471.8 97.5 475.3 96.5 478.7 95.6 482.1 94.6 485.6 93.6 489.1 92.5 492.5 91.5 495.9 90.3 499.4 89.2 502.9 88.0 506.3 86.8 509.8 85.6 513.2 84.5 516.6 83.4 520.1 82.4 523.5 81.5 527.0 80.8 530.5 80.3 533.9 79.9 537.4 79.8 540.8 79.8 544.3 80.1 547.7 80.6 551.1 81.2 554.6 82.0 558.0 82.9 561.5 83.9 565.0 85.0 568.4 86.1 571.9 87.2 575.3 88.3 578.8 89.4 582.2 90.4 585.6 91.3 589.1 92.2 592.5 92.9 596.0 93.6 " stroke="#89dbfa" fill="none" stroke-width="2.5"/><path d="M44.0 96.6 47.5 96.6 50.9 96.6 54.4 96.6 57.8 96.6 61.3 96.6 64.7 96.6 68.2 96.6 71.6 96.6 75.0 96.6 78.5 96.6 82.0 96.6 85.4 96.6 88.8 96.5 92.3 96.5 95.8 96.5 99.2 96.5 102.7 96.4 106.1 96.3 109.5 96.3 113.0 96.2 116.5 96.0 119.9 95.9 123.3 95.6 126.8 95.4 130.3 95.1 133.7 94.7 137.2 94.2 140.6 93.7 144.1 93.0 147.5 92.2 150.9 91.4 154.4 90.3 157.8 89.2 161.3 87.9 164.8 86.4 168.2 84.8 171.7 83.1 175.1 81.2 178.6 79.2 182.0 77.0 185.4 74.8 188.9 72.5 192.3 70.2 195.8 67.9 199.3 65.7 202.7 63.5 206.2 61.4 209.6 59.5 213.1 57.8 216.5 56.3 219.9 55.1 223.4 54.2 226.8 53.7 230.3 53.4 233.8 53.5 237.2 53.9 240.7 54.7 244.1 55.8 247.6 57.1 251.0 58.8 254.4 60.6 257.9 62.7 261.4 64.9 264.8 67.2 268.3 69.6 271.7 72.1 275.1 74.6 278.6 77.1 282.1 79.6 285.5 82.0 288.9 84.4 292.4 86.8 295.9 89.1 299.3 91.4 302.8 93.7 306.2 95.9 309.6 98.1 313.1 100.3 316.6 102.5 320.0 104.7 323.4 107.0 326.9 109.2 330.4 111.3 333.8 113.5 337.3 115.6 340.7 117.6 344.1 119.4 347.6 121.2 351.1 122.7 354.5 124.0 357.9 125.1 361.4 126.0 364.9 126.5 368.3 126.7 371.8 126.7 375.2 126.3 378.6 125.7 382.1 124.8 385.6 123.7 389.0 122.3 392.4 120.8 395.9 119.2 399.4 117.4 402.8 115.6 406.3 113.8 409.7 111.9 413.1 110.1 416.6 108.4 420.1 106.7 423.5 105.1 426.9 103.5 430.4 102.0 433.9 100.6 437.3 99.3 440.8 97.9 444.2 96.6 447.6 95.2 451.1 93.8 454.6 92.4 458.0 90.9 461.4 89.4 464.9 87.8 468.4 86.2 471.8 84.5 475.3 82.8 478.7 81.1 482.1 79.5 485.6 78.0 489.1 76.6 492.5 75.4 495.9 74.4 499.4 73.6 502.9 73.1 506.3 72.9 509.8 72.9 513.2 73.3 516.6 73.9 520.1 74.8 523.5 75.9 527.0 77.2 530.5 78.6 533.9 80.1 537.4 81.7 540.8 83.3 544.3 84.9 547.7 86.4 551.1 87.8 554.6 89.1 558.0 90.3 561.5 91.4 565.0 92.3 568.4 93.1 571.9 93.8 575.3 94.4 578.8 94.9 582.2 95.3 585.6 95.6 589.1 95.8 592.5 96.0 596.0 96.2 " stroke="#ff9763" fill="none" stroke-width="2.5"/></g>
+    <text x="44" y="172">参考角速度</text><path class="current-trace" d="M44.0 215.6 47.5 215.6 50.9 215.6 54.4 215.6 57.8 215.6 61.3 215.6 64.7 215.6 68.2 215.6 71.6 215.6 75.0 215.6 78.5 215.6 82.0 215.6 85.4 215.6 88.8 215.6 92.3 215.5 95.8 215.5 99.2 215.5 102.7 215.4 106.1 215.3 109.5 215.3 113.0 215.1 116.5 215.0 119.9 214.8 123.3 214.6 126.8 214.3 130.3 214.0 133.7 213.6 137.2 213.2 140.6 212.7 144.1 212.0 147.5 211.3 150.9 210.5 154.4 209.6 157.8 208.5 161.3 207.3 164.8 206.1 168.2 204.7 171.7 203.2 175.1 201.6 178.6 200.0 182.0 198.2 185.4 196.5 188.9 194.7 192.3 193.0 195.8 191.3 199.3 189.6 202.7 188.1 206.2 186.7 209.6 185.5 213.1 184.5 216.5 183.6 219.9 183.1 223.4 182.7 226.8 182.7 230.3 182.8 233.8 183.3 237.2 184.0 240.7 184.9 244.1 186.0 247.6 187.3 251.0 188.8 254.4 190.4 257.9 192.2 261.4 194.0 264.8 195.8 268.3 197.7 271.7 199.7 275.1 201.6 278.6 203.4 282.1 205.3 285.5 207.1 288.9 208.9 292.4 210.7 295.9 212.4 299.3 214.1 302.8 215.8 306.2 217.5 309.6 219.2 313.1 220.9 316.6 222.6 320.0 224.3 323.4 226.0 326.9 227.6 330.4 229.2 333.8 230.8 337.3 232.3 340.7 233.7 344.1 234.9 347.6 236.0 351.1 237.0 354.5 237.7 357.9 238.3 361.4 238.6 364.9 238.7 368.3 238.5 371.8 238.2 375.2 237.6 378.6 236.8 382.1 235.9 385.6 234.8 389.0 233.6 392.4 232.3 395.9 230.9 399.4 229.5 402.8 228.1 406.3 226.7 409.7 225.4 413.1 224.1 416.6 222.8 420.1 221.6 423.5 220.4 426.9 219.3 430.4 218.2 433.9 217.2 437.3 216.2 440.8 215.2 444.2 214.1 447.6 213.1 451.1 212.0 454.6 210.8 458.0 209.6 461.4 208.4 464.9 207.1 468.4 205.8 471.8 204.5 475.3 203.3 478.7 202.1 482.1 200.9 485.6 199.9 489.1 199.1 492.5 198.4 495.9 197.9 499.4 197.6 502.9 197.5 506.3 197.7 509.8 198.0 513.2 198.6 516.6 199.3 520.1 200.3 523.5 201.3 527.0 202.4 530.5 203.6 533.9 204.8 537.4 206.0 540.8 207.2 544.3 208.3 547.7 209.4 551.1 210.3 554.6 211.2 558.0 212.0 561.5 212.7 565.0 213.2 568.4 213.7 571.9 214.1 575.3 214.5 578.8 214.7 582.2 215.0 585.6 215.1 589.1 215.3 592.5 215.4 596.0 215.4 "/></g>
+    <path d="M44 263H596" class="reference-path"/>
+    <path d="M44 263H596" class="played-path" pathLength="100"/>
+
+    <g class="cursor"><path class="needle" d="M0 -218V6"/></g>
   </svg>
-    <div class="legend"><span>参考航迹</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">测距采样</button><button type="button" data-layer="target" aria-pressed="true">目标关联</button><span class="stock-key" hidden>位姿记录</span></div>
+    <div class="legend"><span>采样进度</span><button type="button" class="sensor-key" data-layer="samples" aria-pressed="true">模型预测</button><span class="stock-key" hidden>参考角速度</span></div>
     <div class="runbar">
       <button class="run" type="button" aria-label="播放回放"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M6 4.8c0-1.3 1.3-1.9 2.4-1.2l11.4 7.1c1 .7 1 1.9 0 2.6L8.4 20.4C7.3 21.1 6 20.5 6 19.2Z"/></svg><span>播放</span></button>
       <input type="range" min="0" max="100" step="1" value="55" aria-label="回放进度">
@@ -70,21 +66,21 @@
       <button class="reset-sim" type="button" aria-label="回到起点" title="回到起点"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
     </div>
     <div class="readout" aria-live="polite">
-     <div data-stage="start" hidden><b>起点</b><p>沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。</p></div>
-     <div data-stage="event"><b>关键帧</b><p>第二道梁的观测轮廓与模拟位置有偏差，比较动作分歧发生的时刻。</p></div>
-     <div data-stage="end" hidden><b>预期输出</b><p>形成按构件索引的几何、时序和动力误差记录。</p></div>
-     <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留航迹与位置示意。图中的场地轮廓来自预设场景，切回 Explorer 查看机上观测层。</p></div>
+     <div data-stage="start" hidden><b>起点</b><p>沿同一时间轴回放。点击图例单独查看各组信号，再用关键帧对照。</p></div>
+     <div data-stage="event"><b>关键帧</b><p>参考角速度随指令变化，查看标称模型和校正模型各自的响应滞后与峰值差异。</p></div>
+     <div data-stage="end" hidden><b>预期输出</b><p>汇总独立记录上的模型残差、跨环境任务差距和多随机种子结果。</p></div>
+     <div data-stage="stock" hidden><b>PX4 + GPS</b><p>保留参考角速度作为时间参照。切回 Explorer，比较同一时刻的两条模型预测曲线。</p></div>
     </div>
    </div>
    <div class="roles">
-    <section><h3>传感器如何配合</h3><p>雷达与双目记录梁底和立柱，IMU 给出俯仰变化，电源采样帮助区分驱动负载。</p></section>
-    <section><h3>机载高算力平台做什么</h3><p>机载平台把梁柱几何、观测时间和动作序列分开保存。仿真中一次只替换一项输入，用相同起点定位首个分歧。</p></section>
-    <section><h3>用模拟器复盘</h3><p>虚拟梁底轮廓和观测边缘的差异会在哪个位置影响判断？ 选「关键帧」，开关「测距采样」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
+    <section><h3>传感器如何配合</h3><p>IMU 记录角速度变化，供电采样描述负载，独立台架测力数据用于辨识旋翼响应。不同记录按机体和硬件版本归档。</p></section>
+    <section><h3>机载高算力平台做什么</h3><p>机载平台保存控制请求、动作回执和状态序列。离线仿真固定训练预算和任务集，分别比较标称模型、宽范围随机化与辨识后随机化。</p></section>
+    <section><h3>用模拟器复盘</h3><p>校正后，响应起点和峰值哪一项更接近参考记录？ 选「关键帧」，开关「模型预测」图层，或切换到 PX4 + GPS 对照同一时刻。</p></section>
    </div>
   </div>
   <div class="comparison">
-    <div><h3>Holybro X500 V2 基础套件</h3><p>PX4 支持软件在环仿真。基础套件没有实景梁柱点云与深度记录，无法从飞控日志单独重建现场可见范围，再分离几何与动力误差。</p></div>
-    <div><h3>Explorer · 方案目标</h3><p>形成按构件索引的几何、时序和动力误差记录。</p></div>
+    <div><h3>Holybro X500 V2 基础套件</h3><p>PX4 支持软件在环仿真。基础套件仅靠惯性与卫星定位记录，无法还原独立测力曲线，也无法从这些记录中直接获得三组训练环境的策略对照。</p></div>
+    <div><h3>Explorer · 方案目标</h3><p>汇总独立记录上的模型残差、跨环境任务差距和多随机种子结果。</p></div>
   </div>
   <details class="scope"><summary>对照配置与资料来源 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
    <p>选取搭载 PX4 的 Pixhawk 6C、M10 卫星定位模块和 SiK 遥测电台。对照范围为套件清单内的设备，伴随计算机和环境感知载荷属于扩展配置。</p>
@@ -92,7 +88,7 @@
    <div><a href="https://holybro.com/products/px4-development-kit-x500-v2" target="_blank" rel="noopener">Holybro 套件清单 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/companion_computer/" target="_blank" rel="noopener">PX4 伴随计算机 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/ros/external_position_estimation" target="_blank" rel="noopener">PX4 视觉定位 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="https://docs.px4.io/main/en/simulation/" target="_blank" rel="noopener">PX4 仿真 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
   </details>
  </section>
-    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>对比标称参数、宽范围随机化和基于辨识结果的随机化三种训练环境。各组采用相同任务、策略结构和训练步数。</p></section><section class="brief"><h2>实验设计</h2><p>以同一组梁柱截面为场景基准，用一批记录辨识推力延迟、质量与测量噪声，另留一批记录核对模型预测。对候选策略开展同种子仿真对照，再用留出的台架数据或实机评估记录分别核对执行响应和任务表现。</p></section>
+    <div class="article-plan" id="outline"><div class="prose plan"><section class="brief"><h2>实验对照组</h2><p>对比标称参数、宽范围随机化和基于辨识结果的随机化三种训练环境。各组采用相同任务、策略结构和训练步数。</p></section><section class="brief"><h2>实验设计</h2><p>用一批记录辨识推力延迟、质量与测量噪声，另留一批记录核对模型预测。对候选策略开展同种子仿真对照，再用留出的台架数据或实机评估记录分别核对执行响应和任务表现。</p></section>
   <section class="brief"><h2>评价指标</h2><dl><div><dt>模型残差</dt><dd>比较留出数据上的角速度和推力预测误差。</dd></div><div><dt>跨环境差距</dt><dd>对照相同任务在仿真与独立评估中的跟踪误差。</dd></div><div><dt>结果稳定性</dt><dd>报告不同训练种子的分布和极端失败场景。</dd></div></dl></section></div><aside class="links-panel">
     <section class="deliverable"><h2 class="eyebrow">预期研究成果</h2><p>一个版本化数字孪生模型、参数消融实验与策略迁移评估报告。</p></section>
     <section class="reading"><h2>相关技术专题</h2><a href="../../topics/twin/"><span>数字孪生</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/rl-base/"><span>强化学习基座</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/virtualization/"><span>虚拟化仿真</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/tensor/"><span>自研高性能张量计算平台</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a><a href="../../topics/simulator/"><span>自研飞行与教学模拟器</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a></section>
@@ -100,7 +96,7 @@
  </aside></div>
    </article>
 
-   <nav class="paging" aria-label="连续阅读"><a href="../link-scheduling/" title="地下转角的图传与遥测调度"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../active-view/" title="货架窄巷的遮挡与补拍视点规划">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
+   <nav class="paging" aria-label="连续阅读"><a href="../link-scheduling/" title="图传与遥测共享链路的调度"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一项</a><a href="../">全部科研方向</a><a href="../active-view/" title="货架窄巷的遮挡与补拍视点规划">下一项 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></a></nav>
  </main>
 <footer class="wrap"><a href="../../">Drone Explorer</a><a href="#top">回到顶部 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
 </body></html>

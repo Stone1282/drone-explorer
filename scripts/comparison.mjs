@@ -1,10 +1,10 @@
 import {references,sensors} from './missions.mjs';
-import {diagram} from './replay-scene.mjs';
+import {diagram,series} from './replay-scene.mjs';
 import {icon} from '../src/icons.js';
 
 const chars=(m,limit=5)=>m.inputs.slice(0,limit).map(k=>sensors[k][0].replace(' 激光雷达','').replace(' 双目深度','').replace('惯性测量单元','IMU').split('（')[0]).join(' · ');
 export function tileCase(m){
-  return `<div class="tile-case"><span>${m.tight?'狭小空间':'拓展场景'}</span> ${m.place}</div><div class="sensor-hint">${chars(m,3)}</div>`;
+  return `<div class="tile-case"><span>${m.kind}</span> ${m.place}</div><div class="sensor-hint">${chars(m,3)}</div>`;
 }
 export function scenarioHeader(m){
   return `<div class="equipment">${m.inputs.map(k=>`<a href="../../topics/${sensors[k][1]}/">${sensors[k][0]}</a>`).join('')}</div>`;
@@ -17,12 +17,13 @@ export function scenarios(s){
  </div>`;
 }
 export function trial(m){
- const r=references[m.ref], bench=['bench','cells','loads'].includes(m.scene);
- const layer={bench:'参考测力',cells:'单体电压',loads:'各通道负载'}[m.scene]||'测距采样';
- const stock={bench:'电流记录',cells:'整包电压',loads:'整机功率'}[m.scene]||(m.ref==='camera'?'单目视场':'位姿记录');
+ const comparison=series[m.scene];
+ const r=references[m.ref], bench=!!comparison||['bench','cells','loads'].includes(m.scene);
+ const layer=comparison?.layer||{bench:'参考测力',cells:'单体电压',loads:'各通道负载'}[m.scene]||'测距采样';
+ const stock=comparison?.stock||{bench:'电流记录',cells:'整包电压',loads:'整机功率'}[m.scene]||(m.ref==='camera'?'单目视场':'位姿记录');
  const gear=r.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label} ${icon('external')}</a>`);
  return `<section class="case-lab" id="replay" data-reference="${m.ref}">
-  <div class="lab-head"><div><p class="eyebrow">${m.tight?'狭小空间':'拓展场景'} · 任务对照</p><h2>${m.place}</h2></div>
+  <div class="lab-head"><div><p class="eyebrow">${m.kind} · 任务对照</p><h2>${m.place}</h2></div>
    <a href="../../topics/simulator/" class="sim-link">教学模拟器 ${icon('arrow')}</a>
   </div>
   <div class="lab-columns">
@@ -46,7 +47,7 @@ export function trial(m){
      <div data-stage="start" hidden><b>起点</b><p>${bench?'沿同一时间轴回放。点击图例单独查看各组信号，再用关键帧对照。':'沿同一条参考航迹播放。场地图保持固定，切换配置可比较任务所需的观测。'}</p></div>
      <div data-stage="event"><b>关键帧</b><p>${m.event}</p></div>
      <div data-stage="end" hidden><b>预期输出</b><p>${m.outcome}</p></div>
-     <div data-stage="stock" hidden><b>${r.short}</b><p>${m.ref==='camera'?'原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。':bench?'当前保留基础供电记录。切回 Explorer，对照同一时刻的'+layer+'。':'保留航迹与位置示意。图中的场地轮廓来自预设场景，切回 Explorer 查看机上观测层。'}</p></div>
+     <div data-stage="stock" hidden><b>${r.short}</b><p>${comparison?'保留'+stock+'作为时间参照。切回 Explorer，比较同一时刻的两条'+layer+'曲线。':m.ref==='camera'?'原厂航拍保留单目视场，画面中的细线表示预设场地参照。切回 Explorer 查看目标与空间观测的关联。':bench?'当前保留基础供电记录。切回 Explorer，对照同一时刻的'+layer+'。':'保留航迹与位置示意。图中的场地轮廓来自预设场景，切回 Explorer 查看机上观测层。'}</p></div>
     </div>
    </div>
    <div class="roles">

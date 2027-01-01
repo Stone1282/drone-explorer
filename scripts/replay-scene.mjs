@@ -31,6 +31,53 @@ function telemetry(kind){
     'M44 263H596',0,0];
 }
 const pathLine=(d,c)=>`<path d="${d}" stroke="${c}" fill="none" stroke-width="2.5"/>`;
+// Illustrative traces. The two rows share a clock; each row is normalized separately.
+const pulse=(t,centre,width)=>Math.exp(-(((t-centre)/width)**2));
+const step=t=>1/(1+Math.exp(-50*t));
+const command=t=>step(t-.31)-.87*step(t-.58);
+const edge=t=>.5+.4*Math.sin(t*9.6-2.15);
+const response=t=>pulse(t,.33,.10)-.7*pulse(t,.58,.09)+.55*pulse(t,.83,.08);
+export const series={
+  queues:{
+    layer:'任务等待时间',stock:'整机功率',
+    lines:[['图像等待',t=>.1+.8*pulse(t,.47,.11)],['点云等待',t=>.14+.7*pulse(t,.59,.12)]],
+    base:t=>.19+.55*pulse(t,.52,.17)+.05*Math.sin(t*45)
+  },
+  policy:{
+    layer:'策略输出',stock:'姿态响应',
+    lines:[['参考动作',command],['ARM 输出',t=>Math.round(13*command(t-.055))/14]],
+    base:t=>.09+.8*(step((t-.404)*.49)-.88*step((t-.70)*.54))
+  },
+  sync:{
+    layer:'雷达投影',stock:'图像边缘位置',
+    lines:[['校正前',t=>edge(t-.085)],['校正后',t=>edge(t-.007)]],
+    base:edge
+  },
+  streams:{
+    layer:'视频帧龄',stock:'遥测帧龄',
+    lines:[['共用队列',t=>.08+.83*pulse(t,.57,.156)],['时效调度',t=>.08+.51*pulse(t,.52,.126)]],
+    base:t=>.11+.37*pulse(t,.495,.13)+.035*Math.sin(67*t)
+  },
+  transfer:{
+    layer:'模型预测',stock:'参考角速度',
+    lines:[['标称模型',t=>.46+.34*response(t-.065)],['校正模型',t=>.46+.48*response(t-.009)]],
+    base:t=>.46+.5*response(t)
+  }
+};
+function signalComparison({lines,stock,base,layer}){
+  const colors=['#89dbfa','#ff9763'];
+  const curve=(f,bottom,height)=>'M'+repeat(161,i=>
+    (44+552*i/160).toFixed(1)+' '+(bottom-height*f(i/160)).toFixed(1)+' ');
+  const labels=lines.map(([name],i)=>{
+    const x=328+135*i;
+    return `<circle cx="${x}" cy="29" r="4" fill="${colors[i]}"/><text x="${x+12}" y="34">${name}</text>`;
+  }).join('');
+  const plots=lines.map(([,f],i)=>pathLine(curve(f,138,90),colors[i])).join('');
+  return [repeat(4,i=>p(`M44 ${52+i*60}H596`))+
+    `<g class="instrument"><text x="44" y="34">${layer}</text>${labels}${plots}</g>
+    <text x="44" y="172">${stock}</text>`+p(curve(base,246,66),'current-trace'),
+    'M44 263H596',0,0];
+}
 const fields={
   loads:()=>telemetry('loads'),
   cells:()=>telemetry('cells'),
@@ -65,12 +112,13 @@ const fields={
      'M44 263H598',321,68]
 };
 export function diagram(m) {
-  const [background,line,x,y]=fields[m.scene]();
-  const bench=['bench','cells','loads'].includes(m.scene);
-  const aircraft=bench?p('M0 -229V6','needle'):`<g class="symbol">
+  const comparison=series[m.scene];
+  const [background,line,x,y]=comparison?signalComparison(comparison):fields[m.scene]();
+  const bench=!!comparison||['bench','cells','loads'].includes(m.scene);
+  const aircraft=bench?p(comparison?'M0 -218V6':'M0 -229V6','needle'):`<g class="symbol">
     ${repeat(4,i=>`<g transform="rotate(${i*90})"><path d="M0 0L14 14"/><circle cx="14" cy="14" r="8"/></g>`)}
     <circle cx="0" cy="0" r="8"/><path d="M-4 -3L4 0 -4 3Z" class="nose"/></g>`;
-  return `<svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="${m.place} · 合成数据回放" data-x="${x}" data-y="${y}" data-layout="${m.scene}">
+  return `<svg viewBox="0 0 640 300" class="schematic" role="img" aria-label="${m.place} · 合成数据回放" data-x="${x}" data-y="${y}" data-layout="${comparison?'bench':m.scene}"${comparison?` data-series="${m.scene}"`:''}>
     <defs>
       <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#53687b" stroke-width=".7" opacity=".38" fill="none"/></pattern>
       <radialGradient id="range"><stop stop-color="#47b6ec" stop-opacity=".21"/><stop offset="1" stop-color="#47b6ec" stop-opacity="0"/></radialGradient>

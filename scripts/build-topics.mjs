@@ -98,7 +98,7 @@ function pathways(t) {
 function replayLinks(t) {
  if(!['simulator','tensor','indoor'].includes(t.id))return '';
  const visits={
-  simulator:[['courses/integration','窄门装调实训'],['research/time-alignment','隧道同步实验'],['applications/inventory','货架盘点']],
+  simulator:[['courses/integration','窄门装调实训'],['research/time-alignment','雷达与双目同步实验'],['applications/inventory','货架盘点']],
   tensor:[['courses/edge-intelligence','仪表识别调度'],['research/inference-scheduling','推理时延实验'],['applications/plant-meters','泵房仪表巡读']],
   indoor:[['courses/learning-control','连续窄门实训'],['research/indoor-fusion','灯塔遮挡实验'],['applications/bridges','箱梁构件复查']]
  };
