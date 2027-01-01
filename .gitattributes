@@ -1,0 +1,10 @@
+* text=auto
+*.js text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.bin binary
+*.png binary
+*.webp binary
+assets/explorer.js linguist-generated=true -diff
+assets/explorer.js.LEGAL.txt linguist-generated=true

@@ -1,0 +1,12 @@
+.work/
+node_modules/
+__pycache__/
+*.pyc
+*.step
+*.STEP
+*.stp
+*.SLDASM
+*.SLDPRT
+*.npz
+.env*
+.DS_Store
