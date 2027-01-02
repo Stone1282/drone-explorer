@@ -8,6 +8,8 @@
 
 ## Explorer 550 室外平台
 
+两款机型共用「爆炸视图」「装配视图」「部件图鉴」导航。右上角的机型入口保留当前视图和拆解进度。可对照 [280 拆解 50%](https://stone1282.github.io/drone-explorer/?split=50#exploded) 与 [550 拆解 50%](https://stone1282.github.io/drone-explorer/550/?split=50#exploded)，或打开 [550 的 18 组部件图鉴](https://stone1282.github.io/drone-explorer/550/#catalog)。两款动力组的分离行程按各自对角轴距换算。
+
 在 [3D 选装页](https://stone1282.github.io/drone-explorer/550/) 切换下视相机、双光云台、系留模块、喊话器、探照灯相机云台。可以独立切换双天线 RTK，播放分层拆解，在[挂载特写](https://stone1282.github.io/drone-explorer/550/#M2-RTK-pod)中调整云台角度，或在[换电演示](https://stone1282.github.io/drone-explorer/550/#M2-RTK-battery)中查看锁片、提手和电池盒的运动。尺寸和间隙来自三维装配模型。详见[机型介绍](https://stone1282.github.io/drone-explorer/topics/outdoor/)。
 
 三维页按需读取 `assets/550/airframe.bin`，使用 `src/550/` 内的交互与标注程序。550 的 H 形机架派生自 goodrobots/devFrame。[修改与来源](assets/550/credits.txt) · [CERN OHL v1.2](assets/550/CERN-OHL-1.2.txt)

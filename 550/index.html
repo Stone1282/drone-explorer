@@ -7,15 +7,12 @@
   <title>Explorer 550 · 3D 拆解与载荷选装</title>
   <meta name="description" content="旋转 Explorer 550 室外平台，分层拆解 H 形机架。切换五种机腹载荷、双天线 RTK，查看四路环视与机顶抽取式电池。">
   <link rel="icon" href="../assets/mark.svg">
-  <link rel="stylesheet" href="studio.css">
-  <script src="../assets/550/viewer.js" defer></script>
+  <link rel="stylesheet" href="studio.css?v=2">
+  <link rel="stylesheet" href="../model-nav.css">
+  <script src="../assets/550/viewer.js?v=2" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="../" aria-label="Drone Explorer 产品概览"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Drone Explorer</span></a>
-  <nav class="models" aria-label="切换机型"><a href="../#assembled">Explorer 280</a><a href="./" aria-current="page">Explorer 550</a></nav>
-  <div class="links"><a href="../topics/outdoor/">机型介绍 <i data-icon="external"></i></a><a class="return" href="../"><i data-icon="left"></i>产品概览</a></div>
-</header>
+<header class="model-nav"></header>
 <main>
   <section id="view" aria-label="Explorer 550 三维模型">
     <div class="title"><div id="modeNo">EXPLORER 550</div><h1 id="heading">整机装配</h1></div>
@@ -45,14 +42,22 @@
     </section>
     <div id="explRow">
       <button id="autoExplode" aria-label="播放拆解" title="播放拆解"><i data-icon="play"></i></button>
-      <label for="explode">分层拆解</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explNum">0%</output>
+      <label for="explode">拆解进度</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explNum">0%</output>
+      <button id="spin" aria-label="自动旋转" aria-pressed="false" title="自动旋转"><i data-icon="rotate"></i></button>
     </div>
     <nav class="bar" aria-label="部件与视角">
       <button data-v="iso">整机</button><button data-v="top">俯视</button><button data-v="side">侧视</button><button data-v="battery">换电</button>
       <button data-v="roof">雷达</button><button data-v="bottom">机腹</button><button data-v="pod">挂载</button><button data-v="base">电机座</button>
     </nav>
   </section>
-  <aside aria-label="Explorer 550 配置">
+  <aside id="part-note" hidden>
+    <button id="back-gallery"><i data-icon="left"></i>返回图鉴</button>
+    <p class="kicker" id="part-category"></p>
+    <h2 id="part-name"></h2><p id="part-caption"></p><p id="part-copy"></p>
+    <button id="part-open">在整机中查看 <i data-icon="arrow"></i></button>
+    <div class="spaced"><button id="prev-part"><i data-icon="left"></i>上一件</button><span id="part-number"></span><button id="next-part">下一件<i data-icon="right"></i></button></div>
+  </aside>
+  <aside id="config-panel" aria-label="Explorer 550 配置">
     <div class="tabs"><button data-tab="payload" aria-pressed="true">载荷选装</button><button data-tab="audit" aria-pressed="false">几何检查</button><span id="count">M2 + RTK</span></div>
     <section id="payload">
       <p class="faint">机腹共用挂点 · 五选一</p>
@@ -79,6 +84,23 @@
     <footer><a href="../topics/outdoor/">设计与载荷 <i data-icon="arrow"></i></a><a href="../assets/550/credits.txt">机架来源与许可</a></footer>
   </aside>
 </main>
+<section id="gallery" aria-label="Explorer 550 部件图鉴" hidden>
+  <div class="gallery-inner"><p class="kicker">EXPLORER 550</p>
+    <div class="spaced"><h1>部件图鉴</h1><a href="../topics/">浏览技术专题 <i data-icon="arrow"></i></a></div>
+    <div id="categories" role="group" aria-label="部件分类"></div>
+    <div id="part-grid"></div>
+  </div>
+</section>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="spaced"><h2 id="guide-title">操作指南</h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <dl>
+    <dt>旋转与缩放</dt><dd>拖动旋转，滚轮或双指缩放。按 R 复位。</dd>
+    <dt>拆解</dt><dd>拖动拆解进度，或按空格播放和暂停。上方导航可切换爆炸视图、装配视图和部件图鉴。</dd>
+    <dt>选装</dt><dd>选一个机腹模块，可独立开关双天线 RTK。选择「挂载」调整双光云台或灯光云台的视角。</dd>
+    <dt>换电</dt><dd>选择「换电」，拖动行程或点击「提出电池」，依次查看解锁、翻起提手和提出电池。</dd>
+  </dl>
+  <a href="../topics/outdoor/">了解 Explorer 550 <i data-icon="arrow"></i></a>
+</dialog>
 <noscript>请开启 JavaScript 进入交互模型，或浏览<a href="../topics/outdoor/">机型介绍</a>。</noscript>
 </body>
 </html>

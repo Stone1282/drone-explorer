@@ -97,7 +97,7 @@ function projectScene(items,cam,w,h){
  }
  return {anchor,solid};
 }
-function specs(mode,rtk,id,title,isOut){
+function specs(mode,rtk,id,title,isOut,rails){
  const obj=(key,label,names,prefix)=>({key,label,names,prefix});
  const laser=obj('lidar','Mid-360',['Mid360-82','Mid360-83','Mid360-100'],'Mid360-');
  const depth=obj('depth','D435i',['D435i-window','D435i-case'],'D435i-');
@@ -115,7 +115,17 @@ function specs(mode,rtk,id,title,isOut){
  if(mode==='pod'||mode==='bottom')return [unit,obj('dock','共用挂座',['H07-Dock'])];
  if(viewPod)return [wide,obj('motor','下置电机',['RR-RefMotor-4','RR-RefMotor-6'],'RR-RefMotor-'),...(rtk?[ant]:[])];
  if(mode==='roof')return [laser,pack,obj('rim','半埋 30 mm',['H05-Rim'])];
- return [unit,laser,depth,pack,wide,...(rtk?[ant]:[])];
+ const basics=[unit,laser,depth,pack,wide,...(rtk?[ant]:[])];
+ if(!rails)return basics;
+ return [...basics,
+  obj('compute','AI 计算核心',['Heat-spreader','S100-PCB','Fin-0','Compute-IC-1']),
+  obj('frame','H 形机架',['DF-Tube12-FR','DF-Tube12-RR','DF-Tube12-RL']),
+  obj('power','下置无刷电机',['FL-RefMotor-4','FR-RefMotor-4'],'FL-RefMotor-'),
+  obj('prop','双叶螺旋桨',['FR-12in','RL-12in']),
+  obj('avionics','飞控与电调',['H7D-Pro-ref','ESC75A-ref']),
+  obj('shell','机身与承载板',['H02-Top','Service-panel-1','H03-Belly']),
+  obj('gear','起落架',['FL-Strut','FR-Strut','Skid--1','Skid-1'])
+ ];
 }
 const orient=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
 function intersects(a,b,c,d){return orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0}
@@ -176,17 +186,56 @@ function place(anchors,solid,w,h,blocks,compact,beam){
  previous.clear();for(const [k,v] of local)previous.set(k,v);
  return done;
 }
-export function markParts({cam,items,mode,selected,title,rtk,host,root,enabled,out,axis}){
+// A fixed outer rail leaves the centre clear while each dot stays on a visible triangle.
+function labelRails(anchors,w,h,collection,selected,root){
+ const big=w>1280;
+ const indent=Math.max(16,(w-h*1.41)/2-165);
+ const padding=big?168:143;
+ const rename={wide:'surround',unit:selected};
+ const markup=[];
+ const sorted=anchors.slice().sort((a,b)=>a.x-b.x);
+ const split=Math.ceil(sorted.length/2);
+ for(const side of [0,1]){
+  const rows=(side?sorted.slice(split):sorted.slice(0,split)).sort((a,b)=>a.y-b.y);
+  const top=big?105:97,bottom=h-28;
+  const dy=Math.min(big?69:53,(bottom-top)/Math.max(1,rows.length-1));
+  const ys=[];
+  for(let i=0;i<rows.length;i++)ys[i]=Math.min(bottom-(rows.length-1-i)*dy,Math.max(i?ys[i-1]+dy:top,rows[i].y));
+  for(let i=ys.length-2;i>=0;i--)ys[i]=Math.max(top+i*dy,Math.min(ys[i],ys[i+1]-dy));
+  const start=side?w-indent-padding:indent;
+  const end=side?start-12:start+padding-15;
+  rows.forEach((a,i)=>{
+   const part=collection.find(p=>p.key===(rename[a.key]||a.key));
+   if(!part)return;
+   const y=Math.round(ys[i]);
+   const elbow=end+(a.x-end)*.29;
+   const path='M'+a.x.toFixed(1)+' '+a.y.toFixed(1)+' L'+elbow.toFixed(1)+' '+y+' H'+end;
+   const desc=({rtk:'后置定位天线',surround:'四角相机',power:'倒装动力组',compute:'机载智能计算',gear:'双滑橇支承',avionics:'姿态与推力控制'})[part.key]||part.caption;
+   const tx=start+(big?26:21);
+   markup.push('<g data-key="'+a.key+'" data-component="'+part.key+'" data-part="'+a.name+'">'
+    +'<path d="'+path+'" fill="none" stroke="#98a1ae" stroke-opacity=".86" stroke-width="1"/>'
+    +'<circle cx="'+a.x+'" cy="'+a.y+'" r="4.4" stroke="#ff7035" stroke-width="3" fill="#fff"/>'
+    +'<text x="'+start+'" y="'+(y-4)+'" fill="#ff753f" font-family="Consolas,monospace" font-size="'+(big?13:11)+'" font-weight="600">'+part.number+'</text>'
+    +'<text x="'+tx+'" y="'+(y-4)+'" fill="#f6f7f8" font-size="'+(big?16:13)+'" font-weight="600">'+part.name+'</text>'
+    +'<text x="'+tx+'" y="'+(y+15)+'" fill="#b0b8c2" font-size="'+(big?13:11)+'">'+desc+'</text></g>');
+  });
+ }
+ root.innerHTML=markup.join('');
+ root.dataset.frame=String(++serial);
+}
+export function markParts({cam,items,mode,selected,title,rtk,host,root,enabled,out,axis,collection,explode}){
  if(!enabled){root.replaceChildren();return}
  const {width:w,height:h,left,top}=host.getBoundingClientRect(),small=w<620;
  if(w<50||h<50)return;
  root.setAttribute('viewBox','0 0 '+w+' '+h);
  if(lastMode!==mode){previous.clear();lastMode=mode}
  const scene=projectScene(items,cam,w,h),anchors=[];
- for(const spec of specs(mode,rtk,selected,title,out)){
+ const rails=mode==='iso'&&w>=980&&h>=520&&explode>=15;
+ for(const spec of specs(mode,rtk,selected,title,out,rails)){
   const xy=scene.anchor(spec);
   if(xy&&anchors.every(v=>dist(v,xy)>12))anchors.push({...spec,...xy});
  }
+ if(rails)return labelRails(anchors,w,h,collection,selected,root);
  const blocks=[...document.querySelectorAll('.title,.tools,#explRow,.keys,.bar,#motion,#service')].filter(e=>!e.hidden).map(e=>{
   const b=e.getBoundingClientRect();return {x:b.left+b.width/2-left,y:b.top+b.height/2-top,rx:b.width/2,ry:b.height/2}
  });

@@ -37,7 +37,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
     }
     if(isPlaying&&!active) {
       const video=paired?pair:load(index);
-      if(paired&&!pair.getAttribute('src'))pair.src='assets/film/lineup.mp4?v=1';
+      if(paired&&!pair.getAttribute('src'))pair.src='assets/film/lineup.mp4?v=2';
       active=video;
       video.muted=true;
       if(video.ended)video.currentTime=0;
@@ -45,10 +45,9 @@ export function setupCinema({open,stopViewer,onApproach}) {
         if(e.name!=='AbortError'&&active===video){frozen=true;syncPlayback()}
       });
     }
-    const done=paired&&pair.ended;
-    btn.ariaLabel=done?'重播双机运镜':(frozen?'继续':'暂停')+(paired?'双机运镜':'运镜');
+    btn.ariaLabel=(frozen?'继续':'暂停')+(paired?'双机运镜':'运镜');
     btn.title=btn.ariaLabel;
-    btn.innerHTML=icon(done?'rotate':frozen?'play':'pause');
+    btn.innerHTML=icon(frozen?'play':'pause');
   }
   function lineup(on){
     paired=on;
@@ -138,27 +137,47 @@ export function setupCinema({open,stopViewer,onApproach}) {
       cues[i].style.setProperty('--played',(progress*100).toFixed(2));
     });
   });
-  pair.addEventListener('ended',()=>{
-    if(active!==pair)return;
-    active=null;
-    pairButton.ariaLabel=pairButton.title='重播双机运镜';
-    pairButton.innerHTML=icon('rotate');
-  });
   pairButton.onclick=$('film-motion').onclick=()=>{
-    frozen=paired&&pair.ended?false:!frozen;syncPlayback()
+    frozen=!frozen;syncPlayback()
   };
   $('film-prev').onclick=()=>cue(index-1);
   $('film-next').onclick=$('scroll-cue').onclick=()=>cue(paired?0:index+1);
   $('film-help').onclick=()=>{$('guide').showModal();syncPlayback()};
   $('guide').addEventListener('close',syncPlayback);
   cues.forEach((el,i)=>el.onclick=()=>cue(i));
-  $('reel-open').onclick=()=>{
+  // Only fetch the complete sound film after an explicit play request.
+  const chapterBar=reel.querySelector('.film-chapters');
+  const chapters=all('[data-second]');
+  function activeChapter(){
+    if(chapterBar.hidden)return;
+    const t=movie.currentTime;
+    chapters.forEach((el,i)=>{
+      const on=t>=Number(el.dataset.second)&&(!chapters[i+1]||t<Number(chapters[i+1].dataset.second));
+      if(on)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');
+    });
+  }
+  function openFilm(duo){
+    const path=duo?'assets/film/explorer-duo.mp4':'assets/film/explorer.mp4?v=3';
+    const name=duo?'Explorer 280 与 Explorer 550 产品短片，40 秒':'Explorer 280 产品特写，28 秒，无声';
+    reel.setAttribute('aria-label',name);
+    movie.setAttribute('aria-label',name);
+    chapterBar.hidden=!duo;
+    reel.classList.toggle('with-chapters',duo);
     reel.showModal();
     syncPlayback();
-    if(!movie.getAttribute('src'))movie.src='assets/film/explorer.mp4?v=3';
+    if(movie.getAttribute('src')!==path)movie.src=path;
     movie.currentTime=0;
+    activeChapter();
+    movie.play().catch(()=>{});
+  }
+  movie.addEventListener('timeupdate',activeChapter);
+  movie.addEventListener('seeking',activeChapter);
+  for(const el of chapters)el.onclick=()=>{
+    movie.currentTime=Number(el.dataset.second);
     movie.play().catch(()=>{});
   };
+  $('reel-open').onclick=()=>openFilm(false);
+  $('duo-open').onclick=()=>openFilm(true);
   $('reel-close').onclick=()=>reel.close();
   reel.addEventListener('click',e=>{if(e.target===reel)reel.close()});
   reel.addEventListener('close',()=>{movie.pause();syncPlayback()});

@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <link rel="preload" as="image" href="assets/film/lineup.webp?v=1" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/film/lineup.webp?v=2" fetchpriority="high">
   <title>Drone Explorer · Explorer 280 与 Explorer 550</title>
   <meta name="description" content="查看 Explorer 280 和 Explorer 550 的产品特写、三维拆解和载荷选装，探索 25 个技术专题、36 套高校课程体系、180 门课程、10 个科研方向和 10 个行业应用场景。">
   <meta property="og:title" content="Drone Explorer · Explorer 280 与 Explorer 550">
   <meta property="og:description" content="对比 Explorer 280 和 550。拆解 AI 计算核心与动力组件，切换五种载荷，体验机顶换电。">
-  <meta property="og:image" content="https://stone1282.github.io/drone-explorer/assets/film/lineup.webp?v=1">
+  <meta property="og:image" content="https://stone1282.github.io/drone-explorer/assets/film/lineup.webp?v=2">
   <link rel="icon" href="assets/mark.svg?v=3">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="cinema.css?v=4">
   <link rel="stylesheet" href="navigation.css">
-  <link rel="stylesheet" href="lineup.css?v=1">
+  <link rel="stylesheet" href="lineup.css?v=2">
+  <link rel="stylesheet" href="model-nav.css">
   <script src="navigation.js" defer></script>
-  <script src="assets/explorer.js?v=6" defer></script>
+  <script src="assets/explorer.js?v=7" defer></script>
 </head>
 <body>
   <section id="overview" aria-label="产品概览">
@@ -44,11 +45,14 @@
       </header>
       <section id="lineup" aria-label="Explorer 双机型">
         <div class="duo-visual">
-          <video id="duo-motion" muted playsinline preload="none" poster="assets/film/lineup.webp?v=1" aria-label="Explorer 280 与 Explorer 550 并列展示"></video>
+          <video id="duo-motion" muted playsinline loop preload="none" poster="assets/film/lineup.webp?v=2" aria-label="Explorer 280 与 Explorer 550 并列展示"></video>
         </div>
         <div class="duo-title">
           <h1><img src="assets/explorer-type.svg" alt="EXPLORER"></h1>
-          <p>AI 四旋翼无人机</p>
+          <p class="duo-subtitle">AI 四旋翼无人机</p>
+          <button id="duo-open" hidden type="button" aria-haspopup="dialog" aria-controls="reel">
+            <span><i data-icon="play"></i></span>观看双机短片 <small>00:40</small>
+          </button>
         </div>
         <div class="duo-choices">
           <article>
@@ -60,7 +64,7 @@
           <article>
             <h2>Explorer <strong>550</strong></h2>
             <p>室外平台 <span>·</span> 五种机腹载荷</p>
-            <div><a class="enter" href="550/" aria-label="Explorer 550 三维选装与拆解">3D 选装<i data-icon="arrow"></i></a>
+            <div><a class="enter" href="550/#exploded" aria-label="Explorer 550 三维拆解与选装">3D 拆解<i data-icon="arrow"></i></a>
               <a class="discover" href="topics/outdoor/" aria-label="了解 Explorer 550">了解机型<i data-icon="right"></i></a></div>
           </article>
         </div>
@@ -82,7 +86,7 @@
             <p>280 mm · 室内飞行平台</p>
             <div class="intro-buttons">
               <a href="#exploded" class="film-cta">进入 3D 拆解<i data-icon="arrow"></i></a>
-              <button id="reel-open"><span><i data-icon="play"></i></span>观看短片</button>
+              <button id="reel-open" aria-haspopup="dialog" aria-controls="reel"><span><i data-icon="play"></i></span>观看短片</button>
             </div>
           </section>
           <section class="scene-copy" inert>
@@ -145,24 +149,18 @@
   </section>
   <dialog id="reel" aria-label="Explorer 产品短片">
     <video id="full-film" controls playsinline preload="none" aria-label="无人机特写短片，时长 28 秒，无声"></video>
+    <div class="film-chapters" role="group" aria-label="双机短片章节" hidden>
+      <button data-second="0"><span>00:00</span>双机开场</button>
+      <button data-second="7.5"><span>00:07.5</span>280 拆解</button>
+      <button data-second="17.5"><span>00:17.5</span>机顶换电</button>
+      <button data-second="20"><span>00:20</span>550 拆解</button>
+      <button data-second="25.5"><span>00:25.5</span>双光云台</button>
+      <button data-second="30.5"><span>00:30.5</span>双叶桨</button>
+    </div>
     <button id="reel-close" aria-label="关闭短片"><i data-icon="close"></i></button>
   </dialog>
   <div id="teardown">
-  <header class="bar">
-    <a href="#overview" title="回到产品概览" class="brand"><img src="assets/mark.svg?v=3" width="36" height="36" alt="">Drone Explorer</a>
-    <nav aria-label="展示方式">
-      <button data-mode="exploded" aria-pressed="true"><i data-icon="layers"></i>爆炸视图</button>
-      <button data-mode="assembled" aria-pressed="false"><i data-icon="box"></i>装配视图</button>
-      <button data-mode="catalog" aria-pressed="false"><i data-icon="grid"></i>部件图鉴</button>
-    </nav>
-    <div class="actions">
-      <a href="550/" class="to-550" aria-label="切换到 Explorer 550">Explorer 550 <i data-icon="external"></i></a>
-      <a href="topics/" class="tech-shortcut" aria-label="技术专题"><i data-icon="book"></i><span>技术专题</span></a>
-      <button id="help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
-      <span class="divider"></span>
-      <a href="https://github.com/Stone1282/drone-explorer" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><i data-icon="github"></i></a>
-    </div>
-  </header>
+  <header class="model-nav"></header>
   <main id="workspace">
     <section id="stage" aria-label="无人机三维视图">
       <div id="ground"></div>
@@ -225,7 +223,7 @@
   <dialog id="guide">
     <div class="dialog-head"><h2>操作指南</h2><button aria-label="关闭" id="close"><i data-icon="close"></i></button></div>
     <div class="instructions">
-      <div><i data-icon="play"></i><b>看特写</b><span>首页可选择 Explorer 280 或 550。向下滚动查看 280 的七段特写，按空格暂停运镜。点击左上角标志返回双机概览。</span></div>
+      <div><i data-icon="play"></i><b>看特写</b><span>首页可选择 Explorer 280 或 550。向下滚动查看 280 的七段特写，按空格暂停运镜。点击左上角标志返回双机概览。选择右上角机型名称，切换时保留当前视图和拆解进度。</span></div>
       <div><i data-icon="rotate"></i><b>旋转</b><span>拖动模型，或用方向键改变视角。</span></div>
       <div><i data-icon="zoom"></i><b>缩放</b><span>滚动鼠标滚轮，或双指捏合。右键或双指拖动可平移。</span></div>
       <div><i data-icon="layers"></i><b>拆解</b><span>拖动下方滑块，或按空格键播放、暂停装拆动画。</span></div>

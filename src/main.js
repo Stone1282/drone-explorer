@@ -1,3 +1,4 @@
+import {modelNav,initialSplit} from './model-nav.js';
 import {Viewer} from './viewer.js';
 import {setupCinema} from './cinema.js';
 import {parts, findPart} from './parts.js';
@@ -8,6 +9,7 @@ const press=(btn,value)=>btn.setAttribute('aria-pressed',String(value));
 const attr=(btn,title)=>{btn.setAttribute('aria-label',title);btn.title=title};
 let cinema,starting=false,viewer,ready=false,fallback=false,focused=null,category='全部',view='exploded',progress=100;
 let animation=0, direction=-1,returnTo='exploded',fromList=false;
+const updateNav=modelNav(280);
 setupIcons();
 
 function guide(){$('guide').showModal()}
@@ -17,7 +19,10 @@ $('guide').onclick=e=>{if(e.target===$('guide')) {
   const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close();
 }};
 function navigate(id){
-  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  if(location.hash!=='#'+id||location.search.includes('split=')){
+    const url=new URL(location.href);url.searchParams.delete('split');url.hash=id;
+    history.pushState(null,'',url);
+  }
   visit();
 }
 function visit(first=false) {
@@ -46,9 +51,7 @@ function update(n) {
   if(ready){viewer.t=progress/100;viewer.redraw()}
   if(progress>=100)direction=-1;
   if(progress<=0)direction=1;
-  if(!focused&&view!=='catalog')for(const btn of $$('nav button')){
-    press(btn,btn.dataset.mode===(Math.round(progress)>0?'exploded':'assembled'));
-  }
+  if(!focused&&view!=='catalog')updateNav(percent==='0%'?'assembled':'exploded',Math.round(progress));
 }
 function playback() {
   if(!ready||focused||view==='catalog')return;
@@ -177,7 +180,7 @@ function route(first=false){
   $('workspace').classList.toggle('focused',!!part);
   document.querySelector('.focus-bar').hidden=!part;
   $('tags').hidden=!!part&&!part.details;
-  for(const btn of $$('[data-mode]'))press(btn,btn.dataset.mode===(part?(fromList?'catalog':returnTo):mode));
+  updateNav(part?(fromList?'catalog':returnTo):mode,progress);
   if(ready)viewer.suspended=catalog;
   if(catalog){renderCatalog();return}
   if(part)about(part);
@@ -188,7 +191,7 @@ function route(first=false){
     } else {viewer.reset()}
     if(!part) {
       if(restore)update(progress);
-      else if(first||prev==='catalog')update(mode==='exploded'?100:0);
+      else if(first||prev==='catalog')update(mode==='exploded'?(first?initialSplit(100):100):0);
       else transition(mode==='exploded'?100:0);
     }
   }else if(fallback){

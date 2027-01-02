@@ -1,0 +1,49 @@
+:root{--bar:72px}
+.model-nav{height:var(--bar);padding:0 3.15%;border-block:1px solid #ffffff24;background:#060607;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;line-height:1.2}
+.model-nav a,.model-nav button,.model-nav nav,.model-actions{display:flex;align-items:center;white-space:nowrap}
+.model-logo{font:700 22px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-1px;gap:10px;color:#f9f9fb}
+.model-logo img{display:block;transform:rotate(-6deg)}
+.model-nav nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#16171a;padding:4px;border-radius:12px;gap:3px}
+.model-nav nav button{height:36px;font-size:14px;font-weight:550;padding:0 19px;border-radius:9px;color:#adb2bb;gap:8px}
+.model-nav nav svg{width:17px;height:17px}
+.model-nav nav button:hover{background:#23252a;color:white}
+.model-nav nav button[aria-pressed=true]{background:#32353a;color:white;box-shadow:0 2px 4px #27323c1a}
+.model-actions{gap:20px;color:#cacdd3;font-size:14px;font-weight:500}
+.model-actions a,.model-actions button{gap:8px}
+.model-actions a:hover,.model-actions button:hover{color:#ff773f}
+.model-actions a:last-child{border-left:1px solid #ffffff24;padding-left:20px}
+.model-actions a:last-child svg{width:23px;height:23px}
+#model-switch{color:#f0f2f5;font-weight:600;gap:0}
+#model-switch span{margin-right:.32em}
+#model-switch:hover{color:#ff8753}
+#model-switch svg{width:16px;height:16px;margin-left:6px;color:#ff753f}
+@media(max-height:790px){:root{--bar:64px}}
+@media(max-width:1430px){.model-actions a[aria-label="技术专题"] span{display:none}}
+@media(max-width:1230px){.model-actions button span{display:none}.model-actions{gap:14px}.model-actions a:last-child{padding-left:14px}.model-nav nav button{padding:0 14px}}
+@media(max-width:1000px){
+ .model-nav{padding:0 20px}.model-logo{font-size:19px}.model-logo img{width:30px;height:30px}
+ .model-actions{gap:11px}.model-actions a:last-child{display:none}.model-nav nav button{padding:0 9px;gap:5px;font-size:13px}
+}
+@media(min-width:740px) and (max-width:800px){#model-switch span{display:none}.model-logo{font-size:17px;gap:6px}}
+@media(max-width:739px){
+ :root{--bar:110px}
+ .model-nav{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 48px;padding:0 16px}
+ .model-actions{grid-area:1/2;font-size:13px;gap:14px}
+ .model-nav nav{position:static;transform:none;grid-area:2/1/3/3;justify-content:space-between}
+ .model-nav nav button{flex:1;font-size:13px;gap:6px;height:33px;padding-inline:3px}
+ .model-nav nav svg{width:15px;height:15px}
+}
+@media(max-width:405px){.model-logo{font-size:17px;gap:7px}.model-actions{gap:10px}#model-switch span{display:none}.model-nav nav button{font-size:12px}}
+@media(max-width:345px){.model-nav{padding:0 11px}.model-nav nav button{gap:4px}}
+@media(max-height:560px) and (orientation:landscape){
+ :root{--bar:49px}
+ .model-nav{display:flex;gap:5px;padding-inline:12px}
+ .model-nav nav{position:static;transform:none;padding:3px}
+ .model-nav nav button{font-size:12px;padding:0 6px;height:28px}
+ .model-actions{gap:9px}.model-actions button span,.model-actions a:last-child,#model-switch span{display:none}
+ .model-logo{font-size:17px}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:640px){.model-logo span{display:none}}
+@media(max-height:560px) and (orientation:landscape) and (max-width:490px){.model-nav nav svg,.model-actions a[aria-label="技术专题"]{display:none}}
+html:fullscreen .model-nav,body.immersive .model-nav{display:none}
+html:fullscreen,body.immersive{--bar:0px}

@@ -1,9 +1,12 @@
+import {modelNav,initialSplit} from '../model-nav.js';
+import {catalog} from './catalog.js';
 import D from './config.json';
 import {icon,setupIcons} from '../icons.js';
 import {markParts} from './leaders.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+const updateNav=modelNav(550);
 setupIcons();
 const $=k=>document.getElementById(k),Q=s=>[...document.querySelectorAll(s)],V=(...p)=>new T.Vector3(...p),F=D.checks,host=$('stage'),rad=Math.PI/180;
 const options={
@@ -103,9 +106,58 @@ function setGuides(){
   }
  }
 }
-const presets={iso:[[.51,1,.35],[0,0,-55],906,493],side:[[1,0,0],[0,0,-55],718,442],top:[[0,-.00001,1],[0,0,0],820,675],roof:[[.82,.76,.59],[0,60,65],395,287],bottom:[[.89,.42,-.48],[0,19,-97],544,374],pod:[[.50,1,-.18],[0,0,-127],367,244],base:[[1,-1,.54],[216.16,-170,4],210,156],battery:[[1,.5,.79],[0,-10,102],397,285]};
+// Distances follow each airframe's diagonal, so the same slider fraction reads alike.
+const links=new T.Group();
+const explodingLines=[];
+scene.add(links);
+function makePaths(){
+ const segment=(start,end)=>{
+  const g=new T.BufferGeometry().setFromPoints([start.clone(),start.clone()]);
+  const line=new T.Line(g,new T.LineDashedMaterial({color:0x99a8bd,dashSize:5,gapSize:6,transparent:true,opacity:.57,depthWrite:false}));
+  line.frustumCulled=false;links.add(line);
+  explodingLines.push({line,start,end});
+ };
+ for(const [x,y] of F.axes){
+  const [sx,sy]=[Math.sign(x),Math.sign(y)];
+  segment(V(x,y,0),(k,s)=>V(x+sx*s.x*k,y+sy*s.y*k,0));
+  segment(V(x,y,0),(k,s)=>V(x+sx*s.x*k,y+sy*s.y*k,-46-s.z*.48*k));
+  segment(V(x,y,0),(k,s)=>V(x+sx*s.x*k,y+sy*s.y*k,28+s.z*(y<0&&rtk?.75:.33)*k));
+ }
+ for(const x of [-40,40]){
+  segment(V(x,-18,0),(k,s)=>V(x,-18,66+s.z*.75*k));
+  segment(V(x,-18,0),(k,s)=>V(x,-18,-47-s.z*.59*k));
+ }
+ segment(V(0,98,45),(k,s)=>V(0,98,47+s.z*1.74*k));
+ segment(V(0,-24,45),(k,s)=>V(-s.x*k,-24,56+s.z*1.44*k));
+ segment(V(0,170,-26),(k,s)=>V(s.camera*k,230+s.nose*k,-35+s.z*1.75*k));
+}
+function updatePaths(level,spread){
+ links.visible=level>.08&&['iso','side','top'].includes(mode)&&!inspected;
+ if(!links.visible)return;
+ explodingLines.forEach(({line,start,end},i)=>{
+  const p=start.clone(),q=end(level,spread);
+  if(i<12&&i%3){p.x=q.x;p.y=q.y}
+  const g=line.geometry;
+  g.attributes.position.setXYZ(0,p.x,p.y,p.z);
+  g.attributes.position.setXYZ(1,q.x,q.y,q.z);g.attributes.position.needsUpdate=true;
+  if(!g.attributes.lineDistance)line.computeLineDistances();
+  else{g.attributes.lineDistance.setX(1,p.distanceTo(q));g.attributes.lineDistance.needsUpdate=true}
+ });
+}
+function travel(){
+ const full=['iso','side','top'].includes(mode);
+ // Z offsets come from the assembly groups. Spread the four motor stacks radially as separate units.
+ if(!full)return {x:0,y:0,z:88,camera:0,nose:57};
+ const aspect=host.clientHeight/Math.max(1,host.clientWidth);
+ const extra=Math.max(0,Math.min(.43,(aspect-.78)*.84));
+ const scale=550/280;
+ return {x:64*scale,y:39*scale,z:81*scale*(1+extra),camera:130*scale,nose:41*scale};
+}
+const presets={iso:[[-.325,1,.468],[0,0,-55],894,536],side:[[1,0,0],[0,0,-55],718,442],top:[[0,-.00001,1],[0,0,0],820,675],roof:[[.82,.76,.59],[0,60,65],395,287],bottom:[[.89,.42,-.48],[0,19,-97],544,374],pod:[[.50,1,-.18],[0,0,-127],367,244],base:[[1,-1,.54],[216.16,-170,4],210,156],battery:[[1,.5,.79],[0,-10,102],397,285]};
 function view(v,keep=false){
+ if(inspected||catalogOpen)return;
  if(v!==mode)stopLift();
+ if(!keep)pauseOrbit();
  if(!keep){
   if(v==='battery'||v==='pod'||mode==='battery')$('explode').value=0;
   unfold=+$('explode').value<100;
@@ -119,7 +171,7 @@ function view(v,keep=false){
  $('service').hidden=$('serviceInfo').hidden=v!=='battery';$('explRow').hidden=v==='battery';
  $('view').classList.toggle('servicing',v==='battery');
  $('brief').hidden=tab==='audit'||v==='battery';
- mode=v;saveHash();const at=steps.indexOf(v),[vec,center,w,h]=presets[v];
+ mode=v;const at=steps.indexOf(v),[vec,center,w,h]=presets[v];
  $('heading').textContent=v==='pod'?options[selected][0]:names[at];$('modeNo').textContent='EXPLORER 550   /   '+selected;
  $('motion').hidden=!(v==='pod'&&F.modules[selected].pivot);
  $('view').classList.toggle('adjust',!$('motion').hidden);
@@ -131,12 +183,21 @@ function view(v,keep=false){
   controls.target.copy(p);cam.position.copy(V(...vec).normalize().multiplyScalar(1300).add(p));cam.zoom=1;cam.lookAt(p);controls.update()
  }
  const W=host.clientWidth,H=host.clientHeight,d=Number($('explode').value)/100,pad=$('fields').checked||$('rotors').checked?1.13:1;
- const factor=Math.max(w/W*pad,(h+(v==='top'?0:210*d))/H*pad);
+ const spread=travel();
+ const top=v==='top',whole=top||v==='side'||v==='iso';
+ const horizontal=whole&&!top&&W>=980?Math.max(650,W-(260+40*d)):W;
+ const factor=Math.max((w+2*spread.x*d)/horizontal*pad,(h+(whole?(top?2*spread.y:spread.z*2.19):210)*d)/H*pad);
  Object.assign(cam,{left:-W*factor/2,right:W*factor/2,top:H*factor/2,bottom:-H*factor/2});cam.updateProjectionMatrix();update();
 }
 function update(){
  if(!ready)return;
  const level=Number($('explode').value)/100,[yaw,tilt]=yawData();
+ const spread=travel();
+ $('explode').style.setProperty('--split',Math.round(level*100)+'%');
+ const viewName=level>0?'exploded':'assembled';
+ updateNav(viewName,Math.round(level*100));
+ if(mode==='iso')$('heading').textContent=level>0?'爆炸视图':'整机装配';
+ if(!disassemblyFrame)saveHash();
  $('yNum').value=yaw+'°';$('tNum').value=tilt+'°';$('explNum').textContent=Math.round(level*100)+'%';
  const service=mode==='battery',pose=battPose(service?+$('lift').value:0);
  if(service)liftOutput(pose);
@@ -158,26 +219,47 @@ function update(){
    o.position.copy(base.clone().sub(base.applyQuaternion(o.quaternion)));
   }
   if(service)placeBattery(o,kind,pose);
-  if(kind==='depth')o.position.y=level*57;
-  if(kind==='body'&&/^(Flank|Service-panel|Mark)-/.test(name))o.position.x=level*(name.includes('--')?-72:72);
+  if(/^[FR][LR]-/.test(name)&&['motors','blades','rtk','surround','pads'].includes(kind)){
+   o.position.x=(name[1]==='L'?-1:1)*spread.x*level;
+   o.position.y=(name[0]==='F'?1:-1)*spread.y*level;
+  }
+  if(kind==='depth'){
+   o.position.x=spread.camera*level;o.position.y=level*spread.nose;
+   if(spread.camera)h=1.75;
+  }
+  if(kind==='blades')h=-.48;
+  if(name==='H7D-Pro-ref'){h=-.52;o.position.x=spread.x*level}
+  if(name==='ESC75A-ref'){h=-.68;o.position.x=-spread.x*level}
+  if(kind==='compute'&&spread.x){
+   h+=.24;
+   o.position.y=-spread.y*1.45*level;
+  }
+  if(name==='H01-Compute')h=.42;
+  if(kind==='body'&&/^(Flank|Service-panel|Mark)-/.test(name))o.position.x=level*(name.includes('--')?-1:1)*(72+spread.x*.44);
   if(opt&&kind!=='mount')h=-1.08;
-  if(name.startsWith('B02-')||kind==='handle')h=1.44;
+  if(name.startsWith('B02-')||kind==='handle'){h=1.44;o.position.x=-spread.x*level}
   if(kind==='lockLeft'||kind==='lockRight')o.position.x=(kind==='lockRight'?1:-1)*D.battery.travel*Math.min(1,level*10);
   if(name.startsWith('Mid360'))h=1.74;
   if(name==='H06-Radar-Seat')h=.58;
   if(kind==='rtk'&&name.includes('post'))h=.54;
   if(mode==='base')h*=.7;
-  o.position.z+=level*h*88;
+  o.position.z+=level*h*spread.z;
  }
- discs.forEach(o=>{o.visible=$('rotors').checked&&mode!=='pod'&&mode!=='roof'&&mode!=='base';o.position.z=-46-level*.44*88});
+ discs.forEach((o,i)=>{
+  const [x,y]=F.axes[i];
+  o.visible=$('rotors').checked&&mode!=='pod'&&mode!=='roof'&&mode!=='base';
+  o.position.set(x+Math.sign(x)*spread.x*level,y+Math.sign(y)*spread.y*level,-46-level*.48*spread.z);
+ });
+ updatePaths(level,spread);
  setGuides();renderer.shadowMap.needsUpdate=true;draw();
 }
 function draw(){
- if(raf||!ready)return;
+ if(raf||!ready||catalogOpen)return;
  raf=requestAnimationFrame(()=>{raf=0;renderer.render(scene,cam);markers()});
 }
 function markers(){
- markParts({cam,items,mode,selected,title:options[selected][1],rtk,host,root:$('pins'),enabled:$('labels').checked,axis:guides.getObjectByName('optical-axis'),out:mode==='battery'&&+$('lift').value>555});
+ if(inspected||catalogOpen){$('pins').replaceChildren();return}
+ markParts({cam,items,mode,selected,collection,explode:+$('explode').value,title:options[selected][1],rtk,host,root:$('pins'),enabled:$('labels').checked,axis:guides.getObjectByName('optical-axis'),out:mode==='battery'&&+$('lift').value>555});
 }
 const B=D.battery;
 let liftAnim=0,liftGoal=1000;
@@ -232,22 +314,30 @@ function selection(){
   let yes=b.dataset.code===selected;b.classList.toggle('sel',yes);b.setAttribute('aria-checked',yes);
  }
  document.body.dataset.option=selected;document.body.dataset.rtk=String(rtk);
- saveHash();
  view(mode);
 }
 function saveHash(){
- history.replaceState(null,'','#'+selected+(rtk?'-RTK':'-STD')+(['battery','pod'].includes(mode)?'-'+mode:''));
+ if(!ready||catalogOpen||inspected)return;
+ const percent=+$('explode').value;
+ const suffix=['battery','pod'].includes(mode)?'-'+mode:percent?'-exploded':'';
+ const hash='#'+selected+(rtk?'-RTK':'-STD')+suffix;
+ const query=percent&&percent<100?'?split='+percent:'';
+ if(location.hash!==hash||location.search!==query)history.replaceState(null,'',location.pathname+query+hash);
 }
 function reset(){
+ pauseOrbit();
+ if(inspected){setPartCamera(true);return}
  stopLift();$('lift').value=0;
  $('explode').value=$('yaw').value=$('tilt').value=0;
  ghost=false;$('clear').setAttribute('aria-pressed','false');
  $('fields').checked=$('rotors').checked=false;$('labels').checked=$('cord').checked=true;view('iso');
 }
-function resize(){if(!ready)return;renderer.setSize(host.clientWidth,host.clientHeight,false);view(mode,true)}
+function resize(){if(!ready||catalogOpen)return;if(inspected){setPartCamera(false);return}renderer.setSize(host.clientWidth,host.clientHeight,false);view(mode,true)}
 let disassemblyFrame=0,unfold=true;
 function stopDisassembly(){
+ const moving=!!disassemblyFrame;
  cancelAnimationFrame(disassemblyFrame);disassemblyFrame=0;
+ if(moving)saveHash();
  const btn=$('autoExplode');
  btn.innerHTML=icon('play');
  btn.ariaLabel=btn.title=unfold?'播放拆解':'播放装配';
@@ -259,30 +349,164 @@ function explodeTo(percent){
  if(percent>=100)unfold=false;
  view(mode,true);
 }
-function animateDisassembly(){
+function animateDisassembly(jump=false){
  if(disassemblyFrame){stopDisassembly();return}
- const start=+$('explode').value,goal=unfold?100:0;
- const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.abs(goal-start)*20;
+ const quick=jump===true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let start=+$('explode').value,goal=unfold?100:0;
+ let duration=reduce?0:quick?830:Math.abs(goal-start)/.038;
+ let returnToExploded=!quick&&!reduce&&start>0&&goal===0;
  let when;
  function animate(t){
    when??=t;
    const u=duration?Math.min(1,(t-when)/duration):1;
-   explodeTo(start+(goal-start)*u*u*(3-2*u));
-   if(u===1)stopDisassembly();
-   else disassemblyFrame=requestAnimationFrame(animate);
+   explodeTo(start+(goal-start)*(quick?u*u*(3-2*u):u));
+   if(u===1&&returnToExploded){
+    start=0;goal=100;duration=100/.038;when=t;returnToExploded=false;
+   }else if(u===1){stopDisassembly();saveHash();return}
+   disassemblyFrame=requestAnimationFrame(animate);
  }
  const btn=$('autoExplode');
  btn.innerHTML=icon('pause');btn.ariaLabel=btn.title='暂停';
  disassemblyFrame=requestAnimationFrame(animate);
 }
+const collection=catalog(options);
+let inspected=null, catalogOpen=false, orbitFrame=0;
+const main=document.querySelector('main');
+function pauseOrbit(){
+ cancelAnimationFrame(orbitFrame);orbitFrame=0;
+ $('spin').setAttribute('aria-pressed','false');$('spin').title=$('spin').ariaLabel='自动旋转';
+}
+function toggleOrbit(){
+ if(orbitFrame){pauseOrbit();return}
+ $('spin').setAttribute('aria-pressed','true');$('spin').title=$('spin').ariaLabel='停止旋转';
+ let previous=performance.now();
+ const travel=t=>{
+  const v=cam.position.clone().sub(controls.target);
+  v.applyAxisAngle(worldUp,Math.min(64,t-previous)*.00028);
+  previous=t;cam.position.copy(controls.target).add(v);controls.update();
+  orbitFrame=requestAnimationFrame(travel);
+ };
+ orbitFrame=requestAnimationFrame(travel);
+}
+function switchDisplay(sheet,detail=null){
+ pauseOrbit();stopLift();stopDisassembly();
+ catalogOpen=sheet;inspected=detail;
+ main.hidden=sheet;$('gallery').hidden=!sheet;
+ $('config-panel').hidden=!!detail;$('part-note').hidden=!detail;
+ main.classList.toggle('single-part',!!detail);
+ if(sheet||detail)updateNav('catalog');
+ if(sheet){history.replaceState(null,'',location.pathname+'#catalog');if(!$('part-grid').children.length)fillCatalog()}
+ window.scrollTo(0,0);
+}
+function fillCatalog(group='全部'){
+ const groups=['全部',...new Set(collection.map(p=>p.category))];
+ $('categories').innerHTML=groups.map(n=>'<button aria-pressed="'+(group===n)+'">'+n+'</button>').join('');
+ for(const btn of $('categories').children)btn.onclick=()=>fillCatalog(btn.textContent);
+ $('part-grid').replaceChildren();
+ for(const p of collection){
+  if(group!=='全部'&&p.category!==group)continue;
+  const card=document.createElement('button');
+  card.className='part-card';card.dataset.key=p.key;
+  card.innerHTML='<span>'+p.number+'</span><img alt="" src="../assets/550/parts/'+p.key+'.webp"><b>'+p.name+'</b><small>'+p.caption+'</small>'+icon('arrow');
+  card.onclick=()=>showPart(p.index);
+  $('part-grid').appendChild(card);
+ }
+}
+function showPart(index){
+ const p=collection[(index+collection.length)%collection.length];
+ switchDisplay(false,p);
+ $('part-category').textContent=p.category+'  /  '+p.number;
+ $('part-name').textContent=p.name;$('part-caption').textContent=p.caption;
+ $('part-copy').textContent=p.description;
+ $('part-number').textContent=p.number+' / '+collection.length;
+ $('part-open').onclick=()=>{
+  if(p.key.startsWith('M'))selected=p.key;
+  if(p.key==='rtk')rtk=true;
+  const v=({battery:'battery',lidar:'roof',dock:'bottom',rtk:'base',power:'base',surround:'base'})[p.key]||(/M[1-5]/.test(p.key)?'pod':'iso');
+  switchDisplay(false);$('explode').value=0;$('yaw').value=$('tilt').value=0;mode='iso';selection();view(v);
+ };
+ $('modeNo').textContent='EXPLORER 550  /  '+p.number;
+ $('heading').textContent=p.name;
+ setPartCamera(true);
+}
+function setPartCamera(reset){
+ const p=inspected;
+ if(!p||main.hidden)return;
+ const bounds=new T.Box3();
+ guides.clear();discs.forEach(d=>d.visible=false);links.visible=false;
+ for(const o of items){
+  o.visible=p.test(o.userData);
+  if(!o.visible)continue;
+  o.position.set(0,0,0);o.quaternion.identity();
+  for(const c of o.children)if(c.isMesh){c.material.opacity=1;c.material.transparent=false;c.material.depthWrite=c.castShadow=true}
+  bounds.expandByObject(o);
+ }
+ const size=bounds.getSize(V()),center=bounds.getCenter(V());
+ const diagonal=Math.max(...size.toArray(),1);
+ if(reset){
+  const a=({prop:[-.1,.26,1],avionics:[-.5,1,1.15],frame:[-.33,1,1.12],M1:[.3,1,-.65],M3:[-.6,1,-.55],compute:[-.45,1,.84],M2:[.52,1,-.15],M5:[-.46,1,-.2],dock:[.45,1,-.85]})[p.key]||[-.52,1,.43];
+  controls.target.copy(center);
+  cam.position.copy(center).addScaledVector(V(...a).normalize(),1300);
+  cam.zoom=1;cam.lookAt(center);controls.update();
+ }
+ const w=host.clientWidth,h=host.clientHeight;
+ const multiplier=({depth:1.28,frame:1.23,prop:1.12,battery:1.16,avionics:1.16})[p.key]||1.34;
+ const scale=Math.max(multiplier*diagonal/w,multiplier*diagonal/h);
+ Object.assign(cam,{left:-w*scale/2,right:w*scale/2,top:h*scale/2,bottom:-h*scale/2});
+ renderer.setSize(w,h,false);cam.updateProjectionMatrix();
+ renderer.shadowMap.needsUpdate=true;draw();
+}
+function setMode(name,instant=false){
+ const wasSheet=catalogOpen||inspected;
+ switchDisplay(name==='catalog');
+ if(name==='catalog')return;
+ const value=name==='exploded'?100:0;
+ if(wasSheet||!['iso','side','top'].includes(mode)){
+  $('explode').value=value;
+  $('fields').checked=false;
+  view('iso');return;
+ }
+ if(instant||+$('explode').value===value)explodeTo(value);
+ else{unfold=value===100;animateDisassembly(true)}
+}
+function initNav(){
+ $('pins').addEventListener('click',e=>{
+  const key=e.target.closest('[data-component]')?.dataset.component;
+  const i=collection.findIndex(p=>p.key===key);
+  if(i!==-1)showPart(i);
+ });
+ $('spin').onclick=toggleOrbit;
+ controls.addEventListener('start',pauseOrbit);
+ $('help').onclick=()=>{pauseOrbit();stopDisassembly();stopLift();$('guide').showModal()};
+ $('close').onclick=()=>$('guide').close();
+ $('guide').addEventListener('click',ev=>{if(ev.target===$('guide'))$('guide').close()});
+ $('back-gallery').onclick=()=>setMode('catalog');
+ $('prev-part').onclick=()=>showPart(inspected.index-1);
+ $('next-part').onclick=()=>showPart(inspected.index+1);
+ for(const btn of Q('[data-mode]'))btn.onclick=()=>setMode(btn.dataset.mode);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOrbit()});
+}
 function initUI(){
- $('autoExplode').onclick=animateDisassembly;
+ const startMode=location.hash;
+ window.addEventListener('hashchange',()=>{
+  const key=location.hash.slice(1);
+  if(['exploded','assembled','catalog'].includes(key))setMode(key,true);
+ });
+ makePaths();
+ initNav();
+ $('autoExplode').onclick=()=>animateDisassembly();
  $('view').addEventListener('click',e=>{
    if(e.target.closest('[data-v],#home,.keys,.tools'))stopDisassembly();
  });
- $('explode').oninput=()=>{explodeTo(+$('explode').value);stopDisassembly()};
+ $('explode').oninput=()=>{
+  const percent=+$('explode').value;
+  unfold=percent>parseFloat($('explNum').textContent);
+  stopDisassembly();explodeTo(percent);stopDisassembly()
+ };
  const openBay=location.hash.endsWith('-battery'),showPod=location.hash.endsWith('-pod');let found=location.hash.match(/^#(M[1-5])(?:-(STD|RTK))?/);
  if(found){selected=found[1];rtk=found[2]!=='STD'}
+ const startExploded=(!startMode||startMode.endsWith('exploded'));
+ $('explode').value=startExploded?initialSplit(100):0;
  for(const [id,[name,short,note]] of Object.entries(options)){
   let b=document.createElement('button');b.className='item';b.dataset.code=id;b.setAttribute('role','radio');b.setAttribute('aria-label',id+' '+name);
   b.innerHTML='<img class="thumb" alt="" src="../assets/550/'+id+'.webp"><span class="model"><b>'+name+'</b><small>'+id+'　'+note+'</small></span><i class="rad"></i>';
@@ -316,7 +540,17 @@ function initUI(){
  for(let s of ['yaw','tilt'])$(s).oninput=()=>{unfold=true;stopDisassembly();$('explode').value=0;view(mode,true)};
  window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.key==='Escape'&&document.body.classList.contains('full'))$('full').click();
+  if($('guide').open)return;
+  if(e.key==='Escape'){
+   if(document.body.classList.contains('full'))$('full').click();
+   else if(inspected)setMode('catalog');
+   else if(catalogOpen)setMode('exploded');
+   return;
+  }
+  if(catalogOpen)return;
+  if(e.key===' '&&!e.target.closest('button,input,a')&&!$('explRow').hidden&&!inspected){
+   e.preventDefault();animateDisassembly();return;
+  }
   if(e.key.toLowerCase()==='r')reset();
   if(e.target!==host)return;
   const v=cam.position.clone().sub(controls.target);
@@ -334,7 +568,8 @@ function initUI(){
   e.preventDefault();controls.update();draw();
  });
  selection();coverage();
- if(openBay)view('battery');
+ if(startMode==='#catalog')setMode('catalog');
+ else if(openBay)view('battery');
  else if(showPod)view('pod');
 }
 async function boot(){
