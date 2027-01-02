@@ -11,7 +11,6 @@
 .duo-title{top:calc(var(--nav-height) + 3.1svh);width:92%}
 .duo-title h1{width:clamp(245px,min(29vw,47svh),600px);margin:auto;line-height:1}
 .duo-title h1 img{width:100%;display:block}
-.duo-subtitle{font-size:clamp(14px,1.1vw,22px);letter-spacing:.3em;color:#dddfe4;margin:1.7svh 0 0 .3em}
 #duo-open{min-height:44px;gap:10px;font-size:clamp(15px,1.04vw,22px);letter-spacing:.035em;margin:1.1svh 0 0;line-height:1.45;color:#f4f5f6}
 #duo-open span{width:26px;height:26px;border:1px solid #eeeeef;border-radius:50%;display:grid;place-items:center;transition:color .2s,background-color .2s}
 #duo-open svg{width:13px;height:13px}
@@ -84,7 +83,6 @@
  #cinema[data-lineup] #scroll-cue{display:flex}
 }
 @media(max-height:690px) and (orientation:landscape){
- .duo-subtitle{display:none}
  .duo-title{top:calc(var(--nav-height) + 1svh)}
  .duo-title h1{width:min(28vw,42svh)}
  #duo-open{position:absolute;left:50%;top:calc(95svh - var(--nav-height));transform:translate(-50%,-50%);font-size:13px;margin:0}

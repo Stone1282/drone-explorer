@@ -1,8 +1,10 @@
 # Drone Explorer
 
-[产品概览](https://stone1282.github.io/drone-explorer/) · [技术专题](https://stone1282.github.io/drone-explorer/topics/) · [28 秒短片](https://stone1282.github.io/drone-explorer/assets/film/explorer.mp4) · [三维爆炸图](https://stone1282.github.io/drone-explorer/#exploded) · [整机装配](https://stone1282.github.io/drone-explorer/#assembled) · [部件图鉴](https://stone1282.github.io/drone-explorer/#catalog)
+[产品概览](https://stone1282.github.io/drone-explorer/) · [40 秒双机短片](https://stone1282.github.io/drone-explorer/assets/film/explorer-duo.mp4) · [技术专题](https://stone1282.github.io/drone-explorer/topics/) · [28 秒短片](https://stone1282.github.io/drone-explorer/assets/film/explorer.mp4) · [三维爆炸图](https://stone1282.github.io/drone-explorer/#exploded) · [整机装配](https://stone1282.github.io/drone-explorer/#assembled) · [部件图鉴](https://stone1282.github.io/drone-explorer/#catalog)
 
 首页并列展示两款 AI 四旋翼无人机。选择 [Explorer 280](https://stone1282.github.io/drone-explorer/#exploded) 查看 12 组部件，或选择 [Explorer 550](https://stone1282.github.io/drone-explorer/550/) 组合载荷与定位设备。
+
+首屏使用双机同框的静音镜头。点击「观看双机短片」加载 40 秒的有声版（1920 × 1080、24 fps），可直接跳转到 280 拆解、顶部换电、550 拆解、双光云台与双叶桨。原机 28 秒短片仍可从下方产品特写打开。
 
 [![Explorer 280 和 Explorer 550](assets/film/lineup.webp)](https://stone1282.github.io/drone-explorer/)
 
