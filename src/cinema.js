@@ -1,11 +1,12 @@
 import {icon} from './icons.js';
+import {filmMotion} from './film-motion.js';
 
 const $=id=>document.getElementById(id);
 const all=selector=>[...document.querySelectorAll(selector)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
 // Native scrolling moves between shots. Playback within a shot remains independent.
-export function setupCinema({open,stopViewer,onApproach}) {
+export function setupCinema({open,stopViewer,onApproach,unfold}) {
   const section=$('overview'), pin=$('cinema'), stage=$('teardown');
   const shots=all('.shot'), captions=all('.scene-copy'), cues=all('[data-cue]');
   const reel=$('reel'), movie=$('full-film');
@@ -16,11 +17,21 @@ export function setupCinema({open,stopViewer,onApproach}) {
   let paired=true;
   const url=index=>'assets/film/'+shots[index].dataset.name;
   const progress=()=>Math.max(0,section.offsetHeight-pin.offsetHeight-offset());
+  // The seven thumbnails double as immediate first frames, including on slow connections.
+  for(const [i,shot] of shots.entries()){
+    shot.querySelector('video').poster=cues[i].querySelector('img').src;
+    if(i)captions[i].style.display='none';
+  }
   let index=-1, inFrame=true, frozen=reduced.matches||!!navigator.connection?.saveData;
   let scrollTick=0, previouslyVisible=true, active=null, scrollScene=-1;
+  let warmTimer=0, preparing=false;
+  function warmViewer(){
+    preparing=true;
+    onApproach();
+  }
+  const motion=filmMotion({pin,stage,shots,captions,family,foot,reduced:()=>reduced.matches&&frozen,unfold});
   function load(id) {
     const video=shots[id].querySelector('video');
-    if(!video.poster)video.poster=url(id)+'.webp?v=3';
     if(!video.getAttribute('src')&&!frozen){
       video.muted=true;
       video.src=url(id)+'.mp4?v=3';
@@ -82,47 +93,60 @@ export function setupCinema({open,stopViewer,onApproach}) {
     $('scroll-cue').ariaLabel=i===last?'进入 3D 拆解':'向下探索';
     syncPlayback();
   }
-  function measure() {
+  function measure(immediate=false) {
     scrollTick=0;
-    const top=stage.getBoundingClientRect().top;
-    const position=(scrollY-offset())/Math.max(1,progress());
-    const atStart=scrollY<offset()*.5;
+    const top=stage.offsetTop-scrollY;
+    const h=Math.max(1,pin.offsetHeight);
+    const start=offset();
+    const position=scrollY<start?Math.max(-1,scrollY/Math.max(1,start)-1):
+      Math.min(last+.33,(scrollY-start)*(last+.33)/Math.max(1,progress()));
+    const atStart=position<-.5;
     if(paired!==atStart)lineup(atStart);
     const visible=top>=3&&document.fullscreenElement!==document.documentElement&&!document.body.classList.contains('immersive');
     if(!visible&&inFrame){inFrame=false;syncPlayback()}
-    const scrollToScene=Math.max(0,Math.min(last,Math.round(position*(last+.33))));
+    const scrollToScene=atStart?-1:Math.min(last,Math.round(position));
     if(scrollScene!==scrollToScene) {
       scrollScene=scrollToScene;
-      switchTo(scrollScene);
+      switchTo(Math.max(0,scrollScene));
     }
     if(visible&&!inFrame){inFrame=true;if(!paired)load(index);syncPlayback()}
+    // Automatic playback can be ahead of the scroll. Keep the camera moving locally
+    // until the user reaches the next chapter marker.
+    const at=paired||index===scrollScene?position:Math.max(0,Math.min(last+.33,index+position-scrollScene));
+    motion.seek(at,Math.max(0,Math.min(1,1-top/h)),immediate);
     // Let the document finish scrolling before the canvas consumes wheel events.
     const settled=top<3;
     stage.classList.toggle('in-view',settled);
-    if(top<innerHeight*1.65)onApproach();
+    // Build the model between gestures. Leave the compositor free during close-up changes.
+    if(!preparing){
+      clearTimeout(warmTimer);
+      if(top<h*1.75)warmViewer();
+      else if(top<h*3.3)warmTimer=setTimeout(warmViewer,650);
+    }
     if(top>=innerHeight&&previouslyVisible)stopViewer();
     previouslyVisible=top<innerHeight;
   }
-  function schedule(){if(!scrollTick)scrollTick=requestAnimationFrame(measure)}
+  function schedule(){if(!scrollTick)scrollTick=requestAnimationFrame(()=>measure())}
   function cue(n){
     if(n>last){open('exploded');return}
     const next=Math.max(0,n);
     const y=offset()+next*progress()/(last+.33);
     if(location.hash&&location.hash!=='#overview')history.replaceState(null,'','#overview');
     window.scrollTo(0,Math.round(y));
-    if(paired)lineup(false);
-    switchTo(next);
+    scrollScene=-2;
+    measure();
   }
   function showOverview() {
+    const jump=scrollY>pin.offsetHeight*1.2;
     window.scrollTo(0,0);
-    scrollScene=-1;
-    measure();
+    scrollScene=-2;
+    measure(jump);
     lineup(true);
   }
   function showViewer(){
     if(document.fullscreenElement)return;
     window.scrollTo(0,stage.offsetTop);
-    measure();
+    measure(true);
   }
   // Advance only the visible film, never scroll the document or open a modal.
   shots.forEach((shot,i)=>{
@@ -130,6 +154,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
     v.addEventListener('ended',()=>{
       if(active===v && inFrame && i===index&&!frozen && scrollY<=progress()+offset()+1) {
         switchTo((i+1)%shots.length);
+        motion.seek(index,0);
       }else if(active===v){v.play().catch(()=>{});}
     });
     v.addEventListener('timeupdate',()=>{
@@ -138,7 +163,8 @@ export function setupCinema({open,stopViewer,onApproach}) {
     });
   });
   pairButton.onclick=$('film-motion').onclick=()=>{
-    frozen=!frozen;syncPlayback()
+    frozen=!frozen;syncPlayback();
+    if(reduced.matches)motion.layout()
   };
   $('film-prev').onclick=()=>cue(index-1);
   $('film-next').onclick=$('scroll-cue').onclick=()=>cue(paired?0:index+1);
@@ -181,7 +207,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
   $('reel-close').onclick=()=>reel.close();
   reel.addEventListener('click',e=>{if(e.target===reel)reel.close()});
   reel.addEventListener('close',()=>{movie.pause();syncPlayback()});
-  reduced.addEventListener('change',()=>{frozen=reduced.matches;syncPlayback()});
+  reduced.addEventListener('change',()=>{frozen=reduced.matches;motion.layout();syncPlayback()});
   document.addEventListener('visibilitychange',syncPlayback);
   document.addEventListener('fullscreenchange',schedule);
   document.addEventListener('keydown',e=>{
@@ -203,11 +229,14 @@ export function setupCinema({open,stopViewer,onApproach}) {
   }));
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',()=>{
+    motion.layout();
     if(reel.open)return;
     const atEnd=stage.classList.contains('in-view');
     if(atEnd)showViewer();
     else schedule();
   });
+  pin.classList.add('has-motion');
+  motion.layout();
   inFrame=!location.hash||location.hash==='#overview';
   switchTo(inFrame?0:last);
   if(!inFrame)showViewer();else showOverview();

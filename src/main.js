@@ -8,6 +8,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 const press=(btn,value)=>btn.setAttribute('aria-pressed',String(value));
 const attr=(btn,title)=>{btn.setAttribute('aria-label',title);btn.title=title};
 let cinema,starting=false,viewer,ready=false,fallback=false,focused=null,category='全部',view='exploded',progress=100;
+let preview=null;
 let animation=0, direction=-1,returnTo='exploded',fromList=false;
 const updateNav=modelNav(280);
 setupIcons();
@@ -226,12 +227,26 @@ async function init() {
   try {
     viewer=new Viewer({angle:changeAngle,open:navigate,stopOrbit});
     await viewer.load();
-    ready=true;route(true);viewer.render();
+    ready=true;route(true);previewSplit(preview);viewer.render();
     $('loader').hidden=true;
     viewer.gl.domElement.addEventListener('webglcontextlost',showStill,{once:true});
   } catch(err){console.error(err);showStill()}
 }
+// A natural scroll reveals the assembled aircraft first. Leave stored slider state,
+// explicit part links and the user's own 3D adjustments untouched.
+function previewSplit(t) {
+  preview=t;
+  if(!ready||view!=='exploded'||animation||focused||location.hash&&location.hash!=='#overview')return;
+  const percent=progress*(t??1);
+  if(Math.abs(viewer.t*100-percent)<.001)return;
+  viewer.t=percent/100;
+  $('amount').value=Math.round(percent);
+  $('amount').style.setProperty('--progress',Math.round(percent)+'%');
+  $('value').value=Math.round(percent)+'%';
+  viewer.redraw();
+}
 cinema=setupCinema({
+  unfold:previewSplit,
   open:navigate,
   onApproach:init,
   stopViewer:()=>{stopPlay();stopOrbit()}

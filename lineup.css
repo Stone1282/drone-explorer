@@ -1,10 +1,10 @@
 /* The two aircraft share one camera move. Both model links stay in frame. */
 #overview{height:585vh;height:585svh}
-#lineup{position:absolute;inset:0;isolation:isolate;z-index:2;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
-#cinema[data-lineup] #lineup{opacity:1;visibility:visible;transition:opacity .55s}
-.film-body,.film-foot{transition:opacity .42s,visibility 0s}
-#cinema[data-lineup] :is(.film-body,.film-foot){opacity:0;visibility:hidden;transition:opacity .36s,visibility 0s .36s}
-.duo-visual{position:absolute;inset:0;overflow:hidden;z-index:-1}
+#lineup{position:absolute;inset:0;isolation:isolate;z-index:2}
+#cinema:not(.has-motion) :is(.film-body,.film-foot){opacity:0;visibility:hidden}
+.duo-visual{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.duo-title,.duo-choices{pointer-events:none}
+.duo-title button,.duo-choices a{pointer-events:auto}
 .duo-visual video{position:absolute;width:min(96vw,137svh);max-width:none;left:50.7%;top:40.3%;transform:translate(-50%,-50%);aspect-ratio:16/9;object-fit:contain;display:block;
  mask-image:linear-gradient(90deg,transparent,#0003 2%,#000 9%,#000 91%,#0004 98%,transparent),linear-gradient(transparent,#000 16%,#000 82%,#000c 87%,transparent 100%);mask-composite:intersect}
 .duo-title,.duo-choices{text-align:center;position:absolute;left:50%;transform:translateX(-50%)}
