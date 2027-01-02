@@ -8,6 +8,12 @@
 
 [![Explorer 280 和 Explorer 550](assets/film/lineup.webp)](https://stone1282.github.io/drone-explorer/)
 
+## 全站动效
+
+桌面导航右侧的波形按钮可切换完整动效和轻量动效。手机端可在菜单中切换，三维视图在「操作指南」中提供同一开关。首次访问跟随系统动态效果偏好，手动选择保存在本机浏览器中。
+
+所有静态页面通过 `motion.js` 和 `motion.css` 使用同一套转场。跨页切换采用浏览器原生视图过渡，目录卡片与对应文章共享封面。浏览器兼容性受限时使用普通导航与页内入场动画。两款 3D 展示保留独立的相机、载荷和拆解逻辑。
+
 ## Explorer 550 室外平台
 
 两款机型共用「爆炸视图」「装配视图」「部件图鉴」导航。右上角的机型入口保留当前视图和拆解进度。可对照 [280 拆解 50%](https://stone1282.github.io/drone-explorer/?split=50#exploded) 与 [550 拆解 50%](https://stone1282.github.io/drone-explorer/550/?split=50#exploded)，或打开 [550 的 18 组部件图鉴](https://stone1282.github.io/drone-explorer/550/#catalog)。两款动力组的分离行程按各自对角轴距换算。

@@ -56,11 +56,18 @@ if(clip){
     toggle.lastElementChild.hidden=!clip.paused;
   };
   const play=()=>clip.play().catch(paint);
-  let enabled=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
+  const reduced=window.ExplorerMotion?.preference??matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled=!reduced.matches&&!navigator.connection?.saveData;
+  let inView=false;
+  reduced.addEventListener('change',()=>{
+    enabled=!reduced.matches&&!navigator.connection?.saveData;
+    if(enabled&&inView)play();else clip.pause();
+  });
   toggle.onclick=()=>{enabled=clip.paused;enabled?play():clip.pause()};
   clip.onplay=clip.onpause=paint;
   paint();
   new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting&&enabled)play();else clip.pause();
+    inView=entry.isIntersecting;
+    if(inView&&enabled)play();else clip.pause();
   }).observe(clip);
 }

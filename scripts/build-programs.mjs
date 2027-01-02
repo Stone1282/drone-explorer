@@ -73,6 +73,7 @@ function artwork(k,alt,up,large=false,order=0){
   const video=tech.get(k)?.media;
   const path=video?'assets/film/'+video+'.webp':artFolder+'/'+k+'.svg';
   if(!existsSync(path))throw Error('Missing artwork '+path);
+  if(large&&!video)return `<figure class="visual vector">${illustration(k,esc(alt))}</figure>`;
   return `<figure class="visual ${video?'photo':'vector'}"><img src="${up}${path}" loading="${order<4?'eager':'lazy'}" alt="${esc(alt)}">${large&&video?`<video data-tour muted loop playsinline preload="none" poster="${up}${path}" data-source="${up}assets/film/${video}.mp4" aria-label="${esc(alt)}"></video><button class="motion-control" type="button" aria-label="播放特写"><span>${icon('play')}</span><span hidden>${icon('pause')}</span></button>`:''}</figure>`;
 }
 function filters(s){

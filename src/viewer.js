@@ -184,7 +184,7 @@ export class Viewer {
     const [x,y]=this.project(vec(0,-107.5-100*t,0));
     floor.style.cssText='left:'+x+'px;top:'+y+'px;width:'+Math.min(w*.57,(210+t*15)*this.pixels)+'px;opacity:'+(this.pitch<0||detail?0:1);
   }
-  reduced() {return matchMedia('(prefers-reduced-motion: reduce)').matches}
+  reduced() {return (window.ExplorerMotion?.preference??matchMedia('(prefers-reduced-motion: reduce)')).matches}
   render() {
     if(!this.units||!this.el.clientWidth||this.suspended)return;
     const w=this.el.clientWidth,h=this.el.clientHeight;

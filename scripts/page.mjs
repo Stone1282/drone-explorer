@@ -16,11 +16,13 @@ export function shell(content,article=null,section='topics',intro) {
   <title>${esc(article?.title||categories[section])} · Drone Explorer</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="${home}assets/mark.svg">
-  <link rel="stylesheet" href="${home}library.css?v=5">
+  <link rel="stylesheet" href="${home}library.css?v=6">
   <link rel="stylesheet" href="${home}navigation.css">
+  <script defer blocking="render" src="${home}motion.js?v=1"></script>
   <script defer src="${home}navigation.js"></script>
-  <script defer src="${home}library.js?v=4"></script>
-  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css?v=2"><link rel="stylesheet" href="${home}missions.css"><link rel="stylesheet" href="${home}intelligence.css"><script type="module" src="${home}timing.js"></script><script defer src="${home}programs.js?v=${section==='courses'&&!article?4:3}"></script><script defer src="${home}replay.js"></script>`}${section==='courses'?`<link rel="stylesheet" href="${home}curriculum.css?v=2">`:''}
+  <script defer src="${home}library.js?v=5"></script>
+  ${section==='topics'?'':`<link rel="stylesheet" href="${home}programs.css?v=2"><link rel="stylesheet" href="${home}missions.css"><link rel="stylesheet" href="${home}intelligence.css"><script type="module" src="${home}timing.js"></script><script defer src="${home}programs.js?v=5"></script><script defer src="${home}replay.js"></script>`}${section==='courses'?`<link rel="stylesheet" href="${home}curriculum.css?v=2">`:''}
+  <link rel="stylesheet" href="${home}motion.css?v=1">
 </head>
 <body>
 <header class="top"><div class="wrap">

@@ -6,6 +6,8 @@ import {markParts} from './leaders.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+const motion=window.ExplorerMotion;
+const reduced=motion?.preference??matchMedia('(prefers-reduced-motion: reduce)');
 const updateNav=modelNav(550);
 setupIcons();
 const $=k=>document.getElementById(k),Q=s=>[...document.querySelectorAll(s)],V=(...p)=>new T.Vector3(...p),F=D.checks,host=$('stage'),rad=Math.PI/180;
@@ -154,7 +156,54 @@ function travel(){
  return {x:64*scale,y:39*scale,z:81*scale*(1+extra),camera:130*scale,nose:41*scale};
 }
 const presets={iso:[[-.325,1,.468],[0,0,-55],894,536],side:[[1,0,0],[0,0,-55],718,442],top:[[0,-.00001,1],[0,0,0],820,675],roof:[[.82,.76,.59],[0,60,65],395,287],bottom:[[.89,.42,-.48],[0,19,-97],544,374],pod:[[.50,1,-.18],[0,0,-127],367,244],base:[[1,-1,.54],[216.16,-170,4],210,156],battery:[[1,.5,.79],[0,-10,102],397,285]};
+// Interpolate a real orbit and orthographic framing instead of stretching the rendered image.
+let flyFrame=0,seatFrame=0,seatDistance=0;
+function stopFlight(){
+ cancelAnimationFrame(flyFrame);flyFrame=0;
+}
+function cameraPose(){
+ const v=cam.position.clone().sub(controls.target);
+ return {
+  origin:controls.target.clone(),distance:v.length(),bearing:Math.atan2(v.y,v.x),
+  pitch:Math.atan2(v.z,Math.hypot(v.x,v.y)),scale:(cam.right-cam.left)/cam.zoom
+ };
+}
+function flyTo(next){
+ const from=cameraPose();
+ view(next);
+ if(motion?.preference.matches||!ready)return;
+ const to=cameraPose();
+ const delta=to.bearing-from.bearing;
+ const arc=Math.atan2(Math.sin(delta),Math.cos(delta));
+ const start=performance.now();
+ function move(now){
+  const t=Math.min(1,(now-start)/740);
+  const u=t*t*(3-2*t);
+  const theta=from.bearing+arc*u,phi=T.MathUtils.lerp(from.pitch,to.pitch,u);
+  const r=T.MathUtils.lerp(from.distance,to.distance,u);
+  const width=T.MathUtils.lerp(from.scale,to.scale,u)*(1+.10*Math.sin(Math.PI*u));
+  controls.target.lerpVectors(from.origin,to.origin,u);
+  cam.position.set(r*Math.cos(theta)*Math.cos(phi),r*Math.sin(theta)*Math.cos(phi),r*Math.sin(phi)).add(controls.target);
+  cam.zoom=t===1?1:(cam.right-cam.left)/width;
+  cam.updateProjectionMatrix();cam.lookAt(controls.target);controls.update();draw();
+  flyFrame=t===1?0:requestAnimationFrame(move);
+ }
+ move(start);
+}
+function seatPayload(){
+ cancelAnimationFrame(seatFrame);seatDistance=0;
+ if(motion?.preference.matches||!['iso','top','side','pod','bottom'].includes(mode))return;
+ const start=performance.now();
+ function lower(now){
+  const t=Math.min(1,(now-start)/520);
+  seatDistance=38*(1-t)**3;
+  if(ready&&!catalogOpen&&!inspected)update();
+  seatFrame=t===1?0:requestAnimationFrame(lower);
+ }
+ lower(start);
+}
 function view(v,keep=false){
+ if(!keep)stopFlight();
  if(inspected||catalogOpen)return;
  if(v!==mode)stopLift();
  if(!keep)pauseOrbit();
@@ -243,7 +292,7 @@ function update(){
   if(name==='H06-Radar-Seat')h=.58;
   if(kind==='rtk'&&name.includes('post'))h=.54;
   if(mode==='base')h*=.7;
-  o.position.z+=level*h*spread.z;
+  o.position.z+=level*h*spread.z-(opt?seatDistance:0);
  }
  discs.forEach((o,i)=>{
   const [x,y]=F.axes[i];
@@ -286,7 +335,7 @@ function playLift(){
  const start=+$('lift').value;
  if(start===1000)liftGoal=0;
  if(start===0)liftGoal=1000;
- const t0=performance.now(),duration=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.abs(liftGoal-start)*3.25;
+ const t0=performance.now(),duration=reduced.matches?0:Math.abs(liftGoal-start)*3.25;
  const tick=now=>{
   const t=duration?Math.min(1,Math.max(0,(now-t0)/duration)):1;
   $('lift').value=Math.round(start+(liftGoal-start)*(t*t*(3-2*t)));
@@ -351,7 +400,7 @@ function explodeTo(percent){
 }
 function animateDisassembly(jump=false){
  if(disassemblyFrame){stopDisassembly();return}
- const quick=jump===true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const quick=jump===true,reduce=reduced.matches;
  let start=+$('explode').value,goal=unfold?100:0;
  let duration=reduce?0:quick?830:Math.abs(goal-start)/.038;
  let returnToExploded=!quick&&!reduce&&start>0&&goal===0;
@@ -389,6 +438,7 @@ function toggleOrbit(){
  orbitFrame=requestAnimationFrame(travel);
 }
 function switchDisplay(sheet,detail=null){
+ stopFlight();cancelAnimationFrame(seatFrame);seatDistance=0;
  pauseOrbit();stopLift();stopDisassembly();
  catalogOpen=sheet;inspected=detail;
  main.hidden=sheet;$('gallery').hidden=!sheet;
@@ -397,6 +447,7 @@ function switchDisplay(sheet,detail=null){
  if(sheet||detail)updateNav('catalog');
  if(sheet){history.replaceState(null,'',location.pathname+'#catalog');if(!$('part-grid').children.length)fillCatalog()}
  window.scrollTo(0,0);
+ motion?.scene(sheet?'gallery':detail?'part':'viewer');
 }
 function fillCatalog(group='全部'){
  const groups=['全部',...new Set(collection.map(p=>p.category))];
@@ -408,7 +459,7 @@ function fillCatalog(group='全部'){
   const card=document.createElement('button');
   card.className='part-card';card.dataset.key=p.key;
   card.innerHTML='<span>'+p.number+'</span><img alt="" src="../assets/550/parts/'+p.key+'.webp"><b>'+p.name+'</b><small>'+p.caption+'</small>'+icon('arrow');
-  card.onclick=()=>showPart(p.index);
+  card.onclick=()=>motion?motion.swap(()=>showPart(p.index)):showPart(p.index);
   $('part-grid').appendChild(card);
  }
 }
@@ -476,14 +527,18 @@ function initNav(){
   if(i!==-1)showPart(i);
  });
  $('spin').onclick=toggleOrbit;
- controls.addEventListener('start',pauseOrbit);
+ controls.addEventListener('start',()=>{stopFlight();pauseOrbit()});
  $('help').onclick=()=>{pauseOrbit();stopDisassembly();stopLift();$('guide').showModal()};
  $('close').onclick=()=>$('guide').close();
  $('guide').addEventListener('click',ev=>{if(ev.target===$('guide'))$('guide').close()});
- $('back-gallery').onclick=()=>setMode('catalog');
+ $('back-gallery').onclick=()=>motion?motion.swap(()=>setMode('catalog'),true):setMode('catalog');
  $('prev-part').onclick=()=>showPart(inspected.index-1);
  $('next-part').onclick=()=>showPart(inspected.index+1);
- for(const btn of Q('[data-mode]'))btn.onclick=()=>setMode(btn.dataset.mode);
+ for(const btn of Q('[data-mode]'))btn.onclick=()=>{
+  const next=btn.dataset.mode;
+  if(motion&&(next==='catalog'||inspected||catalogOpen))motion.swap(()=>setMode(next),next==='catalog');
+  else setMode(next);
+ };
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOrbit()});
 }
 function initUI(){
@@ -510,13 +565,13 @@ function initUI(){
  for(const [id,[name,short,note]] of Object.entries(options)){
   let b=document.createElement('button');b.className='item';b.dataset.code=id;b.setAttribute('role','radio');b.setAttribute('aria-label',id+' '+name);
   b.innerHTML='<img class="thumb" alt="" src="../assets/550/'+id+'.webp"><span class="model"><b>'+name+'</b><small>'+id+'　'+note+'</small></span><i class="rad"></i>';
-  b.onclick=()=>{selected=id;$('yaw').value=$('tilt').value=0;if(!['iso','side','pod','bottom','battery'].includes(mode))mode='iso';selection()};
+  b.onclick=()=>{selected=id;$('yaw').value=$('tilt').value=0;if(!['iso','side','pod','bottom','battery'].includes(mode))mode='iso';selection();seatPayload()};
   $('mainlist').appendChild(b);
  }
  $('mainlist').onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const ix=(+selected[1]-1+(['ArrowUp','ArrowLeft'].includes(e.key)?4:1))%5;let next=Q('[data-code]')[ix];next.click();next.focus()}};
- $('rtk').onclick=()=>{rtk=!rtk;selection()};$('rtkview').onclick=()=>view('base');
+ $('rtk').onclick=()=>{rtk=!rtk;selection()};$('rtkview').onclick=()=>flyTo('base');
  Q('[data-tab]').forEach(el=>el.onclick=()=>{tab=el.dataset.tab;$('payload').hidden=tab!=='payload';$('audit').hidden=tab!=='audit';$('brief').hidden=tab==='audit'||mode==='battery';Q('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b===el));coverage()});
- Q('[data-v]').forEach(el=>el.onclick=()=>view(el.dataset.v));
+ Q('[data-v]').forEach(el=>el.onclick=()=>flyTo(el.dataset.v));
  $('lift').oninput=()=>{stopLift();liftGoal=+$('lift').value===1000?0:1000;update()};
  $('runLift').onclick=playLift;
  $('home').onclick=reset;$('clear').onclick=()=>{ghost=!ghost;$('clear').setAttribute('aria-pressed',ghost);update()};
@@ -584,6 +639,7 @@ async function boot(){
  scene.add(key,rim,fill,warm,new T.HemisphereLight(0xffffff,0xc6d6e8,.9));
  await model();ready=true;initUI();$('loading').hidden=true;new ResizeObserver(resize).observe(host);resize();
  document.body.dataset.loaded='true';
+ if(!catalogOpen)motion?.scene('viewer');
 }
 boot().catch(()=>{
  document.body.classList.add('static');

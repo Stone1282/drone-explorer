@@ -275,7 +275,7 @@ dd{font-weight:600}
 }
 :fullscreen .bar,.immersive .bar{display:none}
 :fullscreen #workspace,.immersive #workspace{height:100dvh}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important}}
 
 
 @media (max-width:1230px){#axis{transform:scale(.74);transform-origin:bottom left;bottom:1.1%}}

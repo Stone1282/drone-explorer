@@ -3,7 +3,7 @@ import {filmMotion} from './film-motion.js';
 
 const $=id=>document.getElementById(id);
 const all=selector=>[...document.querySelectorAll(selector)];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const reduced=window.ExplorerMotion?.preference??matchMedia('(prefers-reduced-motion: reduce)');
 
 // Native scrolling moves between shots. Playback within a shot remains independent.
 export function setupCinema({open,stopViewer,onApproach,unfold}) {
@@ -95,6 +95,12 @@ export function setupCinema({open,stopViewer,onApproach,unfold}) {
   }
   function measure(immediate=false) {
     scrollTick=0;
+    // Explicit 3D routes own their viewport. The scroll-linked reveal only runs
+    // while reaching the model naturally from the film.
+    if(section.hidden){
+      stage.classList.add('in-view');
+      return;
+    }
     const top=stage.offsetTop-scrollY;
     const h=Math.max(1,pin.offsetHeight);
     const start=offset();
@@ -113,7 +119,7 @@ export function setupCinema({open,stopViewer,onApproach,unfold}) {
     // Automatic playback can be ahead of the scroll. Keep the camera moving locally
     // until the user reaches the next chapter marker.
     const at=paired||index===scrollScene?position:Math.max(0,Math.min(last+.33,index+position-scrollScene));
-    motion.seek(at,Math.max(0,Math.min(1,1-top/h)),immediate);
+    motion.seek(at,top<3?1:Math.max(0,1-top/h),immediate);
     // Let the document finish scrolling before the canvas consumes wheel events.
     const settled=top<3;
     stage.classList.toggle('in-view',settled);
@@ -137,16 +143,27 @@ export function setupCinema({open,stopViewer,onApproach,unfold}) {
     measure();
   }
   function showOverview() {
-    const jump=scrollY>pin.offsetHeight*1.2;
+    const jump=section.hidden||scrollY>pin.offsetHeight*1.2;
+    if(section.hidden){section.hidden=false;motion.layout()}
     window.scrollTo(0,0);
     scrollScene=-2;
     measure(jump);
     lineup(true);
   }
   function showViewer(){
-    if(document.fullscreenElement)return;
-    window.scrollTo(0,stage.offsetTop);
-    measure(true);
+    if(location.hash&&location.hash!=='#overview'){
+      section.hidden=true;
+      stage.classList.add('in-view');
+      inFrame=false;
+      syncPlayback();
+      motion.seek(last,1,true);
+      if(!preparing)warmViewer();
+      return;
+    }
+    if(!document.fullscreenElement){
+      window.scrollTo(0,stage.offsetTop);
+      measure(true);
+    }
   }
   // Advance only the visible film, never scroll the document or open a modal.
   shots.forEach((shot,i)=>{
@@ -231,6 +248,7 @@ export function setupCinema({open,stopViewer,onApproach,unfold}) {
   window.addEventListener('resize',()=>{
     motion.layout();
     if(reel.open)return;
+    if(section.hidden)return;
     const atEnd=stage.classList.contains('in-view');
     if(atEnd)showViewer();
     else schedule();

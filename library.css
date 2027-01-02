@@ -181,7 +181,7 @@ footer svg{transform:rotate(-90deg);height:16px;width:16px}
  .tile-text h3{font-size:14px}.tile-text{padding:11px;min-height:62px}
  .choices button{padding:8px 11px}
 }
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]){scroll-behavior:auto}:root:not([data-motion=full]) *{transition:none!important;animation:none!important}}
 @media(max-width:520px){
  .filter{width:100%;gap:7px}
  .filter button{flex:auto;padding-inline:7px}

@@ -62,7 +62,7 @@ write(root+'/index.html',shell(`<main class="wrap directory" id="top">
 
 function cover(t) {
  const cover='../../'+picture(t);
- if(!t.media)return `<figure class="drawing"><img src="${cover}" alt="${t.title}原理示意"></figure>`;
+ if(!t.media)return `<figure class="drawing">${illustration(t.id,esc(t.title))}</figure>`;
  return `<figure class="feature"><video src="../../assets/film/${t.media}.mp4?v=3" poster="${cover}" muted playsinline loop preload="metadata" aria-label="${t.title}三维特写"></video><button id="motion" aria-label="暂停特写"><span>${icon('pause')}</span><span hidden>${icon('play')}</span></button></figure>`;
 }
 function experiment(t) {

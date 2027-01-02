@@ -1,0 +1,205 @@
+/* Shared page transitions. Independent layers keep the masthead and a chosen product in place. */
+@view-transition{navigation:auto}
+:root{--sweep:cubic-bezier(.19,.79,.22,1);--snap:cubic-bezier(.24,.75,.22,1.18)}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.58s;animation-timing-function:var(--sweep)}
+::view-transition-group(sitebar){z-index:6}
+::view-transition-group(product){z-index:5;overflow:hidden;border-radius:16px}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;backface-visibility:hidden}
+::view-transition-old(root){animation:recede .46s var(--sweep) both}
+::view-transition-new(root){animation:cross-page .56s var(--sweep) both}
+:root[data-journey="open"]::view-transition-new(root){animation-name:open-page}
+:root[data-journey="back"]::view-transition-new(root){animation-name:back-page}
+:root[data-journey="back"]::view-transition-old(root){animation-name:close-page}
+::view-transition-old(product),::view-transition-new(product){height:100%;width:100%;object-fit:contain;background:#080a0d}
+::view-transition-old(product){animation:fade-out .32s ease .07s both}
+::view-transition-new(product){animation:fade-in .38s ease .10s both}
+::view-transition-old(sitebar){animation:fade-out .24s ease both}
+::view-transition-new(sitebar){animation:fade-in .3s ease both}
+@keyframes recede{to{scale:.967;opacity:.12;translate:-2.4vw 0}}
+@keyframes open-page{from{opacity:.01;translate:0 4vh;scale:.976}to{opacity:1;translate:none;scale:1}}
+@keyframes cross-page{
+  from{clip-path:polygon(0 0,0 0,0 100%,0 100%);translate:4vw 0}
+  to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%);translate:none}
+}
+@keyframes close-page{to{translate:7vw 0;opacity:0}}
+@keyframes back-page{from{opacity:.01;translate:-3vw 0;scale:.972}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes drift-in{from{opacity:0;translate:0 15px}to{opacity:1;translate:none}}
+@keyframes panel-in{from{opacity:0;scale:.965;translate:0 13px}to{opacity:1;scale:1;translate:none}}
+@keyframes step-in{from{opacity:0;translate:16px 0}to{opacity:1;translate:none}}
+@keyframes draw-rule{from{scale:0 1}to{scale:1 1}}
+@keyframes icon-turn{from{rotate:-24deg;scale:.8}to{rotate:0deg;scale:1}}
+@keyframes rotor{from{rotate:0deg}to{rotate:180deg}}
+@keyframes route-pulse{0%,100%{stroke-opacity:.45;scale:1 .53}50%{stroke-opacity:1;scale:1 1}}
+@keyframes dash{from{stroke-dashoffset:56}to{stroke-dashoffset:0}}
+@keyframes wave{0%,100%{scale:1;opacity:.8}40%{scale:1.55;opacity:1}}
+@keyframes read-line{from{scale:0 1}to{scale:1 1}}
+@keyframes focus-flash{from{box-shadow:inset 3px 0 #ff763a, inset 38px 0 35px -20px #f969331c}to{box-shadow:inset 3px 0 transparent}}
+@keyframes move-arrow{0%,75%,100%{translate:none}85%{translate:4px 0;color:#ff834b}}
+.motion-tools,.motion-switch{display:flex;align-items:center}
+.motion-tools{gap:17px}
+.motion-switch{gap:8px;justify-content:center;color:#c0cad6;min-height:34px;min-width:30px;line-height:1.4;font-size:13px}
+.motion-switch:hover,.motion-switch[aria-pressed=true]{color:#ff8957}
+.motion-switch svg{flex:none}
+.motion-switch path{transform-box:fill-box;transform-origin:center;scale:1 .4}
+.motion-tools .motion-switch span,#site-nav .motion-switch{display:none}
+#guide .motion-switch{border-top:1px solid #ffffff1f;padding-top:14px;margin-top:16px;width:100%}
+.drawing .blueprint{display:block;width:100%;height:auto;max-height:485px}
+.hero-band .visual .blueprint{position:absolute;inset:0;width:100%;height:100%}
+@keyframes blade-turn{to{rotate:360deg}}
+@keyframes beacon{0%,100%{scale:.8;opacity:.6}50%{scale:1.4;opacity:1}}
+@keyframes signal{to{stroke-dashoffset:-36}}
+.reading-progress{position:fixed;pointer-events:none;top:0;left:0;right:0;height:2px;z-index:20;background:linear-gradient(90deg,#f65e2c,#ffa56b);transform-origin:left;transform:scaleX(0)}
+.touch-echo{display:block;position:fixed;width:56px;height:56px;border-radius:50%;margin:-28px 0 0 -28px;pointer-events:none;z-index:100;border:1px solid #ff9162;box-shadow:inset 0 0 10px #ff794427}
+@media(max-width:1270px){.motion-tools{gap:9px}.film-nav .actions{gap:11px}.film-nav .actions button#film-help span{display:none}}
+@media(max-width:1020px){
+  .motion-tools{display:none}
+  #site-nav .motion-switch{display:flex;padding:0 16px;min-height:45px;border-top:1px solid #ffffff21;justify-content:flex-start;margin-top:6px}
+}
+@media print{
+  .motion-switch,.reading-progress,.touch-echo{display:none!important}
+  *{animation:none!important;transition:none!important}
+}
+@media screen{
+:root[data-motion=quiet] {scroll-behavior:auto}
+:root[data-motion=quiet] :is(a,button,svg,span,div,section,article,details,figure,img,summary),
+:root[data-motion=quiet] *::before,:root[data-motion=quiet] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}
+:root[data-motion=quiet]::view-transition-group(*),:root[data-motion=quiet]::view-transition-old(*),:root[data-motion=quiet]::view-transition-new(*){animation:none!important}
+:root[data-motion=full]{
+  .motion-switch path{animation:route-pulse 1.55s ease-in-out infinite}
+  .motion-switch path:nth-child(2){animation-delay:-1.1s}
+  .motion-switch path:nth-child(3){animation-delay:-.6s}
+  .motion-switch path:nth-child(4){animation-delay:-.15s}
+  /* A short introduction also covers direct visits and engines without navigation transitions. */
+  .top .brand,.film-nav .brand,.model-logo{animation:drift-in .58s var(--sweep) both}
+  :is(.brand,.model-logo):hover img{animation:rotor .73s var(--sweep)}
+  #site-nav a[aria-current]::after{transform-origin:left;animation:draw-rule .55s var(--sweep) .18s both}
+  #site-nav a:not([aria-current])::before{
+    content:'';position:absolute;left:17%;right:17%;bottom:14%;height:2px;scale:0 1;
+    background:var(--orange);transform-origin:right;transition:scale .34s var(--sweep)
+  }
+  @media(min-width:1021px){
+    #site-nav a:not([aria-current]):is(:hover,:focus-visible)::before{scale:1;transform-origin:left}
+  }
+  @media(max-width:1020px){
+    #site-nav[data-open]{transform-origin:top right;animation:panel-in .32s var(--sweep) both}
+    #site-nav[data-open] a{animation:step-in .34s var(--sweep) backwards}
+    #site-nav[data-open] a:nth-child(n+2){animation-delay:35ms}
+    #site-nav[data-open] a:nth-child(n+4){animation-delay:75ms}
+    #site-nav[data-open] a:nth-child(n+6){animation-delay:115ms}
+    .mobile-choices button span,.mobile-choices button span::after{transition:transform .22s,top .22s}
+  }
+  :is(button,a,summary){-webkit-tap-highlight-color:transparent}
+  :is(button:not(.label),a.enter,a.primary,.film-cta,.art-link,.sample-link,.inspect-link):active{scale:.963}
+  :is(.enter,.film-cta,.primary,.circle-btn,.inspect-link,.discover,.jump,.sample-link,.entry-action,.case-replay,.topic-jump,.sim-link,.lesson-link,.path-links a,.equipment a,.reading a,.course-cross a,.more a,.paging a,footer a,.map-cell a,.classic-group a,.subject-list a,#part-open) svg{transition:translate .32s var(--sweep),transform .32s var(--sweep),color .22s}
+  :is(.entry-action,.sample-link,.path-links a,.sim-link,.lesson-link,.course-cross a,.classic-group a,.map-cell a,.equipment a,.topic-jump,#part-open,.paging a:last-child):hover svg{translate:4px 0}
+  .paging a:first-child:hover svg{translate:-4px 0}
+  :is(.primary,.enter,.film-cta){transition:box-shadow .4s,background .3s,color .3s,translate .35s var(--snap)}
+  :is(.primary,.enter,.film-cta):hover{translate:0 -3px;box-shadow:0 7px 24px #ff7b3736,0 0 0 1px #fff2}
+  :is(.circle-btn,.motion-control,#motion,.surface button,.tools button,.switch,.model-actions button,.revert,#close,#reel-close,.filter button,.filters button,#categories button,.choices button,.network button,#narrow-only){transition:scale .24s var(--sweep),background-color .24s,color .24s,border-color .24s,box-shadow .24s}
+  .search{transition:border-color .35s,box-shadow .35s}
+  .search svg{transition:color .28s,rotate .38s var(--snap)}
+  .search:focus-within{box-shadow:0 0 0 4px #ff78411a}
+  .search:focus-within svg{rotate:-13deg;color:#ff844e}
+  :is(.eyebrow,.film-model)::before{transform-origin:left;animation:draw-rule .6s var(--sweep) both}
+  .tile,.entry,.card,.part-card,.more>div>a{position:relative;isolation:isolate;transition:box-shadow .42s,border-color .32s,background-color .32s,translate .42s var(--sweep)}
+  :is(.tile,.entry,.card,.part-card,.more>div>a)::after{
+    content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;
+    background:radial-gradient(350px circle at var(--light-x,50%) var(--light-y,50%),#ff976417,transparent 75%);
+    transition:opacity .3s
+  }
+  :is(.entry,.card,.part-card,.tile,.hero-band .vector,.drawing) img{translate:var(--pan-x,0) var(--pan-y,0);transition:translate .62s var(--sweep),transform .6s var(--sweep)}
+  @media(hover:hover) and (pointer:fine){
+    :is(.tile,.entry,.card,.part-card,.more>div>a):hover{translate:0 -4px;box-shadow:0 16px 35px -12px #000a;border-color:#ff9d675e}
+    :is(.tile,.entry,.card,.part-card,.more>div>a):hover::after{opacity:1}
+    :is(.circle-btn,.motion-control,#motion,.tools button):hover{scale:1.07}
+    :is(.classic-group,.map-cell,.subject-list) a{transition:padding .28s var(--sweep),background-color .3s,color .3s}
+    :is(.map-cell,.classic-group) a:hover{padding-left:12px;background-color:#ffffff07}
+    .subject-list a:hover{translate:3px 0}
+  }
+  /* Illustrations, processes and teaching diagrams */
+  .blueprint{translate:var(--pan-x,0) var(--pan-y,0);transition:translate .68s var(--sweep)}
+  .blueprint .diagram-rotor{transform-origin:0 0;animation:blade-turn 6.4s linear infinite paused}
+  .blueprint .diagram-rotor.ccw{animation-direction:reverse}
+  .blueprint .diagram-return{transform-origin:center;transform-box:fill-box;animation:beacon 2.9s ease-in-out infinite paused}
+  .blueprint .diagram-return:nth-child(3n+1){animation-delay:-1.3s}
+  .blueprint path[stroke-dasharray]:not([stroke-dasharray=none]){animation:signal 3.6s linear infinite paused}
+  .blueprint.moving :is(.diagram-return,.diagram-rotor,path[stroke-dasharray]:not([stroke-dasharray=none])){animation-play-state:running}
+  :is(.flow-box,.simulator):not(.moving) *{animation-play-state:paused}
+  .motion-switch:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .process.in-scene svg,.process .in-scene svg{animation:move-arrow 3.6s ease-in-out 2}
+  .process li:nth-child(2) svg{animation-delay:.24s}
+  .process li:nth-child(3) svg{animation-delay:.48s}
+  .process li{transition:background-color .32s,color .32s}
+  .process li:hover{background:#ffffff04;color:#ff9562}
+  .flow-box.in-scene .branch-list span{animation:step-in .55s var(--sweep) .22s backwards}
+  .flow-box.in-scene .branch-list span:nth-child(2){animation-delay:.32s}
+  .flow-box.in-scene .merge path:first-child{stroke-dasharray:6 8;animation:dash 2.2s linear 3}
+  .flow-box.in-scene .merge circle{transform-origin:44px 55px;animation:wave 1.8s ease-in-out .4s 3}
+  .flow-box.in-scene .decision{animation:panel-in .65s var(--sweep) .48s backwards}
+  .result:not([hidden]),.readout div:not([hidden]),.empty:not([hidden]){animation:drift-in .38s var(--sweep)}
+  .schematic :is(.rays,.hits,.optic,.scan,.match,.selection,.instrument,.trace,.target-trace,.scene-geometry){transition:opacity .36s,stroke-opacity .32s,fill-opacity .32s}
+  .simulator.moving :is(.rays,.hits,.optic,.scan,.match,.instrument,.trace,.target-trace){animation:fade-in .43s var(--sweep)}
+  .run svg,.reset-sim svg,.sensor-key{transition:rotate .36s var(--sweep),color .26s,opacity .25s}
+  .reset-sim:hover svg{rotate:-35deg}
+  .architecture .test,.comparison>div,.roles section,.workflow li,.indicators li,.equipment a{transition:background-color .3s,color .3s,border-color .3s}
+  :is(.comparison>div,.roles section,.workflow li,.indicators li):hover{border-color:#ff90527a}
+  details summary,details summary h3{transition:color .24s}
+  details summary:hover,details summary:hover h3{color:#ffa475}
+  .scope summary svg{transition:transform .26s}
+  .smooth-toggle::details-content{
+    interpolate-size:allow-keywords;overflow:clip;block-size:0;opacity:0;
+    transition:block-size .39s var(--sweep),opacity .25s,content-visibility .39s allow-discrete
+  }
+  .smooth-toggle[open]::details-content{block-size:auto;opacity:1}
+  details[open]>.lesson,details[open]>.timing-body,details[open].scope>p{animation:drift-in .43s var(--sweep) .05s backwards}
+  .outline:target,.case-lab:target,.timing:target{animation:focus-flash 1.25s ease-out}
+  .time-bar i{background:#293039}
+  .time-bar i::before{
+    content:'';position:absolute;inset:0 auto 0 0;width:var(--fill);background:var(--tone);
+    border-radius:inherit;transform-origin:left;transition:width .48s var(--sweep),background-color .4s
+  }
+  .time-bar i::after{transition:left .48s var(--sweep)}
+  details[open] .time-bar i::before{animation:read-line .67s var(--sweep) .15s backwards}
+  .time-bar .verdict{transition:color .28s,background-color .28s}
+  .timing-inputs input{transition:border-color .24s,box-shadow .3s}
+  .timing-inputs input:focus{box-shadow:0 0 0 3px #ff80321c}
+  /* 3D tools, part views and the two film players */
+  #views-list:not([hidden]),#service:not([hidden]),#motion:not([hidden]),#audit:not([hidden]),#payload:not([hidden]),.focus-bar:not([hidden]){animation:drift-in .34s var(--sweep)}
+  dialog{transition:opacity .19s,overlay .19s allow-discrete,display .19s allow-discrete}
+  dialog:not([open]){opacity:0;pointer-events:none}
+  #guide[open]{animation:panel-in .39s var(--sweep)}
+  #guide[open]::backdrop,#reel[open]::backdrop{animation:fade-in .32s ease-out}
+  #reel[open] #full-film{animation:panel-in .48s var(--sweep)}
+  #reel[open] #reel-close{animation:icon-turn .4s var(--sweep) .15s backwards}
+  .film-chapters button{transition:color .32s,background .32s,border-color .32s}
+  .film-chapters button:hover{background:#ffffff08}
+  .cues button{transition:scale .38s var(--sweep),box-shadow .32s}
+  .cues button[aria-pressed=true]{box-shadow:0 0 22px #ff70232b}
+  .cues button[aria-pressed=false]:hover{scale:1.055}
+  #labels .num,.label .caption,.caption b{transition:color .24s,scale .27s var(--sweep)}
+  .label:is(:focus-visible,:hover,.hot) .num{scale:1.09}
+  #pins [data-component] text{transition:fill .27s}
+  #mainlist .item,.bar button,.model-nav nav button,.tabs button,.view-switch button,.mode button{transition:background-color .26s,color .26s,border-color .26s,box-shadow .28s}
+  .item .thumb,.item .rad{transition:scale .37s var(--snap),background .23s,box-shadow .28s}
+  .item.sel .thumb{scale:1.075}
+  .item.sel .rad{animation:icon-turn .38s var(--snap)}
+  .switch[aria-checked]{justify-content:flex-start}
+  .switch::before{transition:translate .32s var(--snap)}
+  .switch[aria-checked=true]::before{translate:16px 0}
+  #view.adjust #stage,#view.servicing #stage{transition:opacity .22s}
+  .model-actions button:hover svg,.tools button:hover svg{animation:icon-turn .31s var(--sweep)}
+  :is(.view-switch,.mode,.tabs,.bar,.model-nav nav) button[aria-pressed=true] svg{animation:icon-turn .35s var(--sweep)}
+  /* Progressively release the cover artwork during a reading scroll. */
+  @supports (animation-timeline:scroll()){
+    .program .hero-band>.visual,.topic .cover>figure,.program-index .hero-band>.visual{
+      animation:cover-depth linear both;
+      animation-timeline:scroll(root);
+      animation-range:0 70vh;
+    }
+  }
+}
+}
+@keyframes cover-depth{to{transform:translateY(4vh) scale(1.035)}}

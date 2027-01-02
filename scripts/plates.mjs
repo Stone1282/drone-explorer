@@ -4,7 +4,7 @@ const g=(t,s)=>`<g transform="${t}">${s}</g>`;
 const loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const path=(d,c=metal,w=1.5,fill='none',a=1,dash='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" opacity="${a}" stroke-dasharray="${dash||'none'}"/>`;
 const circle=(x,y,r,c=metal,f=dark,w=1.4,a=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" fill="${f}" stroke-width="${w}" opacity="${a}"/>`;
-const dot=(x,y,c=orange,r=4)=>circle(x,y,r*3,c,c,0,.11)+circle(x,y,r,c,c,0)+circle(x,y,r*.44,white,white,0);
+const dot=(x,y,c=orange,r=4)=>'<g class="diagram-return">'+circle(x,y,r*3,c,c,0,.11)+'</g>'+circle(x,y,r,c,c,0)+circle(x,y,r*.44,white,white,0);
 const rect=(x,y,w,h,r=5,c=metal,f=dark)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="1.5"/>`;
 const text=(x,y,t,c=white,size=14)=>`<text font-family="Consolas,monospace" font-size="${size}" fill="${c}" x="${x}" y="${y}" text-anchor="middle" letter-spacing="1">${t}</text>`;
 const at=(x,y,k,v)=>g(`translate(${x} ${y}) scale(${k})`,v);
@@ -24,7 +24,7 @@ function drone(x,y,k=1,flat=false,wire=false) {
   const c=wire?orange:metal,fill=wire?'#492516':'#152432';
   const rotors=loop(4,i=>g('rotate('+i*90+')',
     path('M7 -8L52 -53',c,10)+path('M7 -8L52 -53',dark,5)+
-    at(54,-54,1,circle(0,0,38,c,'none',1.2,.51)+loop(3,j=>g(`rotate(${120*j+22})`,path('M1 -2Q19 -10 36 0Q36 4 15 5L0 2Z',c,1,wire?fill:'url(#titanium)')))+circle(0,0,6,orange,dark,2))));
+    at(54,-54,1,circle(0,0,38,c,'none',1.2,.51)+`<g class="diagram-rotor ${i%2?'ccw':'cw'}">`+loop(3,j=>g(`rotate(${120*j+22})`,path('M1 -2Q19 -10 36 0Q36 4 15 5L0 2Z',c,1,wire?fill:'url(#titanium)')))+`</g>`+circle(0,0,6,orange,dark,2))));
   const body=rotors+rect(-27,-27,54,57,9,c,fill)+rect(-18,-16,36,36,5,orange,fill)+circle(0,0,13,white,fill,1.6)+circle(0,0,8,c,dark)+rect(-16,-36,32,10,4,white,dark)+dot(-9,-31,blue,2.5)+dot(9,-31,blue,2.5);
   return at(x,y,k,g(flat?'scale(1)':'scale(1 .62) rotate(24)',body));
 }
@@ -225,7 +225,7 @@ const pictures={
 };
 export function illustration(id,title) {
   const content=pictures[id]();
-  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 640 400" stroke-linecap="round" stroke-linejoin="round">
+  return `<svg class="blueprint" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 640 400" stroke-linecap="round" stroke-linejoin="round">
   <title>${title} · 原理示意</title><defs>
   <radialGradient id="sky"><stop stop-color="#21364f" stop-opacity=".59"/><stop offset="1" stop-color="#152234" stop-opacity="0"/></radialGradient>
   <radialGradient id="halo"><stop stop-color="#89b4df" stop-opacity=".22"/><stop offset="1" stop-color="#6081a1" stop-opacity="0"/></radialGradient>

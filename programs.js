@@ -121,7 +121,7 @@ if(printButton) {
 const video=document.querySelector('[data-tour]');
 if(video){
   const btn=document.querySelector('.motion-control');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=window.ExplorerMotion?.preference??matchMedia('(prefers-reduced-motion: reduce)');
   let enabled=!reduced.matches&&!navigator.connection?.saveData;
   let visible=false;
   function paint(){
