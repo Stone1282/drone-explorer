@@ -108,8 +108,8 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="AI 人工智能 机载高算力平台 物理约束神经网络 机体载荷变化后，机上需要从短时间观测里更新构型表征，再并行比较多个运动目标的动力需求。主要计算量来自多步预测和多通道融合。 Neural-Fly 载荷与惯性特征估计 四路动力序列编码 预测后续负载和能耗 通用课题 多种载荷下的四路动力预测 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 共享神经网络从近期观测推断载荷变化，用残差修正物理模型，再对比四个通道的负载。 标配电源模块提供整机供电信息。总功率和 GPS 无法单独给出每路推力的参考值，也难以检验模型对新载荷的分路预测。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 跨载荷飞行的物理约束神经动力学 无人机整机平台   换上不同相机或调整重心后，飞行器能否从短时间的运动和电能记录中识别自身变化，预测下一段动作的动力需求？ 室外无人机 · 550 机架 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研四合一 FOC 电调 ">
-    <a class="art-link" href="./payload-balance/" aria-label="跨载荷飞行的物理约束神经动力学" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/outdoor.svg" loading="lazy" alt=""></figure></a>
+<article class="entry" data-tight="false" data-category="无人机整机平台" data-search="AI 人工智能 机载高算力平台 物理约束神经网络 机体载荷变化后，机上需要从短时间观测里更新构型表征，再并行比较多个运动目标的动力需求。主要计算量来自多步预测和多通道融合。 Neural-Fly 载荷与惯性特征估计 四路动力序列编码 预测后续负载和能耗 通用课题 多种载荷下的四路动力预测 RTK 和 IMU 描述轨迹和姿态，分路电流与电压表征各通道负载，台架测力曲线为推力估计提供参考。 共享神经网络从近期观测推断载荷变化，用残差修正物理模型，再对比四个通道的负载。 标配电源模块提供整机供电信息。总功率和 GPS 无法单独给出每路推力的参考值，也难以检验模型对新载荷的分路预测。 Holybro X500 V2 基础套件 RTK（选配） 惯性测量单元 电流与电压采样 台架测力（实验参考） PX4 + GPS 模拟器 机载高算力 跨载荷飞行的物理约束神经动力学 无人机整机平台   换上不同相机或调整重心后，飞行器能否从短时间的运动和电能记录中识别自身变化，预测下一段动作的动力需求？ 室外无人机 · Explorer 550 室内无人机 · 7–8 寸 自研 BMS 智能电池 自研四合一 FOC 电调 ">
+    <a class="art-link" href="./payload-balance/" aria-label="跨载荷飞行的物理约束神经动力学" tabindex="-1"><figure class="visual photo"><img src="../assets/film/550.webp" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>06</span>无人机整机平台</div>
       <h2><a href="./payload-balance/">跨载荷飞行的物理约束神经动力学</a></h2>
@@ -134,7 +134,7 @@
       </div>
     </div>
   </article>
-<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 时序 Transformer · 跨电池迁移 跨机队预训练在地面完成。机上只保留必要的历史和轻量预测头，随任务阶段更新可用能量。关键问题是与视觉模型并发时，长序列缓存是否仍有余量。 Time-Informed Transformer 单体电压与温度序列 飞行阶段与负载编码 滚动预测任务能量区间 通用课题 跨电池时序模型的单体观测 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 端侧时序模型编码单体温升、压降和当前任务负载，滚动更新剩余可用能量的预测区间。 整包电流与卫星航迹无法区分单体压降和温度变化，缺少跨电池时序模型所需的单体输入。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨机队电池时序大模型与任务能量预测 动力与配套系统   飞过相同航线的两架飞机，电池老化程度和任务负荷可能相差很大。能否从跨机队历史中学到共性，再用机上最近一段观测预测完成任务还需要多少能量？ 自研 BMS 智能电池 不间断充电平台 室外无人机 · 550 机架 自研高性能张量计算平台 ">
+<article class="entry" data-tight="false" data-category="动力与配套系统" data-search="AI 人工智能 机载高算力平台 时序 Transformer · 跨电池迁移 跨机队预训练在地面完成。机上只保留必要的历史和轻量预测头，随任务阶段更新可用能量。关键问题是与视觉模型并发时，长序列缓存是否仍有余量。 Time-Informed Transformer 单体电压与温度序列 飞行阶段与负载编码 滚动预测任务能量区间 通用课题 跨电池时序模型的单体观测 BMS 提供单体电压和温度，电流采样记录放电过程，IMU 和 RTK 标识巡航、转向和悬停片段。 端侧时序模型编码单体温升、压降和当前任务负载，滚动更新剩余可用能量的预测区间。 整包电流与卫星航迹无法区分单体压降和温度变化，缺少跨电池时序模型所需的单体输入。 Holybro X500 V2 基础套件 电流与电压采样 单体电压与温度（选配） 惯性测量单元 RTK（选配） PX4 + GPS 模拟器 机载高算力 跨机队电池时序大模型与任务能量预测 动力与配套系统   飞过相同航线的两架飞机，电池老化程度和任务负荷可能相差很大。能否从跨机队历史中学到共性，再用机上最近一段观测预测完成任务还需要多少能量？ 自研 BMS 智能电池 不间断充电平台 室外无人机 · Explorer 550 自研高性能张量计算平台 ">
     <a class="art-link" href="./battery-forecast/" aria-label="跨机队电池时序大模型与任务能量预测" tabindex="-1"><figure class="visual vector"><img src="../assets/diagrams/bms.svg" loading="lazy" alt=""></figure></a>
     <div class="entry-copy">
       <div class="entry-tag"><span>08</span>动力与配套系统</div>

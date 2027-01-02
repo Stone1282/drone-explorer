@@ -2,7 +2,19 @@
 
 [产品概览](https://stone1282.github.io/drone-explorer/) · [技术专题](https://stone1282.github.io/drone-explorer/topics/) · [28 秒短片](https://stone1282.github.io/drone-explorer/assets/film/explorer.mp4) · [三维爆炸图](https://stone1282.github.io/drone-explorer/#exploded) · [整机装配](https://stone1282.github.io/drone-explorer/#assembled) · [部件图鉴](https://stone1282.github.io/drone-explorer/#catalog)
 
-在浏览器里探索一架 280 mm 轴距的 AI 四旋翼无人机。打开首页即可观看整机、深度相机、激光雷达、[AI 计算核心](https://stone1282.github.io/drone-explorer/#payload)、ARM 强化学习飞控、四合一 FOC 电调与三叶桨动力系统的自动轮播。也可以直接进入 3D 拆解。
+首页并列展示两款 AI 四旋翼无人机。选择 [Explorer 280](https://stone1282.github.io/drone-explorer/#exploded) 查看 12 组部件，或选择 [Explorer 550](https://stone1282.github.io/drone-explorer/550/) 组合载荷与定位设备。
+
+[![Explorer 280 和 Explorer 550](assets/film/lineup.webp)](https://stone1282.github.io/drone-explorer/)
+
+## Explorer 550 室外平台
+
+在 [3D 选装页](https://stone1282.github.io/drone-explorer/550/) 切换下视相机、双光云台、系留模块、喊话器、探照灯相机云台。可以独立切换双天线 RTK，播放分层拆解，在[挂载特写](https://stone1282.github.io/drone-explorer/550/#M2-RTK-pod)中调整云台角度，或在[换电演示](https://stone1282.github.io/drone-explorer/550/#M2-RTK-battery)中查看锁片、提手和电池盒的运动。尺寸和间隙来自三维装配模型。详见[机型介绍](https://stone1282.github.io/drone-explorer/topics/outdoor/)。
+
+三维页按需读取 `assets/550/airframe.bin`，使用 `src/550/` 内的交互与标注程序。550 的 H 形机架派生自 goodrobots/devFrame。[修改与来源](assets/550/credits.txt) · [CERN OHL v1.2](assets/550/CERN-OHL-1.2.txt)
+
+## Explorer 280 室内平台
+
+从首页向下滚动即可观看整机、深度相机、激光雷达、[AI 计算核心](https://stone1282.github.io/drone-explorer/#payload)、ARM 强化学习飞控、四合一 FOC 电调与三叶桨动力系统的自动轮播。也可以直接进入 3D 拆解。
 
 拖动滑块可连续调整拆解程度，点击机身、部件名称或手机上的编号可单独查看相应部件。
 

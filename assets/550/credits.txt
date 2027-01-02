@@ -1,0 +1,14 @@
+Explorer 550 · 机架来源与修改记录
+
+原始机架由 goodrobots/devFrame 项目发布。
+https://github.com/goodrobots/devFrame/tree/c9938178f9b1a9a901f1514f938382c84368daa1
+
+2027-01-02  Explorer 550 基于该项目的部分机架几何改为 H 形 550 mm 轴距，
+调整夹持间隙与横托，配置倒置动力组、高脚架、机腹通用挂座、
+机顶抽取式电池、半埋式雷达、电机顶板和下移的计算平台。
+
+机架设计及其派生修改遵循 CERN Open Hardware Licence v1.2。
+原许可文本保存在同目录的 CERN-OHL-1.2.txt，原有权利声明继续保留。
+https://github.com/Stone1282/drone-explorer/tree/main/assets/550
+
+三维显示使用 Three.js，许可文本见 ../three-license.txt。

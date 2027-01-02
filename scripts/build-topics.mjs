@@ -80,7 +80,7 @@ function experiment(t) {
   ${highlights?`<svg viewBox="0 0 360 134" aria-label="恒定目标与推力反馈的趋势示意" role="img">
     <path d="M12 14V116H348 M12 76H348" stroke="#444951" fill="none"/><path d="M12 37H348" stroke="#a0bed4" stroke-width="1.5" stroke-dasharray="6 6"/>
     <path class="trend" d="${highlights[i]}" stroke="#ff793c" stroke-width="3" fill="none"/><text x="12" y="26" fill="#b4cede" font-size="12">目标推力</text><text x="348" y="106" text-anchor="end" fill="#ff935b" font-size="12">反馈趋势</text></svg><small>推力反馈原理示意</small>`:''}
-    <h3>${b}</h3><p>${c}</p>
+    <h3>${b}</h3><p>${c}</p>${t.id==='outdoor'?`<a class="jump" href="../../550/#M${i+1}-RTK-pod">查看该载荷的 3D 特写 ${arrow}</a>`:''}
   </section>`).join('')}
   </div>
 </aside>`;
@@ -118,7 +118,7 @@ function article(t) {
         <p class="eyebrow">${t.english}</p>
         <h1${t.title.length>10&&!title.includes('<br>')?' class="long"':''}>${title}</h1>
         <p class="lead">${t.intro}</p>
-        ${t.part?`<a class="primary" href="../../#${t.part}">${icon('box')} 查看三维部件 ${arrow}</a>`:`<a class="jump" href="#principles">阅读原理 ${arrow}</a>`}
+        ${t.id==='outdoor'?`<a class="primary" href="../../550/">${icon('box')} 进入 550 三维选装 ${arrow}</a>`:t.part?`<a class="primary" href="../../#${t.part}">${icon('box')} 查看三维部件 ${arrow}</a>`:`<a class="jump" href="#principles">阅读原理 ${arrow}</a>`}
       </div>
       ${cover(t)}
     </div>

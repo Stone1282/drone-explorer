@@ -10,8 +10,12 @@ export function setupCinema({open,stopViewer,onApproach}) {
   const shots=all('.shot'), captions=all('.scene-copy'), cues=all('[data-cue]');
   const reel=$('reel'), movie=$('full-film');
   const last=shots.length-1;
+  const family=$('lineup'),pair=$('duo-motion'),pairButton=$('duo-pause');
+  const film=pin.querySelector('.film-body'),foot=pin.querySelector('.film-foot');
+  const offset=()=>pin.offsetHeight*.92;
+  let paired=true;
   const url=index=>'assets/film/'+shots[index].dataset.name;
-  const progress=()=>Math.max(0,section.offsetHeight-pin.offsetHeight);
+  const progress=()=>Math.max(0,section.offsetHeight-pin.offsetHeight-offset());
   let index=-1, inFrame=true, frozen=reduced.matches||!!navigator.connection?.saveData;
   let scrollTick=0, previouslyVisible=true, active=null, scrollScene=-1;
   function load(id) {
@@ -24,14 +28,16 @@ export function setupCinema({open,stopViewer,onApproach}) {
     return video;
   }
   function syncPlayback() {
-    const btn=$('film-motion');
+    const btn=paired?pairButton:$('film-motion');
     const isPlaying=inFrame&&!frozen&&!document.hidden&&!reel.open&&!$('guide').open;
-    if(active && (!isPlaying || active!==shots[index].querySelector('video'))) {
+    const target=paired?pair:shots[index].querySelector('video');
+    if(active && (!isPlaying || active!==target)) {
       active.pause();
       active=null;
     }
     if(isPlaying&&!active) {
-      const video=load(index);
+      const video=paired?pair:load(index);
+      if(paired&&!pair.getAttribute('src'))pair.src='assets/film/lineup.mp4?v=1';
       active=video;
       video.muted=true;
       if(video.ended)video.currentTime=0;
@@ -39,16 +45,26 @@ export function setupCinema({open,stopViewer,onApproach}) {
         if(e.name!=='AbortError'&&active===video){frozen=true;syncPlayback()}
       });
     }
-    btn.ariaLabel=frozen?'继续运镜':'暂停运镜';
+    const done=paired&&pair.ended;
+    btn.ariaLabel=done?'重播双机运镜':(frozen?'继续':'暂停')+(paired?'双机运镜':'运镜');
     btn.title=btn.ariaLabel;
-    btn.innerHTML=icon(frozen?'play':'pause');
+    btn.innerHTML=icon(done?'rotate':frozen?'play':'pause');
+  }
+  function lineup(on){
+    paired=on;
+    pin.toggleAttribute('data-lineup',on);
+    family.inert=!on;
+    film.inert=foot.inert=on;
+    $('scroll-cue').ariaLabel=on?'查看 Explorer 280 特写':index===last?'进入 3D 拆解':'向下探索';
+    if(!on&&index>=0&&inFrame)load(index);
+    if(index>=0)syncPlayback();
   }
   function switchTo(i) {
     if(i===index)return;
     index=i;
     pin.dataset.shot=shots[i].dataset.name;
 
-    if(inFrame){
+    if(inFrame&&!paired){
       const v=load(i);
       if(v.readyState>=1 && v.currentTime>0 && !frozen)v.currentTime=0;
     }
@@ -70,7 +86,9 @@ export function setupCinema({open,stopViewer,onApproach}) {
   function measure() {
     scrollTick=0;
     const top=stage.getBoundingClientRect().top;
-    const position=scrollY/Math.max(1,progress());
+    const position=(scrollY-offset())/Math.max(1,progress());
+    const atStart=scrollY<offset()*.5;
+    if(paired!==atStart)lineup(atStart);
     const visible=top>=3&&document.fullscreenElement!==document.documentElement&&!document.body.classList.contains('immersive');
     if(!visible&&inFrame){inFrame=false;syncPlayback()}
     const scrollToScene=Math.max(0,Math.min(last,Math.round(position*(last+.33))));
@@ -78,7 +96,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
       scrollScene=scrollToScene;
       switchTo(scrollScene);
     }
-    if(visible&&!inFrame){inFrame=true;load(index);syncPlayback()}
+    if(visible&&!inFrame){inFrame=true;if(!paired)load(index);syncPlayback()}
     // Let the document finish scrolling before the canvas consumes wheel events.
     const settled=top<3;
     stage.classList.toggle('in-view',settled);
@@ -90,15 +108,17 @@ export function setupCinema({open,stopViewer,onApproach}) {
   function cue(n){
     if(n>last){open('exploded');return}
     const next=Math.max(0,n);
-    const y=next*progress()/(last+.33);
+    const y=offset()+next*progress()/(last+.33);
     if(location.hash&&location.hash!=='#overview')history.replaceState(null,'','#overview');
     window.scrollTo(0,Math.round(y));
+    if(paired)lineup(false);
     switchTo(next);
   }
   function showOverview() {
     window.scrollTo(0,0);
     scrollScene=-1;
     measure();
+    lineup(true);
   }
   function showViewer(){
     if(document.fullscreenElement)return;
@@ -109,7 +129,7 @@ export function setupCinema({open,stopViewer,onApproach}) {
   shots.forEach((shot,i)=>{
     const v=shot.querySelector('video');
     v.addEventListener('ended',()=>{
-      if(active===v && inFrame && i===index&&!frozen && scrollY<=progress()+1) {
+      if(active===v && inFrame && i===index&&!frozen && scrollY<=progress()+offset()+1) {
         switchTo((i+1)%shots.length);
       }else if(active===v){v.play().catch(()=>{});}
     });
@@ -118,9 +138,17 @@ export function setupCinema({open,stopViewer,onApproach}) {
       cues[i].style.setProperty('--played',(progress*100).toFixed(2));
     });
   });
-  $('film-motion').onclick=()=>{frozen=!frozen;syncPlayback()};
+  pair.addEventListener('ended',()=>{
+    if(active!==pair)return;
+    active=null;
+    pairButton.ariaLabel=pairButton.title='重播双机运镜';
+    pairButton.innerHTML=icon('rotate');
+  });
+  pairButton.onclick=$('film-motion').onclick=()=>{
+    frozen=paired&&pair.ended?false:!frozen;syncPlayback()
+  };
   $('film-prev').onclick=()=>cue(index-1);
-  $('film-next').onclick=$('scroll-cue').onclick=()=>cue(index+1);
+  $('film-next').onclick=$('scroll-cue').onclick=()=>cue(paired?0:index+1);
   $('film-help').onclick=()=>{$('guide').showModal();syncPlayback()};
   $('guide').addEventListener('close',syncPlayback);
   cues.forEach((el,i)=>el.onclick=()=>cue(i));
@@ -140,7 +168,10 @@ export function setupCinema({open,stopViewer,onApproach}) {
   document.addEventListener('keydown',e=>{
     if(reel.open||$('guide').open||!inFrame||e.altKey||e.metaKey||e.ctrlKey)return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
-      e.preventDefault();cue(index+(e.key==='ArrowRight'?1:-1));
+      e.preventDefault();
+      if(paired){if(e.key==='ArrowRight')cue(0)}
+      else if(index===0&&e.key==='ArrowLeft')showOverview();
+      else cue(index+(e.key==='ArrowRight'?1:-1));
     } else if(e.key===' '&&!e.target.closest('a,button,input')) {
       e.preventDefault();$('film-motion').click();
     }

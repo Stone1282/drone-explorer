@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060708">
+  <title>Explorer 550 · 3D 拆解与载荷选装</title>
+  <meta name="description" content="旋转 Explorer 550 室外平台，分层拆解 H 形机架。切换五种机腹载荷、双天线 RTK，查看四路环视与机顶抽取式电池。">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="../assets/550/viewer.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../" aria-label="Drone Explorer 产品概览"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Drone Explorer</span></a>
+  <nav class="models" aria-label="切换机型"><a href="../#assembled">Explorer 280</a><a href="./" aria-current="page">Explorer 550</a></nav>
+  <div class="links"><a href="../topics/outdoor/">机型介绍 <i data-icon="external"></i></a><a class="return" href="../"><i data-icon="left"></i>产品概览</a></div>
+</header>
+<main>
+  <section id="view" aria-label="Explorer 550 三维模型">
+    <div class="title"><div id="modeNo">EXPLORER 550</div><h1 id="heading">整机装配</h1></div>
+    <div class="tools">
+      <button type="button" id="clear" aria-pressed="false" title="切换外壳透明度"><i data-icon="box"></i>透视机身</button>
+      <button type="button" id="home" title="复位" aria-label="复位"><i data-icon="fit"></i></button>
+      <button type="button" id="full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+    </div>
+    <div id="stage" tabindex="0" role="application" aria-label="拖动旋转，滚轮缩放。方向键旋转，加减键缩放，按 R 复位。">
+      <svg id="pins" aria-hidden="true"></svg><div id="loading" role="status">正在载入 Explorer 550…</div>
+    </div>
+    <div class="keys">
+      <label><input type="checkbox" id="labels" checked>设备标注</label>
+      <label><input type="checkbox" id="rotors">桨盘</label>
+      <label><input type="checkbox" id="fields">视场</label>
+      <label id="lineToggle" hidden><input type="checkbox" id="cord" checked>系留线</label>
+    </div>
+    <div id="motion" hidden>
+      <label>航向<input type="range" id="yaw" min="-180" max="180" value="0"><output id="yNum">0°</output></label>
+      <label>俯仰<input type="range" id="tilt" min="-90" max="25" value="0"><output id="tNum">0°</output></label>
+      <small id="rayText"></small>
+    </div>
+    <section id="service" hidden aria-label="换电演示">
+      <div class="spaced"><b id="liftState">电池已锁定</b><button id="runLift">提出电池 ↑</button></div>
+      <input id="lift" aria-label="电池解锁与提取行程" type="range" min="0" max="1000" value="0">
+      <div class="spaced"><small>锁片外移</small><small>提手翻起</small><small>竖直提出</small></div>
+    </section>
+    <div id="explRow">
+      <button id="autoExplode" aria-label="播放拆解" title="播放拆解"><i data-icon="play"></i></button>
+      <label for="explode">分层拆解</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explNum">0%</output>
+    </div>
+    <nav class="bar" aria-label="部件与视角">
+      <button data-v="iso">整机</button><button data-v="top">俯视</button><button data-v="side">侧视</button><button data-v="battery">换电</button>
+      <button data-v="roof">雷达</button><button data-v="bottom">机腹</button><button data-v="pod">挂载</button><button data-v="base">电机座</button>
+    </nav>
+  </section>
+  <aside aria-label="Explorer 550 配置">
+    <div class="tabs"><button data-tab="payload" aria-pressed="true">载荷选装</button><button data-tab="audit" aria-pressed="false">几何检查</button><span id="count">M2 + RTK</span></div>
+    <section id="payload">
+      <p class="faint">机腹共用挂点 · 五选一</p>
+      <div id="mainlist" role="radiogroup" aria-label="选择机腹载荷"></div>
+      <div class="item rtk">
+        <button id="rtkview" title="查看后电机座"><i data-icon="layers"></i><span class="model"><b>双天线 RTK</b><small>后电机座上方 · 基线 432.3 mm</small></span></button>
+        <button class="switch" role="switch" id="rtk" aria-label="安装双天线 RTK" aria-checked="true"></button>
+      </div>
+    </section>
+    <section id="audit" hidden>
+      <div id="measure"></div><h3>四路环视的水平覆盖</h3>
+      <div class="spaced"><label for="range">距机心 <output id="radius">300 mm</output></label><b id="percent"></b></div>
+      <input id="range" type="range" min="100" max="1000" step="5" value="300" aria-label="目标半径">
+      <p id="coverNote"></p>
+      <h3>环视与雷达</h3><p>按单路水平视场 140° 估算，距机心约 661 mm 起，四个镜头在同高圆周形成连续覆盖。顶部雷达向机头偏移 98 mm，嵌入机身 30 mm。</p>
+      <h3>当前机腹模块</h3><p id="limit"></p>
+    </section>
+    <section id="serviceInfo" class="summary" hidden><b>机顶换电 · 48 × 122 mm 电池盒</b><p>两侧锁片各外移 8 mm，提手翻起 90°。电池盒上移 27 mm 后脱离导向槽，下方计算板保持原位。</p></section>
+    <div class="summary" id="brief" aria-live="polite"></div>
+    <div class="stats">
+      <div><small>相邻桨盘最小间距</small><b>35.2 <span>mm</span></b></div>
+      <div><small>载荷静态离地间隙</small><b id="mass"></b></div>
+    </div>
+    <footer><a href="../topics/outdoor/">设计与载荷 <i data-icon="arrow"></i></a><a href="../assets/550/credits.txt">机架来源与许可</a></footer>
+  </aside>
+</main>
+<noscript>请开启 JavaScript 进入交互模型，或浏览<a href="../topics/outdoor/">机型介绍</a>。</noscript>
+</body>
+</html>

@@ -26,8 +26,8 @@
 #cinema[data-shot=hero] .film-images:after{opacity:0}
 .scene-copy{position:absolute;left:7vw;top:var(--axis);width:36vw;transform:translateY(calc(-50% + 18px));opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s,transform .36s}
 .scene-copy.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%);transition:opacity .55s .10s,visibility 0s,transform .67s .07s cubic-bezier(.23,.7,.25,.99)}
-.scene-copy h1{width:100%;margin:0 0 0 -.5vw;line-height:1}
-.scene-copy h1 img{display:block;width:100%}
+.scene-copy .original-name{width:100%;margin:0 0 0 -.5vw;line-height:1}
+.scene-copy .original-name img{display:block;width:100%}
 .intro>p{font-size:clamp(20px,1.97vw,45px);letter-spacing:.20em;line-height:1.45;color:#ededf0;margin-top:clamp(14px,1.5vw,30px);font-weight:500}
 .intro-buttons{margin-top:clamp(29px,3.38vw,62px);display:flex;align-items:center;gap:clamp(17px,2.2vw,42px);font-weight:550;font-size:15px}
 .film-cta,#reel-open,.inspect-link{display:inline-flex;align-items:center;white-space:nowrap;gap:11px;transition:background .24s,color .24s}
@@ -117,7 +117,7 @@ html:fullscreen,body.immersive{overflow:hidden}
   .scene-copy,.scene-copy:not(.intro){width:90%;left:5%;text-align:center;top:0;bottom:0;transform:translateY(7px)}
   .scene-copy.is-on{transform:none;pointer-events:none}
   .scene-copy.is-on a,.scene-copy.is-on button{pointer-events:auto}
-  .scene-copy h1{width:min(82vw,61svh);margin:7.7svh auto 0}
+  .scene-copy .original-name{width:min(82vw,61svh);margin:7.7svh auto 0}
   .intro>p{font-size:clamp(17px,4.6vw,29px);margin-top:1.7svh}
   .intro-buttons,.inspect-link{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);margin:0;gap:24px}
   .film-cta{font-size:14px;height:43px;padding:0 19px}
@@ -140,7 +140,7 @@ html:fullscreen,body.immersive{overflow:hidden}
   #scroll-cue svg{width:19px;height:19px}
 }
 @media (orientation:portrait) and (max-height:710px) {
-  .scene-copy h1{margin-top:3svh;width:74vw}
+  .scene-copy .original-name{margin-top:3svh;width:74vw}
   .intro>p{margin-top:8px}
   .intro-buttons,.inspect-link{bottom:20%}
   .scene-copy h2{font-size:26px;margin:6px auto}
@@ -158,7 +158,7 @@ html:fullscreen,body.immersive{overflow:hidden}
   .cues span{font-size:9px;letter-spacing:0}
 }
 @media (max-aspect-ratio:1/1) and (min-aspect-ratio:65/100) and (min-height:711px) {
-  .scene-copy h1{margin-top:3svh;width:60svh}
+  .scene-copy .original-name{margin-top:3svh;width:60svh}
   .film-model{margin-top:1.5svh}
   .shot[data-name=hero] video{width:91svh;top:51%}
   .cues button{width:12vw}

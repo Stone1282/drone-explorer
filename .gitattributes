@@ -9,3 +9,7 @@
 *.mp4 binary
 assets/explorer.js linguist-generated=true -diff
 assets/explorer.js.LEGAL.txt linguist-generated=true
+assets/550/viewer.js linguist-generated=true -diff
+assets/550/viewer.js.LEGAL.txt linguist-generated=true
+# Keep the upstream hardware licence verbatim.
+assets/550/CERN-OHL-1.2.txt -text whitespace=-blank-at-eol
